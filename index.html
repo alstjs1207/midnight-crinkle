@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081324">
+<title>한밤에 몰래 뜯냥</title>
+<link rel="stylesheet" href="style.css?v=artqa2">
+</head>
+<body data-state="loading">
+<main id="game" aria-label="한밤에 몰래 뜯냥">
+  <canvas id="scene" width="720" height="1280" aria-label="잠든 고양이와 과자 봉지"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div id="loading">LOADING<span>한밤의 간식 준비 중…</span></div>
+  <header id="title"><span class="eyebrow">MIDNIGHT SNACK CLUB</span><h1>한밤에<br><em>몰래 뜯냥</em></h1><span class="edition">잠든 고양이 몰래 과자 봉지 뜯기</span></header>
+  <div id="hud" hidden><div><small>TIME</small><strong id="timer">155</strong></div><div class="risk-block"><small id="cat-label">치즈의 눈치</small><div id="risk-track" role="progressbar" aria-label="피버 남은 시간" aria-valuemin="0" aria-valuemax="100"><i id="risk"></i></div></div><div><small>SNACKS</small><strong id="score">00</strong></div><button id="pause" class="icon" aria-label="일시정지">Ⅱ</button></div>
+  <div id="cat-tag" hidden></div>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <section id="picker" aria-label="고양이 선택" hidden>
+    <div class="panel-heading"><span>SELECT YOUR CAT</span><strong>어떤 고양이 몰래 뜯을까?</strong></div>
+    <div id="cat-grid" role="group" aria-label="10마리 고양이"></div>
+    <div class="selected-info"><span id="selected-number"></span><div><strong id="selected-name"></strong><p id="selected-desc"></p><p id="group-hint"></p></div><button id="preview" class="secondary mini">▶ 행동 보기</button></div>
+  </section>
+  <section id="tutorial" class="pixel-panel" hidden><span class="eyebrow">HOW TO PLAY</span><h2>바스락… 들키면 끝!</h2><ol><li><b>01</b><span>고양이가 잠들면 <em>봉지를 꾹</em><small>손을 떼도 뜯은 부분은 그대로 남아요.</small></span></li><li><b>02</b><span>귀가 쫑긋… <em>조금 더 뜯을까?</em><small>눈이 열리면 마지막 기회! 손을 떼면 봉지당 한 번 +1초.</small></span></li><li><b>03</b><span>다시 잠들면 <em>이어서 뜯기</em><small>7봉지마다 5초 피버! 날아오는 츄르를 쓸어 자르세요. 2개당 +1초, 최대 +5초.</small></span></li></ol></section>
+  <section id="result-card" class="pixel-panel" hidden><span class="eyebrow" id="result-kicker">GAME OVER</span><h2 id="result-title"></h2><p id="result-level"></p><div class="result-score"><span>이번 기록</span><strong id="result-score">00</strong><span>봉지</span></div><p id="result-desc"></p><button id="replay-ending" class="secondary mini">↻ 고양이 행동 다시 보기</button><div class="result-tools"><button id="share" class="secondary mini">기록 공유</button><a id="save" class="mini" download>이미지 저장</a></div><small id="share-status" role="status"></small></section>
+  <div id="scene-caption" hidden><span id="scene-counter"></span><strong id="scene-line"></strong></div>
+  <footer><p id="hint">치즈가 잠들었다. 간식 작전, 개시!</p><div class="actions"><button id="action" hidden>▶ 게임 시작</button><button id="demo" class="secondary" hidden>▶ 플레이 데모</button><button id="home" class="secondary" hidden>고양이 선택</button></div></footer>
+  <button id="sound" class="sound-button" aria-label="효과음 켜기" aria-pressed="false">♪ OFF</button>
+  <span class="corner-label" aria-hidden="true">1P · NIGHT 01</span>
+</main>
+<script type="module" src="game.js?v=title1"></script>
+</body></html>
