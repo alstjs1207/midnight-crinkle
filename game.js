@@ -389,11 +389,11 @@ function endingPacket(wrapper){
  return packet;
 }
 const foilMasks=new Image();
-const maskRows=['black','tuxedo','calico','boss','siamese','fluffy'];
+const maskRows=['black','tuxedo','calico','boss','siamese','fluffy','grandpa','white','spots'];
 const foilPrints=new Map();
 function endingFoil(cat,pose,wrapper){
  const row=maskRows.indexOf(cat);
- if(row<0||(cat==='black'&&pose===3))return null;
+ if(row<0)return null;
  const key=cat+'-'+pose+'-'+wrapper[1];
  if(foilPrints.has(key))return foilPrints.get(key);
  const foil=document.createElement('canvas');
@@ -401,11 +401,13 @@ function endingFoil(cat,pose,wrapper){
  const brush=foil.getContext('2d');
  brush.drawImage(foilMasks,(pose-3)*tileSize,row*tileSize,tileSize,tileSize,0,0,tileSize,tileSize);
  const mask=brush.getImageData(0,0,tileSize,tileSize);
- let left=tileSize,top=tileSize,right=0,bottom=0;
+ let left=tileSize,top=tileSize,right=-1,bottom=-1;
  for(let y=0;y<tileSize;y++)for(let x=0;x<tileSize;x++){
   if(!mask.data[(y*tileSize+x)*4+3])continue;
   left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
  }
+ // An empty tile means the drawing has no packet in this pose.
+ if(right<left){foilPrints.set(key,null);return null;}
  brush.clearRect(0,0,tileSize,tileSize);
  brush.save();brush.translate(left,top);
  const width=right-left+1,height=bottom-top+1;
@@ -469,19 +471,19 @@ function ending(t,result=false){
     x = beat[1]===3 ? 0 : (beat[1]===4?-1:1)*landing*2;
     break;
   }
-  ctx.translate(x,y);
-  ctx.rotate(tilt);
-  ctx.scale(1 + landing * .012, 1 - landing * .025 + drift*.005);
   const size=i===8?190:220;
   const wrapper=packageForStage(game.level+1);
   const foil=endingFoil(cat.id,beat[1],wrapper);
+  if(!foil&&cat.id==='grandpa'){
+   // The sleeping pose leaves Grandpa's open packet on the floor.
+   const propX=mix(4,65,ramp(sinceBeat,0,.45));
+   ctx.drawImage(endingPacket(wrapper),propX,-68,70,70);
+  }
+  ctx.translate(x,y);
+  ctx.rotate(tilt);
+  ctx.scale(1 + landing * .012, 1 - landing * .025 + drift*.005);
   drawPose(ctx,i,beat[1],0,0,size);
   if(foil)ctx.drawImage(foil,-size/2,-size,size,size);
-  else{
-   // These poses hold a loose snack. Set the open packet beside the cat.
-   const propX=cat.id==='black'?47:-size*.53;
-   ctx.drawImage(endingPacket(wrapper),propX,-48,48,50);
-  }
  }
  ctx.restore();
 }
@@ -702,11 +704,11 @@ async function boot(){
   }
   await Promise.all([
    ...spriteNames.map(async name=>{sprites[name]=await load(new Image(),'sprites/'+name+'.webp');}),
-   ...CATS.slice(1).map(async(cat,index)=>{characterSheets[index+1]=await load(new Image(),'cats/'+cat.id+'-poses.webp');}),
+   ...CATS.slice(1).map(async(cat,index)=>{characterSheets[index+1]=await load(new Image(),'cats/'+cat.id+'-poses.webp?v=pawfit1');}),
    ...PACKAGES.filter(([,flavor])=>flavor).map(async([,flavor])=>{
     sprites[flavor]=await load(new Image(),'bags/'+flavor+'.webp?v=krsnack1');
    }),
-   load(foilMasks,'cats/ending-foil-masks.webp'),load(gripAtlas,'hands/teal-grips.webp'),load(treat,'churu.webp'),
+   load(foilMasks,'cats/ending-foil-masks.webp?v=pawfit1'),load(gripAtlas,'hands/teal-grips.webp'),load(treat,'churu.webp'),
    load(reactionCats,'cats/churu-reactions.webp'),load(feverCats,'cats/fever.webp')
   ]);
   buildPicker();drawThumbs();$('#loading').hidden=true;game.change('home');requestAnimationFrame(tick);
