@@ -74,7 +74,7 @@ $('#action').onclick=()=>{
 $('#home').onclick=()=>{game.release(false);game.change(['select','demo'].includes(game.state)?'home':'select');};
 $('#demo').onclick=()=>game.change('demo');
 $('#share').onclick=shareRecord;
-$('#pause').onclick=()=>game.pause();$('#preview').onclick=()=>game.preview();$('#replay-ending').onclick=()=>game.preview();
+$('#pause').onclick=()=>game.pause();$('#preview').onclick=()=>game.preview();
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.remove('boop');void b.offsetWidth;b.classList.add('boop');});
 function refreshSelection(){
  document.querySelectorAll('.cat-card').forEach(button=>{
