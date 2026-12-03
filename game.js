@@ -1,8 +1,9 @@
+import {HIDE_DISTANCE} from './cheese-cues.mjs';
 import {spriteNames,clips} from './sprites/manifest.js';
 import {prepareRecord,shareRecord,saveBest} from './record.js?v=title1';
 import {seamMotion} from './foil.js';
 import {soundEvent,soundFrame,endingSound} from './soundtrack.js?v=purple6';
-import {Game,CATS,TEMPERAMENTS,CAUGHT_BEAT,ENDING_DURATION,PACKAGES,packageForStage} from './game-core.mjs?v=snackart2';
+import {Game,CATS,TEMPERAMENTS,CAUGHT_BEAT,ENDING_DURATION,PACKAGES,packageForStage} from './game-core.mjs?v=cheese4';
 const $=s=>document.querySelector(s), canvas=$('#scene'),ctx=canvas.getContext('2d');
 const sprites={},thumbs=[];
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
@@ -26,9 +27,10 @@ function event(e){
  if(e.type==='snack'){emit(180,348,'crumb',14);flash=.12;}
 }
 function setHidden(sel,v){$(sel).hidden=v;}
-let swipeOrigin=null;
+let swipeOrigin=null, lastContact=null, hideOrigin=null, hideVersion=-1;
 let trails=[];
 let firstTreatTime=0;
+const originalLesson=$('#tutorial ol').innerHTML;
 function syncUI(){
  document.body.classList.remove('demo-fever');
  swipeOrigin=null;trails=[];
@@ -40,15 +42,30 @@ function syncUI(){
  $('#hint').textContent=hints[state]||'';
  if(state==='home'){resetHomePackages();setHidden('#demo',false);setHidden('#title',false);setHidden('#action',false);action.textContent='▶ 간식 작전 시작';}
  if(state==='select'){setHidden('#picker',false);setHidden('#action',false);setHidden('#home',false);action.textContent=`▶ ${game.cat.name} 선택`;home.textContent='처음으로';refreshSelection();}
- if(state==='tutorial'){setHidden('#tutorial',false);setHidden('#cat-tag',false);setHidden('#action',false);setHidden('#home',false);action.textContent='▶ 작전 개시!';}
- if(state==='play'){setHidden('#hud',false);setHidden('#cat-tag',false);}
+ if(state==='tutorial'){
+  if(game.cat.id==='cheese'){
+   $('#tutorial ol').innerHTML='<li><b>01</b><span>귀가 쫑긋하면 <em>톡톡</em><small>앞발을 뻗으면 한 번 꾹, 실눈이 열리면 손 떼기.</small></span></li><li><b>02</b><span>51단계부터 고개를 홱!</span></li><li><b>↔</b><span>시선 반대쪽으로 봉지 숨기기<small>7봉지마다 피버! 날아오는 츄르를 잘라요.</small></span></li>';
+   $('#hint').textContent='치즈의 잠버릇을 보고 손을 바꿔요.';
+  }else $('#tutorial ol').innerHTML=originalLesson;
+  setHidden('#tutorial',false);setHidden('#cat-tag',false);setHidden('#action',false);setHidden('#home',false);action.textContent='▶ 작전 개시!';}
+ if(state==='play'){if(game.cues)$('#hint').textContent='귀는 톡톡 · 앞발은 꾹 · 실눈엔 쉿';setHidden('#hud',false);setHidden('#cat-tag',false);}
  if(state==='fever'||state==='settling'){
   setHidden('#hud',false);setHidden('#notice',false);
   $('#hint').textContent=state==='fever'?'날아오는 츄르를 쓱! · 키보드는 SPACE':'다시 살금살금…';
   $('#notice').textContent=state==='fever'?'츄르다! 빠르게 쓱쓱!':game.combo?'맛있다냥… 이제 한숨 잘래.':'다시 스르르…';
   $('#notice').dataset.tone='success';
  }
- if(state==='demo'){setHidden('#action',false);setHidden('#home',false);action.textContent='▶ 직접 해보기';home.textContent='처음으로';}
+ if(state==='demo'){setHidden('#home',false);home.textContent='처음으로';}
+ if(state==='lessonPassed'){
+  setHidden('#action',false);setHidden('#home',false);home.textContent='처음으로';
+  action.textContent=game.cues.step===3?'안내 마치기':'다음 동작';
+  $('#hint').textContent=['톡톡! 한 봉지를 다 뜯었어요.','꾹! 한 봉지를 다 뜯었어요.','제때 손을 떼서 봉지를 지켰어요.','치즈의 시선을 피해 봉지를 숨겼어요.'][game.cues.step];
+ }
+ if(state==='practiceReady'){
+  setHidden('#action',false);setHidden('#home',false);
+  action.textContent='연습 시작';home.textContent='처음으로';
+  $('#hint').textContent='네 동작을 모두 익혔어요. 이제 치즈와 연습해요!';
+ }
  if(state==='paused'){setHidden('#title',false);$('#title .eyebrow').textContent='TAKE A BREAK';$('#title h1').innerHTML='잠깐, 멈춤!';$('#title .edition').textContent='봉지도 고양이도 잠시 쉬는 중';setHidden('#action',false);setHidden('#home',false);action.textContent='▶ 계속하기';}
  if(state==='ending'||state==='preview'){
   const caught=state==='ending'&&game.lastReason==='caught';
@@ -60,19 +77,20 @@ function syncUI(){
   $('#result-kicker').textContent=game.lastReason==='caught'?'CAUGHT! · 간식 압수':'TIME UP · 작전 종료';$('#result-title').textContent=game.lastReason==='caught'?`${game.cat.name}에게 들켰다냥!`:'한밤의 간식 작전 완료!';$('#result-score').textContent=String(game.points).padStart(2,'0');$('#result-desc').textContent=game.points>=5?'바스락의 달인! 다음엔 더 조용히.':game.points?'잘 뜯었다냥! 잠깐씩 쉬는 게 비결.':'귀가 쫑긋하면 멈춰라냥. 다시 도전!';
  }
  if(state==='result'){
+  if(game.cues?.mistake)$('#result-desc').textContent=game.cues.mistake;
   $('#result-desc').textContent+=' · 츄르 '+game.churu+'개';
   $('#result-level').textContent=game.cat.name+' · '+game.temperament.name+' · 내 최고 '+roundBest+'봉지';
   prepareRecord(game,feverCats,packageSprite(packageForStage(game.level+1)).img,$('#result-kicker').textContent,roundBest);
  }
  if(state==='home'){$('#title .eyebrow').textContent='MIDNIGHT SNACK CLUB';$('#title h1').innerHTML='한밤에<br><em>몰래 뜯냥</em>';$('#title .edition').textContent='잠든 고양이 몰래 과자 봉지 뜯기';}
  $('#cat-tag').textContent=`${game.cat.name} · ${game.temperament.name}`;$('#cat-label').textContent='';
- canvas.setAttribute('aria-label',`${game.cat.name}, ${state==='fever'?'날아오는 츄르를 드래그로 자르기':state==='play'?'봉지 어디든 길게 눌러 뜯기':'고양이와 과자 봉지'}`);
+ canvas.setAttribute('aria-label',`${game.cat.name}, ${state==='fever'?'날아오는 츄르를 드래그로 자르기':state==='play'?(game.cues?'치즈의 동작에 맞춰 톡톡, 꾹, 멈추기 또는 옆으로 밀기':'봉지 어디든 길게 눌러 뜯기'):'고양이와 과자 봉지'}`);
 }
 $('#action').onclick=()=>{
- switch(game.state){case'demo':case'home':game.change('select');break;case'select':game.change('tutorial');break;case'tutorial':case'result':game.start();break;case'paused':game.resume();break;case'ending':if(game.lastReason==='caught')game.start();else game.change('result');break;case'preview':game.change(game.previewReturn);break;}
+ switch(game.state){case'lessonPassed':game.nextLesson();break;case'practiceReady':game.startFreePractice();break;case'home':game.change('select');break;case'select':game.change('tutorial');break;case'tutorial':case'result':game.start();break;case'paused':game.resume();break;case'ending':if(game.lastReason==='caught')game.start();else game.change('result');break;case'preview':game.change(game.previewReturn);break;}
 };
-$('#home').onclick=()=>{game.release(false);game.change(['select','demo'].includes(game.state)?'home':'select');};
-$('#demo').onclick=()=>game.change('demo');
+$('#home').onclick=()=>{game.release(false);game.change(['select','demo','lessonPassed','practiceReady'].includes(game.state)?'home':'select');};
+$('#demo').onclick=()=>game.practice();
 $('#share').onclick=shareRecord;
 $('#pause').onclick=()=>game.pause();$('#preview').onclick=()=>game.preview();
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.remove('boop');void b.offsetWidth;b.classList.add('boop');});
@@ -114,7 +132,7 @@ function buildPicker(){
 const playBag={x:180,y:489};
 function inGripArea(p){
  // Envelope of all three bag sprites, including their bent seams and bottom corners.
- return Math.abs(p.x-playBag.x)<=90 && p.y>=playBag.y-178 && p.y<=playBag.y+5;
+ return Math.abs(p.x-playBag.x-(game.cues?.slide||0))<=90 && p.y>=playBag.y-178 && p.y<=playBag.y+5;
 }
 function pos(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.x)*360/r.width,y:(e.clientY-r.y)*640/r.height};}
 function startInput(){
@@ -132,6 +150,7 @@ function pointerDown(e){
   if(!inGripArea(point))return;
   if(!startInput())return;
  }
+ lastContact=point;hideOrigin=point;hideVersion=game.cues?.version;
  pointerId=e.pointerId;
  e.currentTarget.setPointerCapture(pointerId);
  e.preventDefault();
@@ -144,6 +163,12 @@ function releasePointer(e){
 function pointerMove(e){
  if(pointerId!==e.pointerId)return;
  const p=pos(e);
+ if(game.cues?.kind==='turn'&&['play','demo'].includes(game.state)){
+  if(hideVersion!==game.cues.version){hideOrigin=lastContact;hideVersion=game.cues.version;}
+  lastContact=p;
+  game.cues.drag(game,p.x-hideOrigin.x,p.y-hideOrigin.y);return;
+ }
+ lastContact=p;
  if(game.state==='fever'){
   if(swipeOrigin){
    trails.push({a:swipeOrigin,b:p,time:game.clock});game.swipe(swipeOrigin,p);swipeOrigin=p;
@@ -153,11 +178,16 @@ function pointerMove(e){
  if(!inGripArea(p)&&(p.x<10||p.x>350||p.y<255||p.y>570))releasePointer(e);
 }
 
+// WebKit can start native long-press selection independently of pointerdown.
+canvas.addEventListener('touchstart', event => {
+ if (event.cancelable && (game.state === 'play' || game.state === 'fever' || game.state === 'demo')) event.preventDefault();
+}, { passive: false });
  canvas.onpointerdown=pointerDown;
  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=releasePointer;
  canvas.onpointermove=pointerMove;
  canvas.oncontextmenu=e=>e.preventDefault();
-window.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();if(!e.repeat&&pointerId===null){if(game.state==='fever')game.keyboardSlice();else if(startInput())spaceHeld=true;}}if(e.code==='Escape'){if(game.state==='paused')game.resume();else game.pause();}});
+window.addEventListener('keydown',e=>{if(spaceHeld&&game.cues?.kind==='turn'&&['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();game.cues.drag(game,e.code==='ArrowLeft'?-HIDE_DISTANCE:HIDE_DISTANCE,0);}
+ if(e.code==='Space'&&(['play','demo','fever'].includes(game.state)||!e.target.closest('button'))){e.preventDefault();if(!e.repeat&&pointerId===null){if(game.state==='fever')game.keyboardSlice();else if(startInput())spaceHeld=true;}}if(e.code==='Escape'){if(game.state==='paused')game.resume();else game.pause();}});
 window.addEventListener('keyup',e=>{if(e.code==='Space'&&spaceHeld){spaceHeld=false;nextBagHeld=false;game.release();}});
 function suspend(){game.pause();}document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});window.addEventListener('blur',suspend);
 
@@ -276,10 +306,12 @@ function bag(x,y,{scale=1,progress=0,tension=0,time=0,open=false,flat=false,rota
  let tipY=gripY-42*Math.sin(flight*Math.PI)+12*flight;
  const count=open&&!hands?0:Math.ceil(loose/2.5);
  const stripLoad=open?1:clamp(pull);
+ // Keep the cheese cue visible above the hands even at full seam length.
+ const liftFactor=hands&&game.cues&&['play','demo'].includes(game.state)?.54:1;
  const segments=[];
  for(let k=0;k<count;k++){
   const u=(k+.5)/count;
-  const angle=-stripLoad*(.28+.64*Math.sin(Math.PI*u)+.21*motion.position)
+  const angle=-stripLoad*liftFactor*(.28+.64*Math.sin(Math.PI*u)+.21*motion.position)
     +(1-stripLoad)*(.44*Math.sin(Math.PI*u)-.14)+flight*(u-.3)*1.4;
   const length=loose/count;
   segments.push({x:tipX,y:tipY,u,angle,length,k});
@@ -503,7 +535,7 @@ function updateHUD(){
  const tag=$('#cat-tag');
  tag.hidden=Boolean(message);
  if(!message){
-  let line=sleepTalk[g.cat.id];
+  let line=g.cues?cueNames[g.cues.kind]+' · '+cueAction(g.cues):sleepTalk[g.cat.id];
   if(g.warning==='ear')line=g.cat.warnings[0];
   if(g.warning==='peek')line=g.cat.warnings[1+g.level%2];
   if(tag.textContent!==line)tag.textContent=line;
@@ -603,27 +635,69 @@ function renderFever(){
  $('#risk').style.width=(game.feverLeft*20)+'%';$('#risk').style.background='#ff986a';
  if(!settling && game.combo)$('#notice').textContent=cheers[game.selected];
 }
-function renderDemo(){
- const t=game.stateTime%12;
- const fever=t>=7;
- document.body.classList.toggle('demo-fever',fever);
- const caption=t<2.4?'봉지를 꾹 누르면 절취선이 벌어져요.':t<3.6?'귀가 쫑긋! 조금 더 뜯을까?':t<5?'눈이 열렸어요. 지금 손 떼기!':t<7?'다시 잠들면 이어서 꾹.':'7봉지마다 피버! 츄르를 가로질러 쓱!';
- if($('#hint').textContent!==caption)$('#hint').textContent=caption;
- if(fever){
-  happyCat(game.selected,(t-7)%1.5);
-  const age=(t-7)%1.45;
-  for(const side of [-1,1]){
-   const x=180+side*(78-age*42);
-   drawPacket({x,y:583-480*age+270*age*age,angle:side*(age-.4),cut:age>.57,split:Math.max(0,age-.57)});
-  }
-  if(age>.46&&age<.85)line([[74,435],[100+210*ramp(age,.46,.73),381]],'#9affe0',4);
-  text('츄르 2개 = 시간 +1초',180,523,12,'#ffe494');
-  return;
+const cheeseSheet=new Image();
+// Assemble the deformed pose on a pixel-aligned surface before rotating it.
+const cheeseFrame=document.createElement('canvas');
+cheeseFrame.width=384;
+cheeseFrame.height=288;
+const cheeseBrush=cheeseFrame.getContext('2d');
+cheeseBrush.imageSmoothingEnabled=false;
+const cueNames={ear:'귀 쫑긋',paw:'앞발 기지개',eye:'실눈',turn:'고개 돌리기'};
+function cueAction(c){
+ return {ear:'귀가 쫑긋한 동안 계속 톡톡',paw:'한 번 길게 꾹',eye:'손을 떼고 쉿',turn:c.direction<0?'봉지를 오른쪽으로 쓱 →':'← 봉지를 왼쪽으로 쓱'}[c.kind];
+}
+function drawCheeseCue(c){
+ const pose=['ear','paw','eye','turn'].indexOf(c.kind);
+ const t=ramp(c.age,0,c.readTime);
+ const pulse=Math.sin(c.age*14)*Math.exp(-c.age*2.8);
+ ctx.save();ctx.translate(185,256);
+ if(c.kind==='turn')ctx.scale(c.direction,1);
+ ctx.rotate(c.kind==='turn'?.045*t:c.kind==='ear'?.024*pulse:0);
+ // Warp contiguous strips around the planted paws. The stretch is concentrated
+ // on the extended foreleg; the ear flick lifts only the upper silhouette.
+ const sourceX=pose%2*256,sourceY=Math.floor(pose/2)*192;
+ const stretching=c.kind==='paw';
+ const reach=stretching?ramp(c.age,c.readTime*.32,c.readTime):0;
+ const shoulderRise=stretching?5*Math.sin(Math.PI*t):0;
+ cheeseBrush.clearRect(0,0,cheeseFrame.width,cheeseFrame.height);
+ const edge=x=>x-(stretching?14*(1-reach)*ramp(x,162,242):0);
+ for(let x=0;x<256;x+=4){
+  const earLift=c.kind==='ear'?6*Math.sin(c.age*16)*Math.exp(-c.age*1.8)*ramp(x,55,100)*(1-ramp(x,200,238)):0;
+  const shoulder=ramp(x,90,142)*(1-ramp(x,175,220));
+  const pawY=stretching?-7*(1-reach)*ramp(x,176,240):0;
+  const height=126+earLift+shoulderRise*shoulder+1.1*Math.sin(c.age*4);
+  const left=Math.round(192+(edge(x)-128)*1.44);
+  const right=Math.round(192+(edge(x+4)-128)*1.44);
+  const bottom=288+Math.round(pawY*2);
+  const pixels=Math.round(height*2);
+  cheeseBrush.drawImage(cheeseSheet,sourceX+x,sourceY,4,192,left,bottom-pixels,right-left,pixels);
  }
- const pose=t<2.4||t>=5?'cat-sleep':t<3.6?'cat-ear-warning':'cat-startled';
- catSprite(game.selected,pose,clipFrame(pose,t,true),185,256,.51);
- const progress=.55*ramp(t,0,3.6)+.45*ramp(t,5,7);
- bag(playBag.x,playBag.y,{progress,tension:t<3.6||t>=5?.85:0,time:t,hands:true,open:false});
+ ctx.drawImage(cheeseFrame,-96,-144,192,144);
+ ctx.restore();
+}
+function renderDemo(){
+ const c=game.cues;
+ const passed=game.state==='lessonPassed';
+ const waitingForGrip=c.guided&&c.kind==='eye'&&!c.eyeOpen;
+ drawCheeseCue(waitingForGrip?{...c,kind:'paw'}:c);
+ const opened=passed&&game.tear>=1;
+ bag(playBag.x+c.slide,playBag.y,{wrapper:c.guided?PACKAGES[c.step]:PACKAGES[0],progress:opened?1:game.visualTear,tension:game.tension,time:game.clock,hands:!passed,open:opened});
+ ctx.fillStyle='#0a182ee8';ctx.fillRect(38,66,284,35);
+ const title=c.guided?'따라하기 '+(c.step+1)+'/4':'뜯은 봉지 '+game.points+'개';
+ text(title+'  '+cueNames[c.kind],180,89,13,'#ffde91');
+ if(passed)return;
+ if(c.guided){
+  const phase=(c.age%1.4)/1.4;
+  const contact=c.kind==='ear'?Math.abs(Math.sin(phase*Math.PI*2)):c.kind==='eye'&&!waitingForGrip?ramp(phase,.12,.7):1-ramp(phase,0,.3);
+  const slide=c.kind==='turn'?-c.direction*62*ramp(phase,.22,.82):0;
+  ctx.save();ctx.translate(180+slide,397-24*contact);
+  if(contact<.25){ctx.strokeStyle='#ffdc78';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,9+phase*5,0,Math.PI*2);ctx.stroke();}
+  // Fingertip at the origin, palm offset to leave the touch target visible.
+  poly([[0,0],[4,0],[7,4],[7,15],[11,14],[15,16],[19,16],[23,19],[26,21],[25,33],[19,40],[8,38],[-5,23],[-4,19],[0,19],[4,23],[-2,5]],'#ffddb1','#553524');
+  ctx.restore();
+ }
+ const hint=waitingForGrip?'봉지를 꾹 잡고 치즈의 눈을 보세요':c.kind==='eye'&&c.guided?'실눈이 열렸어요 · 봉지에서 손을 떼세요':cueAction(c);
+ $('#hint').textContent=c.mistake?c.mistake+'  '+hint:hint;
 }
 const homeCycle=4.5, homeTransition=.72;
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -660,7 +734,12 @@ function render(dt){
  // Slow window motes give the room life without moving the play target.
  for(let j=0;j<7;j++){ctx.globalAlpha=.22+.12*Math.sin(g.clock+j);ctx.fillStyle='#f9d797';ctx.fillRect(85+(j*37)%190+Math.sin(g.clock*.3+j)*2,40+(j*53+g.clock*3)%190,1,1);}ctx.globalAlpha=1;
  if(g.state==='home'){idleCat();drawHomePackage(dt);}
- else if(g.state==='demo')renderDemo();
+ else if(g.state==='demo'||g.state==='lessonPassed')renderDemo();
+ else if(g.state==='practiceReady'){
+  idleCat();bag(playBag.x,playBag.y,{});
+  ctx.fillStyle='#0a182ee8';ctx.fillRect(70,64,220,38);
+  text('준비됐어요!',180,89,17,'#ffde91');
+ }
  else if(g.state==='fever'||g.state==='settling'){renderFever();}
  else if(g.state==='ending'||g.state==='preview'){
   const caught=g.state==='ending'&&g.lastReason==='caught';
@@ -669,17 +748,17 @@ function render(dt){
   if(time<0){
    catSprite(g.selected,'cat-startled',3,185,256,.51);
    bag(playBag.x,playBag.y,{progress:g.visualTear,tension:g.tension,time:g.clock-g.stateTime,hands:true});
-  }else{sceneCaption(time);ending(time);}
+  }else{sceneCaption(time);if(caught&&g.cues?.mistake&&time<3.4)$('#scene-line').textContent=g.cues.mistake;ending(time);}
  }
  else if(g.state==='result'){ending(7.9,true);}
  else if(g.state==='select'){
   idleCat(180,497,.40);bag(285,492,{scale:.43});text(g.cat.tag,180,525,10,'#ffe1a3');
  }else{
-  idleCat();
+  if(g.state==='play'&&g.cues&&!g.complete)drawCheeseCue(g.cues);else idleCat();
   const isPlay=g.state==='play';const p=isPlay?g.visualTear:0;
   let bagY=playBag.y,alpha=1,scale=1;
   if(g.complete){const done=1.05-g.complete,exit=ramp(done,.48,.96);bagY-=exit*32;alpha=1-exit;scale=1+Math.sin(ramp(done,0,.3)*Math.PI)*.035;}
-  bag(playBag.x,bagY,{progress:p,tension:isPlay?g.tension:0,time:g.clock,open:g.complete>0,alpha,scale,hands:isPlay});
+  bag(playBag.x+(g.cues?.slide||0),bagY,{progress:p,tension:isPlay?g.tension:0,time:g.clock,open:g.complete>0,alpha,scale,hands:isPlay});
   if(g.state==='play'&&!g.holding&&g.complete===0&&!g.warning){const pulse=(Math.sin(g.clock*3)+1)/2;ctx.globalAlpha=.4+pulse*.4;ctx.setLineDash([3,3]);line([[108,347],[252,347]],'#fff0b9',1);ctx.setLineDash([]);ctx.globalAlpha=1;}
  }
  renderParticles(dt);if(flash>0){ctx.fillStyle=`rgba(255,219,155,${flash*.3})`;ctx.fillRect(0,0,360,640);flash=Math.max(0,flash-dt);}
@@ -703,6 +782,7 @@ async function boot(){
    return img;
   }
   await Promise.all([
+   load(cheeseSheet,'sprites/cheese-cues.webp?v=paw2'),
    ...spriteNames.map(async name=>{sprites[name]=await load(new Image(),'sprites/'+name+'.webp');}),
    ...CATS.slice(1).map(async(cat,index)=>{characterSheets[index+1]=await load(new Image(),'cats/'+cat.id+'-poses.webp?v=pawfit1');}),
    ...PACKAGES.filter(([,flavor])=>flavor).map(async([,flavor])=>{

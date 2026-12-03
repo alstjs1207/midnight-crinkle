@@ -74,3 +74,6 @@ body[data-state="paused"] #title{
 }
 .group-cards .cat-card{font-size:3cqw;color:#ecdfc2}
 .group-cards .cat-card[aria-pressed="true"]{color:#ffdb85}
+
+/* Keep long presses on the play surface inside the game on iOS. */
+#scene { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: none; }

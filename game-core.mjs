@@ -1,3 +1,4 @@
+import {CheeseCues} from './cheese-cues.mjs';
 import {ChuruFlight} from './churu.mjs';
 export const TEMPERAMENTS = {
  gentle:{name:'순진한 고양이',hint:'귀가 느긋하게 움직이고 금세 다시 잠들어요.',alert:.78,settle:1.3},
@@ -42,18 +43,28 @@ export class Game {
    danger:index<5?2.65-.06*index:Math.max(1.2,2.15-.028*(index-5))};
  }
  get feverBonus(){return Math.min(5,Math.floor(this.combo/2));}
- resetRound(){this.rewarded=false;this.sensitivity=.88+this.random()*.24;this.feverLeft=0;this.combo=0;this.churu=0;this.lastSwipe=-Infinity;this.resumeState="play";this.left=ROUND_SECONDS;this.points=0;this.level=0;this.tear=0;this.visualTear=0;this.danger=0;this.holding=false;this.tension=0;this.tensionVelocity=0;this.complete=0;this.warning=null;this.warnTime=0;this.warnStage=0;this.lastReason='';}
+ resetRound(){this.cues=null;this.rewarded=false;this.sensitivity=.88+this.random()*.24;this.feverLeft=0;this.combo=0;this.churu=0;this.lastSwipe=-Infinity;this.resumeState="play";this.left=ROUND_SECONDS;this.points=0;this.level=0;this.tear=0;this.visualTear=0;this.danger=0;this.holding=false;this.tension=0;this.tensionVelocity=0;this.complete=0;this.warning=null;this.warnTime=0;this.warnStage=0;this.lastReason='';}
  change(state){this.holding=false;this.state=state;this.stateTime=0;this.onEvent({type:'state',state});}
  select(index){if(!Number.isInteger(index)||!CATS[index])return;this.selected=index;this.onEvent({type:'select',index});}
- start(){this.resetRound();this.change('play');}
+ start(){this.resetRound();if(this.cat.id==='cheese')this.cues=new CheeseCues(this.random);this.change('play');}
+ practice(){this.select(0);this.resetRound();this.cues=new CheeseCues(this.random,true);this.change('demo');}
+ nextLesson(){
+  if(this.state!=='lessonPassed')return;
+  this.tear=this.visualTear=this.tension=this.tensionVelocity=0;
+  this.cues.slide=0;
+  this.cues.next(1);
+  this.change(this.cues.guided?'demo':'practiceReady');
+ }
+ startFreePractice(){if(this.state==='practiceReady')this.change('demo');}
  hold(){
-  if(this.state!=='play'||this.complete||this.holding)return false;
-  this.holding=true;
+  if(!['demo','play'].includes(this.state)||this.complete||this.holding||this.cues?.glideTime!=null)return false;
+  this.holding=true;this.cues?.press(this);
+  if(!this.holding)return false;
   this.onEvent({type:'grip'});return true;
  }
  release(score=true){
   if(!this.holding)return;
-  this.holding=false;
+  this.holding=false;this.cues?.release(this,score);
   if(score&&this.warnStage===2&&!this.rewarded){
    this.rewarded=true;this.left++;this.onEvent({type:'perfect'});
   }
@@ -61,6 +72,7 @@ export class Game {
  }
  pause(){
   if(!['play','fever','settling'].includes(this.state))return;
+  if(this.cues){this.cues.armed=false;this.cues.presses=0;this.cues.downTime=0;}
   this.resumeState=this.state;this.pausedTime=this.stateTime;this.change('paused');
  }
  swipe(a,b){
@@ -105,25 +117,28 @@ export class Game {
    }
    return;
   }
+  if(this.state==='demo'){
+   this.cues.update(this,dt);
+   if(!this.cues.guided && this.tear>=1){this.points++;this.tear=this.visualTear=0;this.onEvent({type:'snack',points:this.points});}
+   this.updateMaterial(dt);return;
+  }
   if(this.state!=='play')return;
   this.left=Math.max(0,this.left-dt);
   if(!this.left){this.end('timeout');return;}
   if(this.warning)this.warnTime+=dt;
-  if(this.complete>0){this.danger=Math.max(0,this.danger-dt*.67);this.complete=Math.max(0,this.complete-dt);if(this.complete===0){this.rewarded=false;this.danger=0;this.calm();this.tear=this.visualTear=0;this.level=this.points;
+  if(this.complete>0){this.danger=Math.max(0,this.danger-dt*.67);this.complete=Math.max(0,this.complete-dt);if(this.complete===0){this.rewarded=false;this.danger=0;this.calm();this.tear=this.visualTear=0;this.level=this.points;this.cues?.newBag(this.level+1);
    if(this.points%FEVER_INTERVAL===0){
     this.flight=new ChuruFlight(this.random);this.feverLeft=5;this.combo=0;this.lastSwipe=-Infinity;
     this.change('fever');
    }else this.onEvent({type:'newbag'});}}
+  else if(this.cues){this.cues.update(this,dt);if(this.state==="ending")return;}
   else if(this.holding){
    this.danger=Math.min(1,this.danger+dt*this.sensitivity*this.temperament.alert/this.difficulty.danger);
    if(this.danger>=1){this.end('caught');return;}
    const stage=this.danger>=.76?2:this.danger>=.40?1:0;
    if(stage>this.warnStage)this.warn(stage);
    this.tear=Math.min(1,this.tear+dt/this.difficulty.tear);
-   if(this.tear>=1){
-    this.complete=1.05;this.points++;this.release(false);
-    this.onEvent({type:'snack',points:this.points});
-   }
+
   }else{
    this.danger=Math.max(0,this.danger-dt*.96*this.temperament.settle);
    if(this.warning&&this.danger<=.08)this.calm();
@@ -131,10 +146,17 @@ export class Game {
     this.warnStage=1;this.warning='ear';this.warnTime=0;
    }
   }
+   if(!this.complete&&this.tear>=1){
+    this.complete=1.05;this.points++;this.release(false);
+    this.onEvent({type:'snack',points:this.points});
+   }
+  this.updateMaterial(dt);
+ }
+ updateMaterial(dt){
   const target=this.holding?1:0;
   this.tensionVelocity+=((target-this.tension)*160-this.tensionVelocity*18)*dt;
   this.tension+=this.tensionVelocity*dt;
   this.visualTear+=(this.tear-this.visualTear)*(1-Math.exp(-dt*14));
  }
- snapshot(){return {targets:this.state==='fever'?this.flight.packets.filter(p=>!p.cut).map(({x,y})=>({x,y})):[],feverLeft:this.feverLeft,churu:this.churu,combo:this.combo,state:this.state,selected:this.selected,cat:this.cat.id,temperament:this.cat.temperament,left:this.left,points:this.points,level:this.level,tear:this.tear,visualTear:this.visualTear,danger:this.danger,holding:this.holding,tension:this.tension,complete:this.complete,warning:this.warning,warnStage:this.warnStage,stateTime:this.stateTime,lastReason:this.lastReason};}
+ snapshot(){return {cue:this.cues?{...this.cues,random:undefined}:null,targets:this.state==='fever'?this.flight.packets.filter(p=>!p.cut).map(({x,y})=>({x,y})):[],feverLeft:this.feverLeft,churu:this.churu,combo:this.combo,state:this.state,selected:this.selected,cat:this.cat.id,temperament:this.cat.temperament,left:this.left,points:this.points,level:this.level,tear:this.tear,visualTear:this.visualTear,danger:this.danger,holding:this.holding,tension:this.tension,complete:this.complete,warning:this.warning,warnStage:this.warnStage,stateTime:this.stateTime,lastReason:this.lastReason};}
 }

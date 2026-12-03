@@ -5,7 +5,7 @@ function generator(seed){
 }
 for(const [key,group] of Object.entries(TEMPERAMENTS)){
  const scores=[],ends={clear:0,caught:0,timeout:0};
- const index=CATS.findIndex(cat=>cat.temperament===key);
+ const index=CATS.findIndex(cat=>cat.temperament===key && cat.id!=='cheese');
  for(let seed=1;seed<=1000;seed++){
   const player=generator(seed*173),g=new Game({random:generator(seed*269)});
   g.select(index);g.start();

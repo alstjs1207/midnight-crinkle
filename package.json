@@ -5,6 +5,12 @@
   "type": "module",
   "scripts": {
     "start": "python3 -m http.server 8766 --bind 127.0.0.1",
-    "test": "node --test game-core.test.mjs"
+    "test": "node --test game-core.test.mjs",
+    "build:web": "node scripts/build-web.mjs",
+    "build": "npm run build:web && ait build"
+  },
+  "devDependencies": {
+    "@apps-in-toss/web-framework": "3.12.0",
+    "esbuild": "0.28.2"
   }
 }
