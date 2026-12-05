@@ -1,0 +1,66 @@
+[
+  {
+    "cat": "치즈",
+    "difficulty": "보통",
+    "points": 0,
+    "passed": true
+  },
+  {
+    "cat": "까망이",
+    "difficulty": "민감",
+    "points": 123,
+    "passed": true
+  },
+  {
+    "cat": "턱시도",
+    "difficulty": "보통",
+    "points": 14,
+    "passed": true
+  },
+  {
+    "cat": "삼색이",
+    "difficulty": "예민",
+    "points": 21,
+    "passed": true
+  },
+  {
+    "cat": "흰둥이",
+    "difficulty": "보통",
+    "points": 28,
+    "passed": true
+  },
+  {
+    "cat": "회장님",
+    "difficulty": "순진",
+    "points": 35,
+    "passed": true
+  },
+  {
+    "cat": "샴이",
+    "difficulty": "민감",
+    "points": 42,
+    "passed": true
+  },
+  {
+    "cat": "복실이",
+    "difficulty": "순진",
+    "points": 49,
+    "passed": true
+  },
+  {
+    "cat": "점박이",
+    "difficulty": "예민",
+    "points": 56,
+    "passed": true
+  },
+  {
+    "cat": "할배냥",
+    "difficulty": "순진",
+    "points": 63,
+    "passed": true
+  },
+  {
+    "staleResultGuard": true,
+    "shareFileAndText": true
+  }
+]

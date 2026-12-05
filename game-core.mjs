@@ -1,4 +1,4 @@
-import {CheeseCues} from './cheese-cues.mjs';
+import {CheeseCues} from './cheese-cues.mjs?v=8';
 import {ChuruFlight} from './churu.mjs';
 export const TEMPERAMENTS = {
  gentle:{name:'순진한 고양이',hint:'귀가 느긋하게 움직이고 금세 다시 잠들어요.',alert:.78,settle:1.3},
@@ -6,6 +6,7 @@ export const TEMPERAMENTS = {
  alert:{name:'예민한 고양이',hint:'귀가 빨리 돌아와요. 쫑긋하면 잠깐 멈춰요.',alert:1.24,settle:.9},
  sensitive:{name:'민감한 고양이',hint:'눈을 뜨면 바로 떼세요. 다시 잠들 때까지 기다려요.',alert:1.5,settle:.78}
 };
+export function usesCuePatterns(cat){return cat.temperament==='normal'||cat.temperament==='alert';}
 export const CATS = [
  {id:'cheese',temperament:'normal',name:'치즈',color:'#ee922c',type:'orange',tag:'간식은 내가 접수한다냥',desc:'봉지를 뺏어 눈 감고 오독오독.',ending:['이 봉지는 이제 내 거다냥!','눈 감고… 오독오독. 행복하다냥.'],warnings:['귀 레이더, 가동…','냄새가 수상하다냥?','꼬리가 씰룩! 손 떼라냥!']},
  {id:'black',temperament:'sensitive',name:'까망이',color:'#3f485c',type:'black',tag:'어둠 속 간식 도둑',desc:'눈만 번쩍! 앞발로 봉지를 슬쩍.',ending:['어둠 속에서… 눈이 번쩍!','앞발만 쓱. 아무도 못 봤다냥.'],warnings:['어둠 속 귀가 쫑긋…','누가 바스락거렸냥?','눈이 번쩍! 그대로 멈춰!']},
@@ -46,16 +47,16 @@ export class Game {
  resetRound(){this.cues=null;this.rewarded=false;this.sensitivity=.88+this.random()*.24;this.feverLeft=0;this.combo=0;this.churu=0;this.lastSwipe=-Infinity;this.resumeState="play";this.left=ROUND_SECONDS;this.points=0;this.level=0;this.tear=0;this.visualTear=0;this.danger=0;this.holding=false;this.tension=0;this.tensionVelocity=0;this.complete=0;this.warning=null;this.warnTime=0;this.warnStage=0;this.lastReason='';}
  change(state){this.holding=false;this.state=state;this.stateTime=0;this.onEvent({type:'state',state});}
  select(index){if(!Number.isInteger(index)||!CATS[index])return;this.selected=index;this.onEvent({type:'select',index});}
- start(){this.resetRound();if(this.cat.id==='cheese')this.cues=new CheeseCues(this.random);this.change('play');}
+ start(){this.resetRound();if(usesCuePatterns(this.cat))this.cues=new CheeseCues(this.random);this.change('play');}
  practice(){this.select(0);this.resetRound();this.cues=new CheeseCues(this.random,true);this.change('demo');}
  nextLesson(){
   if(this.state!=='lessonPassed')return;
   this.tear=this.visualTear=this.tension=this.tensionVelocity=0;
   this.cues.slide=0;
   this.cues.next(1);
-  this.change(this.cues.guided?'demo':'practiceReady');
+  if(this.cues.guided)this.change('demo');
+  else {this.resetRound();this.change('home');}
  }
- startFreePractice(){if(this.state==='practiceReady')this.change('demo');}
  hold(){
   if(!['demo','play'].includes(this.state)||this.complete||this.holding||this.cues?.glideTime!=null)return false;
   this.holding=true;this.cues?.press(this);
@@ -72,7 +73,7 @@ export class Game {
  }
  pause(){
   if(!['play','fever','settling'].includes(this.state))return;
-  if(this.cues){this.cues.armed=false;this.cues.presses=0;this.cues.downTime=0;}
+  if(this.cues){this.cues.armed=false;this.cues.lastPawTapAt=null;this.cues.downTime=0;}
   this.resumeState=this.state;this.pausedTime=this.stateTime;this.change('paused');
  }
  swipe(a,b){
@@ -102,6 +103,10 @@ export class Game {
   // Pausing freezes every simulation value, including the ending and bag springs.
   if(this.state==='paused'||!Number.isFinite(dt)||dt<=0)return;
   dt=Math.min(dt,.05);this.clock+=dt;this.stateTime+=dt;
+  if(this.state==='lessonPassed'){
+   if(this.stateTime>=.4)this.nextLesson();
+   return;
+  }
   if(this.state==='ending'&&this.stateTime>=ENDING_DURATION+(this.lastReason==='caught'?CAUGHT_BEAT:0)){this.change('result');return;}
   if(this.state==='preview'&&this.stateTime>=ENDING_DURATION){this.change(this.previewReturn);return;}
   if(this.state==='fever'){
@@ -119,7 +124,6 @@ export class Game {
   }
   if(this.state==='demo'){
    this.cues.update(this,dt);
-   if(!this.cues.guided && this.tear>=1){this.points++;this.tear=this.visualTear=0;this.onEvent({type:'snack',points:this.points});}
    this.updateMaterial(dt);return;
   }
   if(this.state!=='play')return;

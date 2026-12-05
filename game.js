@@ -1,9 +1,9 @@
-import {HIDE_DISTANCE} from './cheese-cues.mjs';
+import {HIDE_DISTANCE} from './cheese-cues.mjs?v=8';
 import {spriteNames,clips} from './sprites/manifest.js';
-import {prepareRecord,shareRecord,saveBest} from './record.js?v=title1';
+import {prepareRecord,shareRecord,saveBest} from './record.js?v=card2';
 import {seamMotion} from './foil.js';
 import {soundEvent,soundFrame,endingSound} from './soundtrack.js?v=purple6';
-import {Game,CATS,TEMPERAMENTS,CAUGHT_BEAT,ENDING_DURATION,PACKAGES,packageForStage} from './game-core.mjs?v=cheese4';
+import {Game,CATS,usesCuePatterns,TEMPERAMENTS,CAUGHT_BEAT,ENDING_DURATION,PACKAGES,packageForStage} from './game-core.mjs?v=lessonhome';
 const $=s=>document.querySelector(s), canvas=$('#scene'),ctx=canvas.getContext('2d');
 const sprites={},thumbs=[];
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
@@ -32,6 +32,8 @@ let trails=[];
 let firstTreatTime=0;
 const originalLesson=$('#tutorial ol').innerHTML;
 function syncUI(){
+ if(game.state==='home')seenCoach.clear();
+ coach.hidden=true;
  document.body.classList.remove('demo-fever');
  swipeOrigin=null;trails=[];
  const state=game.state;document.body.dataset.state=state;viewTime=0;noticeText='';
@@ -43,12 +45,12 @@ function syncUI(){
  if(state==='home'){resetHomePackages();setHidden('#demo',false);setHidden('#title',false);setHidden('#action',false);action.textContent='▶ 간식 작전 시작';}
  if(state==='select'){setHidden('#picker',false);setHidden('#action',false);setHidden('#home',false);action.textContent=`▶ ${game.cat.name} 선택`;home.textContent='처음으로';refreshSelection();}
  if(state==='tutorial'){
-  if(game.cat.id==='cheese'){
-   $('#tutorial ol').innerHTML='<li><b>01</b><span>귀가 쫑긋하면 <em>톡톡</em><small>앞발을 뻗으면 한 번 꾹, 실눈이 열리면 손 떼기.</small></span></li><li><b>02</b><span>51단계부터 고개를 홱!</span></li><li><b>↔</b><span>시선 반대쪽으로 봉지 숨기기<small>7봉지마다 피버! 날아오는 츄르를 잘라요.</small></span></li>';
-   $('#hint').textContent='치즈의 잠버릇을 보고 손을 바꿔요.';
+  if(usesCuePatterns(game.cat)){
+   $('#tutorial ol').innerHTML='<li><b>01</b><span>귀가 쫑긋하면 <em>톡톡</em><small>기지개엔 꾹. 고양이가 뒤척이거나 실눈을 뜨면 손을 떼요.</small></span></li><li><b>02</b><span>고개를 홱 돌리면?</span></li><li><b>↔</b><span>시선 반대쪽으로 봉지 숨기기<small>7봉지마다 피버! 날아오는 츄르를 잘라요.</small></span></li>';
+   $('#hint').textContent=game.cat.name+'의 잠버릇을 보고 손을 바꿔요.';
   }else $('#tutorial ol').innerHTML=originalLesson;
   setHidden('#tutorial',false);setHidden('#cat-tag',false);setHidden('#action',false);setHidden('#home',false);action.textContent='▶ 작전 개시!';}
- if(state==='play'){if(game.cues)$('#hint').textContent='귀는 톡톡 · 앞발은 꾹 · 실눈엔 쉿';setHidden('#hud',false);setHidden('#cat-tag',false);}
+ if(state==='play'){if(game.cues)$('#hint').textContent='';setHidden('#hud',false);setHidden('#cat-tag',false);}
  if(state==='fever'||state==='settling'){
   setHidden('#hud',false);setHidden('#notice',false);
   $('#hint').textContent=state==='fever'?'날아오는 츄르를 쓱! · 키보드는 SPACE':'다시 살금살금…';
@@ -57,14 +59,8 @@ function syncUI(){
  }
  if(state==='demo'){setHidden('#home',false);home.textContent='처음으로';}
  if(state==='lessonPassed'){
-  setHidden('#action',false);setHidden('#home',false);home.textContent='처음으로';
-  action.textContent=game.cues.step===3?'안내 마치기':'다음 동작';
-  $('#hint').textContent=['톡톡! 한 봉지를 다 뜯었어요.','꾹! 한 봉지를 다 뜯었어요.','제때 손을 떼서 봉지를 지켰어요.','치즈의 시선을 피해 봉지를 숨겼어요.'][game.cues.step];
- }
- if(state==='practiceReady'){
-  setHidden('#action',false);setHidden('#home',false);
-  action.textContent='연습 시작';home.textContent='처음으로';
-  $('#hint').textContent='네 동작을 모두 익혔어요. 이제 치즈와 연습해요!';
+  setHidden('#home',false);home.textContent='처음으로';
+  $('#hint').textContent=['톡톡! 한 봉지를 다 뜯었어요.','꾹! 한 봉지를 다 뜯었어요.','제때 손을 떼서 봉지를 지켰어요.','봉지를 숨겼어요! 튜토리얼 완료!'][game.cues.step];
  }
  if(state==='paused'){setHidden('#title',false);$('#title .eyebrow').textContent='TAKE A BREAK';$('#title h1').innerHTML='잠깐, 멈춤!';$('#title .edition').textContent='봉지도 고양이도 잠시 쉬는 중';setHidden('#action',false);setHidden('#home',false);action.textContent='▶ 계속하기';}
  if(state==='ending'||state==='preview'){
@@ -84,12 +80,12 @@ function syncUI(){
  }
  if(state==='home'){$('#title .eyebrow').textContent='MIDNIGHT SNACK CLUB';$('#title h1').innerHTML='한밤에<br><em>몰래 뜯냥</em>';$('#title .edition').textContent='잠든 고양이 몰래 과자 봉지 뜯기';}
  $('#cat-tag').textContent=`${game.cat.name} · ${game.temperament.name}`;$('#cat-label').textContent='';
- canvas.setAttribute('aria-label',`${game.cat.name}, ${state==='fever'?'날아오는 츄르를 드래그로 자르기':state==='play'?(game.cues?'치즈의 동작에 맞춰 톡톡, 꾹, 멈추기 또는 옆으로 밀기':'봉지 어디든 길게 눌러 뜯기'):'고양이와 과자 봉지'}`);
+ canvas.setAttribute('aria-label',`${game.cat.name}, ${state==='fever'?'날아오는 츄르를 드래그로 자르기':state==='play'?(game.cues?'고양이의 동작에 맞춰 톡톡, 꾹, 멈추기 또는 옆으로 밀기':'봉지 어디든 길게 눌러 뜯기'):'고양이와 과자 봉지'}`);
 }
 $('#action').onclick=()=>{
- switch(game.state){case'lessonPassed':game.nextLesson();break;case'practiceReady':game.startFreePractice();break;case'home':game.change('select');break;case'select':game.change('tutorial');break;case'tutorial':case'result':game.start();break;case'paused':game.resume();break;case'ending':if(game.lastReason==='caught')game.start();else game.change('result');break;case'preview':game.change(game.previewReturn);break;}
+ switch(game.state){case'home':game.change('select');break;case'select':game.change('tutorial');break;case'tutorial':case'result':game.start();break;case'paused':game.resume();break;case'ending':if(game.lastReason==='caught')game.start();else game.change('result');break;case'preview':game.change(game.previewReturn);break;}
 };
-$('#home').onclick=()=>{game.release(false);game.change(['select','demo','lessonPassed','practiceReady'].includes(game.state)?'home':'select');};
+$('#home').onclick=()=>{game.release(false);game.change(['select','demo','lessonPassed'].includes(game.state)?'home':'select');};
 $('#demo').onclick=()=>game.practice();
 $('#share').onclick=shareRecord;
 $('#pause').onclick=()=>game.pause();$('#preview').onclick=()=>game.preview();
@@ -135,7 +131,28 @@ function inGripArea(p){
  return Math.abs(p.x-playBag.x-(game.cues?.slide||0))<=90 && p.y>=playBag.y-178 && p.y<=playBag.y+5;
 }
 function pos(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.x)*360/r.width,y:(e.clientY-r.y)*640/r.height};}
+const coach=$('#coach');
+const seenCoach=new Set();
+const coachLines={
+ ear:'귀가 쫑긋하면 봉지를 연속으로 톡톡!',
+ paw:'앞발을 쭉 뻗으면 봉지를 길게 꾹!',
+ eye:'실눈을 뜨면 봉지에서 손을 떼요.',
+ turn:'고개를 돌리면 시선 반대쪽으로 봉지를 밀어요.'
+};
+function showCoach(kind){
+ seenCoach.add(kind);
+ $('#coach-line').textContent=coachLines[kind];
+ $('#coach-action').textContent=kind==='eye'?'지금 손을 떼세요':'아무 곳이나 터치';
+ coach.hidden=false;
+}
+coach.onclick=()=>{
+ if(game.cues?.kind!=='eye'||game.cues.eyeSettled)coach.hidden=true;
+};
 function startInput(){
+ if(game.state==='demo'&&game.cues.guided&&!seenCoach.has(game.cues.kind)&&game.cues.kind!=='eye'){
+  showCoach(game.cues.kind);
+  return false;
+ }
  if(game.state==='play'&&game.complete){
   nextBagHeld=true;
   return true;
@@ -155,10 +172,20 @@ function pointerDown(e){
  e.currentTarget.setPointerCapture(pointerId);
  e.preventDefault();
 }
+function releaseInput(deliberate){
+ game.release(deliberate);
+ if(coach.hidden||game.cues?.kind!=='eye')return;
+ if(game.cues.eyeSettled){
+  $('#coach-action').textContent='잘했어요! 아무 곳이나 터치해서 계속';
+ }else if(!deliberate){
+  coach.hidden=true;
+  seenCoach.delete('eye');
+ }
+}
 function releasePointer(e){
  if(pointerId!==e.pointerId)return;
  pointerId=null;swipeOrigin=null;nextBagHeld=false;
- game.release(e.type==='pointerup');
+ releaseInput(e.type==='pointerup');
 }
 function pointerMove(e){
  if(pointerId!==e.pointerId)return;
@@ -186,9 +213,14 @@ canvas.addEventListener('touchstart', event => {
  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=releasePointer;
  canvas.onpointermove=pointerMove;
  canvas.oncontextmenu=e=>e.preventDefault();
-window.addEventListener('keydown',e=>{if(spaceHeld&&game.cues?.kind==='turn'&&['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();game.cues.drag(game,e.code==='ArrowLeft'?-HIDE_DISTANCE:HIDE_DISTANCE,0);}
+window.addEventListener('keydown',e=>{
+ if(!coach.hidden){
+  if(e.code==='Space'||e.code==='Enter'){e.preventDefault();if(!e.repeat)coach.click();}
+  return;
+ }
+ if(spaceHeld&&game.cues?.kind==='turn'&&['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();game.cues.drag(game,e.code==='ArrowLeft'?-HIDE_DISTANCE:HIDE_DISTANCE,0);}
  if(e.code==='Space'&&(['play','demo','fever'].includes(game.state)||!e.target.closest('button'))){e.preventDefault();if(!e.repeat&&pointerId===null){if(game.state==='fever')game.keyboardSlice();else if(startInput())spaceHeld=true;}}if(e.code==='Escape'){if(game.state==='paused')game.resume();else game.pause();}});
-window.addEventListener('keyup',e=>{if(e.code==='Space'&&spaceHeld){spaceHeld=false;nextBagHeld=false;game.release();}});
+window.addEventListener('keyup',e=>{if(e.code==='Space'&&spaceHeld){spaceHeld=false;nextBagHeld=false;releaseInput(true);}});
 function suspend(){game.pause();}document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});window.addEventListener('blur',suspend);
 
 const characterSheets = [];
@@ -375,7 +407,7 @@ function idleCat(x=185,y=256,s=.51){
   }
  }
  catSprite(g.selected,name,frame,x+dx,y+dy,s,angle,sx,sy);
- if(g.danger<.12&&g.state!=='paused'){const zt=g.clock%3;ctx.globalAlpha=Math.sin(zt/3*Math.PI)*.7;text('z',x+69+zt*3,y-63-zt*9,9+zt*2,'#becad3');ctx.globalAlpha=1;}
+ if(g.danger<.12&&g.state!=='paused'){const zt=g.clock%3;ctx.globalAlpha=Math.sin(zt/3*Math.PI)*.7;text('z',x+(g.state==='select'?34:69)+zt*3,y-63-zt*9,9+zt*2,'#becad3');ctx.globalAlpha=1;}
 }
 function sceneCaption(t){const i=t<3.4?0:1;$('#scene-counter').textContent=`CAT ${String(game.selected+1).padStart(2,'0')} / 10 · ${game.cat.name}의 간식 시간`;$('#scene-line').textContent=game.cat.ending[i];}
 // Times in seconds for anticipation, contact and the character's payoff.
@@ -535,7 +567,7 @@ function updateHUD(){
  const tag=$('#cat-tag');
  tag.hidden=Boolean(message);
  if(!message){
-  let line=g.cues?cueNames[g.cues.kind]+' · '+cueAction(g.cues):sleepTalk[g.cat.id];
+  let line=sleepTalk[g.cat.id];
   if(g.warning==='ear')line=g.cat.warnings[0];
   if(g.warning==='peek')line=g.cat.warnings[1+g.level%2];
   if(tag.textContent!==line)tag.textContent=line;
@@ -635,7 +667,7 @@ function renderFever(){
  $('#risk').style.width=(game.feverLeft*20)+'%';$('#risk').style.background='#ff986a';
  if(!settling && game.combo)$('#notice').textContent=cheers[game.selected];
 }
-const cheeseSheet=new Image();
+const cueSheets={};
 // Assemble the deformed pose on a pixel-aligned surface before rotating it.
 const cheeseFrame=document.createElement('canvas');
 cheeseFrame.width=384;
@@ -644,13 +676,14 @@ const cheeseBrush=cheeseFrame.getContext('2d');
 cheeseBrush.imageSmoothingEnabled=false;
 const cueNames={ear:'귀 쫑긋',paw:'앞발 기지개',eye:'실눈',turn:'고개 돌리기'};
 function cueAction(c){
- return {ear:'귀가 쫑긋한 동안 계속 톡톡',paw:'한 번 길게 꾹',eye:'손을 떼고 쉿',turn:c.direction<0?'봉지를 오른쪽으로 쓱 →':'← 봉지를 왼쪽으로 쓱'}[c.kind];
+ return {ear:'귀가 쫑긋한 동안 계속 톡톡',paw:'길게 꾹 · 쉬었다 다시 꾹',eye:'손을 떼고 쉿',turn:c.direction<0?'봉지를 오른쪽으로 쓱 →':'← 봉지를 왼쪽으로 쓱'}[c.kind];
 }
-function drawCheeseCue(c){
+function drawCatCue(c){
  const pose=['ear','paw','eye','turn'].indexOf(c.kind);
  const t=ramp(c.age,0,c.readTime);
  const pulse=Math.sin(c.age*14)*Math.exp(-c.age*2.8);
  ctx.save();ctx.translate(185,256);
+ if(game.cat.id==='spots')ctx.scale(.82,.82);
  if(c.kind==='turn')ctx.scale(c.direction,1);
  ctx.rotate(c.kind==='turn'?.045*t:c.kind==='ear'?.024*pulse:0);
  // Warp contiguous strips around the planted paws. The stretch is concentrated
@@ -670,7 +703,7 @@ function drawCheeseCue(c){
   const right=Math.round(192+(edge(x+4)-128)*1.44);
   const bottom=288+Math.round(pawY*2);
   const pixels=Math.round(height*2);
-  cheeseBrush.drawImage(cheeseSheet,sourceX+x,sourceY,4,192,left,bottom-pixels,right-left,pixels);
+  cheeseBrush.drawImage(cueSheets[game.cat.id],sourceX+x,sourceY,4,192,left,bottom-pixels,right-left,pixels);
  }
  ctx.drawImage(cheeseFrame,-96,-144,192,144);
  ctx.restore();
@@ -678,17 +711,16 @@ function drawCheeseCue(c){
 function renderDemo(){
  const c=game.cues;
  const passed=game.state==='lessonPassed';
- const waitingForGrip=c.guided&&c.kind==='eye'&&!c.eyeOpen;
- drawCheeseCue(waitingForGrip?{...c,kind:'paw'}:c);
+ if(c.eyeSettled&&coach.hidden)idleCat();else drawCatCue(c);
  const opened=passed&&game.tear>=1;
- bag(playBag.x+c.slide,playBag.y,{wrapper:c.guided?PACKAGES[c.step]:PACKAGES[0],progress:opened?1:game.visualTear,tension:game.tension,time:game.clock,hands:!passed,open:opened});
+ bag(playBag.x+c.slide,playBag.y,{wrapper:c.guided?PACKAGES[c.step===2?1:c.step]:PACKAGES[0],progress:opened?1:game.visualTear,tension:game.tension,time:game.clock,hands:!passed,open:opened});
  ctx.fillStyle='#0a182ee8';ctx.fillRect(38,66,284,35);
  const title=c.guided?'따라하기 '+(c.step+1)+'/4':'뜯은 봉지 '+game.points+'개';
  text(title+'  '+cueNames[c.kind],180,89,13,'#ffde91');
  if(passed)return;
  if(c.guided){
-  const phase=(c.age%1.4)/1.4;
-  const contact=c.kind==='ear'?Math.abs(Math.sin(phase*Math.PI*2)):c.kind==='eye'&&!waitingForGrip?ramp(phase,.12,.7):1-ramp(phase,0,.3);
+  const phase=(game.clock%1.4)/1.4;
+  const contact=c.kind==='ear'?Math.abs(Math.sin(phase*Math.PI*2)):c.kind==='eye'&&!c.eyeSettled?ramp(phase,.12,.7):1-ramp(phase,0,.3);
   const slide=c.kind==='turn'?-c.direction*62*ramp(phase,.22,.82):0;
   ctx.save();ctx.translate(180+slide,397-24*contact);
   if(contact<.25){ctx.strokeStyle='#ffdc78';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,9+phase*5,0,Math.PI*2);ctx.stroke();}
@@ -696,7 +728,7 @@ function renderDemo(){
   poly([[0,0],[4,0],[7,4],[7,15],[11,14],[15,16],[19,16],[23,19],[26,21],[25,33],[19,40],[8,38],[-5,23],[-4,19],[0,19],[4,23],[-2,5]],'#ffddb1','#553524');
   ctx.restore();
  }
- const hint=waitingForGrip?'봉지를 꾹 잡고 치즈의 눈을 보세요':c.kind==='eye'&&c.guided?'실눈이 열렸어요 · 봉지에서 손을 떼세요':cueAction(c);
+ const hint=c.eyeSettled?'다시 잠들었어요 · 남은 봉지를 꾹 눌러 뜯어요':c.kind==='eye'&&c.guided?'실눈이 열렸어요 · 봉지에서 손을 떼세요':cueAction(c);
  $('#hint').textContent=c.mistake?c.mistake+'  '+hint:hint;
 }
 const homeCycle=4.5, homeTransition=.72;
@@ -735,11 +767,6 @@ function render(dt){
  for(let j=0;j<7;j++){ctx.globalAlpha=.22+.12*Math.sin(g.clock+j);ctx.fillStyle='#f9d797';ctx.fillRect(85+(j*37)%190+Math.sin(g.clock*.3+j)*2,40+(j*53+g.clock*3)%190,1,1);}ctx.globalAlpha=1;
  if(g.state==='home'){idleCat();drawHomePackage(dt);}
  else if(g.state==='demo'||g.state==='lessonPassed')renderDemo();
- else if(g.state==='practiceReady'){
-  idleCat();bag(playBag.x,playBag.y,{});
-  ctx.fillStyle='#0a182ee8';ctx.fillRect(70,64,220,38);
-  text('준비됐어요!',180,89,17,'#ffde91');
- }
  else if(g.state==='fever'||g.state==='settling'){renderFever();}
  else if(g.state==='ending'||g.state==='preview'){
   const caught=g.state==='ending'&&g.lastReason==='caught';
@@ -752,9 +779,10 @@ function render(dt){
  }
  else if(g.state==='result'){ending(7.9,true);}
  else if(g.state==='select'){
-  idleCat(180,497,.40);bag(285,492,{scale:.43});text(g.cat.tag,180,525,10,'#ffe1a3');
+  idleCat(180,497,.40);
+  text(g.cat.tag,180,525,10,'#ffe1a3');
  }else{
-  if(g.state==='play'&&g.cues&&!g.complete)drawCheeseCue(g.cues);else idleCat();
+  if(g.state==='play'&&g.cues&&!g.complete&&!g.warning&&!g.cues.sleepLeft)drawCatCue(g.cues);else idleCat();
   const isPlay=g.state==='play';const p=isPlay?g.visualTear:0;
   let bagY=playBag.y,alpha=1,scale=1;
   if(g.complete){const done=1.05-g.complete,exit=ramp(done,.48,.96);bagY-=exit*32;alpha=1-exit;scale=1+Math.sin(ramp(done,0,.3)*Math.PI)*.035;}
@@ -771,9 +799,10 @@ function drawThumbs(){
   drawPose(brush,index,2,64,119,121);
  });
 }
-function tick(now){const raw=last?(now-last)/1000:0;last=now;const dt=Math.min(raw,.1);let remaining=dt;while(remaining>0){const slice=Math.min(remaining,1/120);game.update(slice);
+function tick(now){const raw=last?(now-last)/1000:0;last=now;const dt=Math.min(raw,.1);let remaining=dt;while(remaining>0&&coach.hidden){const slice=Math.min(remaining,1/120);game.update(slice);
+ if(game.state==='demo'&&game.cues.guided&&game.cues.kind==='eye'&&game.holding&&!seenCoach.has('eye'))showCoach('eye');
  if(nextBagHeld&&!game.complete&&game.state==='play'){nextBagHeld=false;game.hold();}
- remaining-=slice;}viewTime+=dt;soundFrame(game);render(dt);requestAnimationFrame(tick);}
+ remaining-=slice;}if(coach.hidden){viewTime+=dt;soundFrame(game);}render(coach.hidden?dt:0);requestAnimationFrame(tick);}
 async function boot(){
  try{
   async function load(img,url){
@@ -782,7 +811,10 @@ async function boot(){
    return img;
   }
   await Promise.all([
-   load(cheeseSheet,'sprites/cheese-cues.webp?v=paw2'),
+   ...CATS.filter(usesCuePatterns).map(async cat=>{
+    const path=cat.id==='cheese'?'sprites/cheese-cues.webp?v=paw2':'cats/'+cat.id+'-cues.webp';
+    cueSheets[cat.id]=await load(new Image(),path);
+   }),
    ...spriteNames.map(async name=>{sprites[name]=await load(new Image(),'sprites/'+name+'.webp');}),
    ...CATS.slice(1).map(async(cat,index)=>{characterSheets[index+1]=await load(new Image(),'cats/'+cat.id+'-poses.webp?v=pawfit1');}),
    ...PACKAGES.filter(([,flavor])=>flavor).map(async([,flavor])=>{

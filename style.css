@@ -53,7 +53,8 @@ body[data-state="paused"] .vignette{background:#07102070}
 #result-level{color:#ffd48f;font-size:3cqw;margin:1.3cqw}
 .result-tools{display:flex;justify-content:center;gap:3cqw;margin:2cqw 0}
 #save{display:inline-flex;align-items:center;padding:1.5cqw 2.6cqw;background:#ffe19d;color:#33271f;text-decoration:none;border:1px solid #bd944f}
-#share-status{font-size:2.3cqw}
+#save[aria-disabled="true"]{opacity:.6;cursor:wait}
+#share-status{display:block;min-height:3.4em;font-size:2.6cqw;line-height:1.7;color:#9fe9d5;overflow-wrap:anywhere}
 body[data-state="result"] #hint{display:none}
 body:is([data-state="fever"],.demo-fever) #game::before,
 body.demo-fever #game::after{
@@ -77,3 +78,19 @@ body[data-state="paused"] #title{
 
 /* Keep long presses on the play surface inside the game on iOS. */
 #scene { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: none; }
+
+#coach{
+ position:absolute;inset:0;z-index:20;width:100%;height:100%;padding:0;border:0;border-radius:0;
+ color:#392b32;box-shadow:none;transform:none;touch-action:manipulation;
+ background:radial-gradient(ellipse 24% 12% at 51% 31%,transparent 64%,rgba(6,12,29,.55) 100%);
+}
+#coach .coach-bubble{
+ position:absolute;top:42%;left:9%;width:82%;padding:3.5cqw 2.5cqw;
+ background:#fff0d2;border:2px solid #523f49;border-radius:2cqw;box-shadow:0 3px #281f30;
+}
+.coach-bubble::before{
+ content:'';position:absolute;bottom:100%;left:58%;width:3cqw;height:3cqw;
+ background:#fff0d2;border:solid #523f49;border-width:2px 0 0 2px;transform:translateY(50%) rotate(45deg);
+}
+.coach-bubble strong,.coach-bubble small{display:block}
+.coach-bubble strong{font-size:3.8cqw}.coach-bubble small{margin-top:1.8cqw;font-size:2.8cqw;color:#705746}

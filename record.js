@@ -1,4 +1,5 @@
 // Prepare the PNG before the share tap so the native share sheet keeps its user activation.
+import {drawRecordCard,loadRecordArtwork} from './record-card.mjs';
 let record;
 const sessionBests=new Map();
 export function saveBest(catId,score){
@@ -12,40 +13,47 @@ export function saveBest(catId,score){
  sessionBests.set(catId,best);
  return best;
 }
-export function prepareRecord(game,atlas,bagAtlas,outcome,best){
+export async function prepareRecord(game,atlas,bagAtlas,outcome,best){
  const save=document.querySelector('#save'),status=document.querySelector('#share-status');
  if(record?.url)URL.revokeObjectURL(record.url);
  const stage=game.level+1;
  const filename=`한밤에-몰래-뜯냥-${game.cat.name}-${game.points}봉지.png`;
  const text=`한밤에 몰래 뜯냥 · ${game.cat.name} (${game.temperament.name}) · 도달 ${stage}단계 · 이번 ${game.points}봉지 · 내 최고 ${best}봉지 · 츄르 ${game.churu}개`;
- const current={text};
- record=current;save.removeAttribute('href');status.textContent='';
- const card=document.createElement('canvas');card.width=720;card.height=800;
- const c=card.getContext('2d');c.imageSmoothingEnabled=false;
- c.fillStyle='#101d30';c.fillRect(0,0,720,800);
- c.strokeStyle='#e4bc73';c.lineWidth=4;c.strokeRect(24,24,672,752);
- c.textAlign='center';
- function label(value,y,size,color){c.fillStyle=color;c.font='bold '+size+'px Galmuri11, sans-serif';c.fillText(value,360,y,620);}
- label('한밤에 몰래 뜯냥',110,40,'#ffe4a5');
- label(outcome,168,23,'#f4ae94');
- c.drawImage(atlas,(game.selected%5)*150,Math.floor(game.selected/5)*150,150,150,81,206,280,280);
- // The first tile is the sealed front on both original and milestone atlases.
- c.drawImage(bagAtlas,96,84,320,336,379,230,228,240);
- label('도달 '+stage+'단계',506,27,'#ffcf84');
- label(game.cat.name+' · '+game.temperament.name,563,32,'#fff1cf');
- label('과자 '+game.points+'봉지',655,54,'#ffcf84');
- label('내 최고 '+best+'봉지 · 츄르 '+game.churu+'개',717,31,'#9fe9d5');
- card.toBlob(blob=>{
+ const data={catId:game.cat.id,name:game.cat.name,temperament:game.cat.temperament,selected:game.selected,
+  points:game.points,stage,best,churu:game.churu};
+ const current={text,preparing:true};
+ record=current;save.removeAttribute('href');save.setAttribute('aria-disabled','true');
+ save.textContent='이미지 준비 중…';status.textContent='';
+ save.onclick=event=>{
+  if(!current.url){
+   event.preventDefault();
+   status.textContent=current.preparing?'이미지를 준비하고 있어요. 잠시 후 다시 눌러 주세요.':'이미지를 만들 수 없어요. 결과 화면을 다시 열어 주세요.';
+   return;
+  }
+  status.textContent='이미지 다운로드를 시작했어요. 저장한 파일을 확인해 주세요.';
+ };
+ try{
+  const [art]=await Promise.all([loadRecordArtwork(),document.fonts.load('bold 54px Galmuri11')]);
   if(record!==current)return;
-  if(!blob){status.textContent='이미지를 만들 수 없어요.';return;}
+  const card=drawRecordCard(document.createElement('canvas'),data,atlas,bagAtlas,art);
+  const blob=await new Promise(resolve=>card.toBlob(resolve,'image/png'));
+  if(record!==current)return;
+  if(!blob)throw new Error('Record encoding failed');
   current.file=new File([blob],filename,{type:'image/png'});
   current.url=URL.createObjectURL(blob);save.href=current.url;save.download=filename;
- },'image/png');
+  current.preparing=false;
+  save.removeAttribute('aria-disabled');save.textContent='이미지 저장';
+ }catch{
+  if(record!==current)return;
+  current.preparing=false;save.textContent='이미지 저장 불가';
+  status.textContent='이미지를 만들 수 없어요. 결과 화면을 다시 열어 주세요.';
+ }
 }
 export async function shareRecord(){
  const current=record;
  if(!current)return;
  const status=document.querySelector('#share-status');
+ if(current.preparing){status.textContent='이미지를 준비하고 있어요. 잠시 후 다시 눌러 주세요.';return;}
  try{
   if(navigator.share){
    const payload={text:current.text};
