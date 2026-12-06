@@ -1,0 +1,24 @@
+{
+  "wrongWaySlide": {
+    "mistake": "고양이가 보는 반대쪽으로 쓱!",
+    "loops": [
+      24
+    ]
+  },
+  "tutorialComplete": {
+    "state": "home",
+    "loops": [
+      24
+    ]
+  },
+  "mutedLoopCount": 0,
+  "unmutedLoops": [
+    24
+  ],
+  "focusRestored": {
+    "holding": false,
+    "loops": [
+      24
+    ]
+  }
+}

@@ -2,8 +2,8 @@ import {HIDE_DISTANCE} from './cheese-cues.mjs?v=8';
 import {spriteNames,clips} from './sprites/manifest.js';
 import {prepareRecord,shareRecord,saveBest} from './record.js?v=card2';
 import {seamMotion} from './foil.js';
-import {soundEvent,soundFrame,endingSound} from './soundtrack.js?v=purple6';
-import {Game,CATS,usesCuePatterns,TEMPERAMENTS,CAUGHT_BEAT,ENDING_DURATION,PACKAGES,packageForStage} from './game-core.mjs?v=lessonhome';
+import {soundEvent,soundFrame,endingSound} from './soundtrack.js?v=audio2';
+import {Game,CATS,usesCuePatterns,TEMPERAMENTS,ENDING_DURATION,PACKAGES,packageForStage} from './game-core.mjs?v=result2';
 const $=s=>document.querySelector(s), canvas=$('#scene'),ctx=canvas.getContext('2d');
 const sprites={},thumbs=[];
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
@@ -17,7 +17,7 @@ const game=new Game({onEvent:event});
 window.catGame={snapshot:()=>game.snapshot(),characters:CATS.map(({id,name})=>({id,name}))};
 function event(e){
  soundEvent(e,game);
- if(e.type==='state'&&e.state==='ending')roundBest=saveBest(game.cat.id,game.points);
+ if(e.type==='state'&&e.state==='result')roundBest=saveBest(game.cat.id,game.points);
  if(e.type==='state'){pointerId=null;spaceHeld=false;nextBagHeld=false;syncUI();}
  if(e.type==='perfect')bonusUntil=game.clock+.75;
  if(e.type==='select')refreshSelection();
@@ -63,10 +63,9 @@ function syncUI(){
   $('#hint').textContent=['톡톡! 한 봉지를 다 뜯었어요.','꾹! 한 봉지를 다 뜯었어요.','제때 손을 떼서 봉지를 지켰어요.','봉지를 숨겼어요! 튜토리얼 완료!'][game.cues.step];
  }
  if(state==='paused'){setHidden('#title',false);$('#title .eyebrow').textContent='TAKE A BREAK';$('#title h1').innerHTML='잠깐, 멈춤!';$('#title .edition').textContent='봉지도 고양이도 잠시 쉬는 중';setHidden('#action',false);setHidden('#home',false);action.textContent='▶ 계속하기';}
- if(state==='ending'||state==='preview'){
-  const caught=state==='ending'&&game.lastReason==='caught';
-  setHidden('#scene-caption',false);setHidden('#action',false);setHidden('#home',!caught);
-  action.textContent=state==='preview'?'■ 미리보기 닫기':caught?'↻ 바로 다시하기':'결과 보기 ▶';
+ if(state==='preview'){
+  setHidden('#scene-caption',false);setHidden('#action',false);
+  action.textContent='■ 미리보기 닫기';
  }
  if(state==='result'){
   setHidden('#result-card',false);setHidden('#action',false);setHidden('#home',false);action.textContent=game.lastReason==='caught'?'↻ 바로 다시하기':'↻ 다시 도전';
@@ -83,7 +82,7 @@ function syncUI(){
  canvas.setAttribute('aria-label',`${game.cat.name}, ${state==='fever'?'날아오는 츄르를 드래그로 자르기':state==='play'?(game.cues?'고양이의 동작에 맞춰 톡톡, 꾹, 멈추기 또는 옆으로 밀기':'봉지 어디든 길게 눌러 뜯기'):'고양이와 과자 봉지'}`);
 }
 $('#action').onclick=()=>{
- switch(game.state){case'home':game.change('select');break;case'select':game.change('tutorial');break;case'tutorial':case'result':game.start();break;case'paused':game.resume();break;case'ending':if(game.lastReason==='caught')game.start();else game.change('result');break;case'preview':game.change(game.previewReturn);break;}
+ switch(game.state){case'home':game.change('select');break;case'select':game.change('tutorial');break;case'tutorial':case'result':game.start();break;case'paused':game.resume();break;case'preview':game.change(game.previewReturn);break;}
 };
 $('#home').onclick=()=>{game.release(false);game.change(['select','demo','lessonPassed'].includes(game.state)?'home':'select');};
 $('#demo').onclick=()=>game.practice();
@@ -221,7 +220,11 @@ window.addEventListener('keydown',e=>{
  if(spaceHeld&&game.cues?.kind==='turn'&&['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();game.cues.drag(game,e.code==='ArrowLeft'?-HIDE_DISTANCE:HIDE_DISTANCE,0);}
  if(e.code==='Space'&&(['play','demo','fever'].includes(game.state)||!e.target.closest('button'))){e.preventDefault();if(!e.repeat&&pointerId===null){if(game.state==='fever')game.keyboardSlice();else if(startInput())spaceHeld=true;}}if(e.code==='Escape'){if(game.state==='paused')game.resume();else game.pause();}});
 window.addEventListener('keyup',e=>{if(e.code==='Space'&&spaceHeld){spaceHeld=false;nextBagHeld=false;releaseInput(true);}});
-function suspend(){game.pause();}document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});window.addEventListener('blur',suspend);
+function suspend(){
+ // The tutorial has no paused state, so cancel its physical input explicitly too.
+ releaseInput(false);pointerId=null;spaceHeld=false;nextBagHeld=false;swipeOrigin=null;
+ game.pause();
+}document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});window.addEventListener('blur',suspend);
 
 const characterSheets = [];
 const tileSize = 128;
@@ -492,12 +495,13 @@ function endingFoil(cat,pose,wrapper){
 }
 function ending(t,result=false){
  const i=game.selected,cat=game.cat;
+ const audible=!result||game.stateTime<ENDING_DURATION;
  ctx.save();
  ctx.translate(180,result?299:480);
  const zoom=result?.74:1;
  ctx.scale(zoom,zoom);
  if (i === 0) {
-  endingSound('cheese',Math.floor(t/.85),3);
+  if(audible)endingSound('cheese',Math.floor(t/.85),3);
   const steal = ramp(t, .6, 2.7);
   const frame=clipFrame('cat-crunch',t,true);
   const bagX=mix(-91,-52,steal);
@@ -510,9 +514,15 @@ function ending(t,result=false){
   ctx.restore();
  } else {
   const beats = endingBeats[cat.id];
-  const beat = beats.findLast(entry => t >= entry[0]) || beats[0];
+  let beat = beats.findLast(entry => t >= entry[0]) || beats[0];
+  if(result&&t>=ENDING_DURATION){
+   // Keep the opening performance, then alternate the two snack poses in place.
+   // Do not replay the approach/steal or reset the packet's settled position.
+   const cycle=(t-ENDING_DURATION)%2.2;
+   beat=[t-cycle%1.1,cycle<1.1?beats.at(-1)[1]:4];
+  }
   // Ease into the newly drawn pose. Props and limbs share the same frame.
-  endingSound(cat.id,beat[0],beat[1]);
+  if(audible)endingSound(cat.id,beat[0],beat[1]);
   const sinceBeat = t - beat[0];
   const landing = Math.sin(clamp(sinceBeat / .28) * Math.PI);
   const drift = Math.sin(t * 2.2);
@@ -540,7 +550,7 @@ function ending(t,result=false){
   const foil=endingFoil(cat.id,beat[1],wrapper);
   if(!foil&&cat.id==='grandpa'){
    // The sleeping pose leaves Grandpa's open packet on the floor.
-   const propX=mix(4,65,ramp(sinceBeat,0,.45));
+   const propX=result&&t>=ENDING_DURATION?65:mix(4,65,ramp(sinceBeat,0,.45));
    ctx.drawImage(endingPacket(wrapper),propX,-68,70,70);
   }
   ctx.translate(x,y);
@@ -768,16 +778,10 @@ function render(dt){
  if(g.state==='home'){idleCat();drawHomePackage(dt);}
  else if(g.state==='demo'||g.state==='lessonPassed')renderDemo();
  else if(g.state==='fever'||g.state==='settling'){renderFever();}
- else if(g.state==='ending'||g.state==='preview'){
-  const caught=g.state==='ending'&&g.lastReason==='caught';
-  const time=g.stateTime-(caught?CAUGHT_BEAT:0);
-  $('#scene-caption').hidden=time<0;
-  if(time<0){
-   catSprite(g.selected,'cat-startled',3,185,256,.51);
-   bag(playBag.x,playBag.y,{progress:g.visualTear,tension:g.tension,time:g.clock-g.stateTime,hands:true});
-  }else{sceneCaption(time);if(caught&&g.cues?.mistake&&time<3.4)$('#scene-line').textContent=g.cues.mistake;ending(time);}
+ else if(g.state==='preview'){
+  sceneCaption(g.stateTime);ending(g.stateTime);
  }
- else if(g.state==='result'){ending(7.9,true);}
+ else if(g.state==='result'){ending(g.stateTime,true);}
  else if(g.state==='select'){
   idleCat(180,497,.40);
   text(g.cat.tag,180,525,10,'#ffe1a3');
@@ -802,7 +806,7 @@ function drawThumbs(){
 function tick(now){const raw=last?(now-last)/1000:0;last=now;const dt=Math.min(raw,.1);let remaining=dt;while(remaining>0&&coach.hidden){const slice=Math.min(remaining,1/120);game.update(slice);
  if(game.state==='demo'&&game.cues.guided&&game.cues.kind==='eye'&&game.holding&&!seenCoach.has('eye'))showCoach('eye');
  if(nextBagHeld&&!game.complete&&game.state==='play'){nextBagHeld=false;game.hold();}
- remaining-=slice;}if(coach.hidden){viewTime+=dt;soundFrame(game);}render(coach.hidden?dt:0);requestAnimationFrame(tick);}
+ remaining-=slice;}if(coach.hidden)viewTime+=dt;soundFrame(game,!coach.hidden);render(coach.hidden?dt:0);requestAnimationFrame(tick);}
 async function boot(){
  try{
   async function load(img,url){

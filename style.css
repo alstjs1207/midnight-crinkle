@@ -49,12 +49,19 @@ body[data-state="paused"] .vignette{background:#07102070}
 .group-cards .cat-card{padding:.5cqw 0 1cqw;line-height:1.3}
 #group-hint{color:#d8c9aa;line-height:1.4;margin:.7cqw 0 0}
 
-#result-card{top:47%;padding:2.5cqw 4cqw}
-#result-level{color:#ffd48f;font-size:3cqw;margin:1.3cqw}
-.result-tools{display:flex;justify-content:center;gap:3cqw;margin:2cqw 0}
+#result-card{top:47%;padding:2.5cqw 3.5cqw}
+#result-card h2{font-size:4.3cqw;line-height:1.35;margin:1.3cqw 0}
+#result-card .eyebrow{font-size:2.1cqw}
+#result-level{color:#ffd48f;font-size:2.7cqw;margin:1.2cqw 0}
+#result-card .result-score{gap:2cqw}
+#result-card .result-score strong{font-size:9.5cqw;line-height:1.15}
+#result-desc{font-size:2.6cqw;line-height:1.5;margin:1cqw 0 2cqw}
+.result-tools{display:flex;justify-content:center;gap:3cqw;margin:1.5cqw 0 0}
+.result-tools>*{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
 #save{display:inline-flex;align-items:center;padding:1.5cqw 2.6cqw;background:#ffe19d;color:#33271f;text-decoration:none;border:1px solid #bd944f}
 #save[aria-disabled="true"]{opacity:.6;cursor:wait}
-#share-status{display:block;min-height:3.4em;font-size:2.6cqw;line-height:1.7;color:#9fe9d5;overflow-wrap:anywhere}
+#share-status{display:block;font-size:2.6cqw;line-height:1.5;color:#9fe9d5;overflow-wrap:anywhere}
+#share-status:not(:empty){margin-top:1.5cqw}
 body[data-state="result"] #hint{display:none}
 body:is([data-state="fever"],.demo-fever) #game::before,
 body.demo-fever #game::after{

@@ -1,0 +1,14 @@
+{
+  "immediateResult": true,
+  "animationChangedPixels": 62038,
+  "downloadWhileAnimating": true,
+  "frozen": {
+    "changedPixels": 35,
+    "state": "result"
+  },
+  "earlyRestart": {
+    "elapsed": 0.05756666666667539,
+    "state": "play",
+    "points": 0
+  }
+}

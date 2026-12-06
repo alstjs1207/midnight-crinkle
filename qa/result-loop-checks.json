@@ -1,0 +1,23 @@
+[
+  {
+    "cat": "cheese",
+    "afterSeconds": 9.50826666666671,
+    "changedPixels": 55811,
+    "newEffectStarts": 0,
+    "points": 0
+  },
+  {
+    "cat": "tuxedo",
+    "afterSeconds": 9.491600000000043,
+    "changedPixels": 45045,
+    "newEffectStarts": 0,
+    "points": 0
+  },
+  {
+    "cat": "black",
+    "afterSeconds": 9.500166666666688,
+    "changedPixels": 42500,
+    "newEffectStarts": 0,
+    "points": 0
+  }
+]

@@ -3,6 +3,27 @@ import assert from 'node:assert/strict';
 import {Game,CATS,ENDING_DURATION,ROUND_SECONDS,packageForStage} from './game-core.mjs';
 function advance(game,seconds){for(let t=0;t<seconds-1e-8;t+=1/120)game.update(Math.min(1/120,seconds-t));}
 function classic(options){const g=new Game(options);g.select(1);return g;}
+test('caught and timeout show results immediately and keep records fixed during the animation',()=>{
+ for(const reason of ['caught','timeout']){
+  const events=[],g=classic({onEvent:e=>events.push(e)});g.start();g.points=12;g.level=12;g.churu=3;
+  g.hold();
+  if(reason==='caught')g.danger=.999;else g.left=1/120;
+  g.update(1/120);
+  assert.equal(g.state,'result');assert.equal(g.lastReason,reason);assert.equal(g.stateTime,0);
+  assert.equal(g.holding,false);assert.equal(g.hold(),false);
+  assert.equal(events.filter(e=>e.type==='state'&&e.state==='result').length,1);
+  assert.equal(events.some(e=>e.type==='state'&&e.state==='ending'),false);
+  const record={points:g.points,level:g.level,churu:g.churu,left:g.left};
+  advance(g,ENDING_DURATION+2);
+  assert.equal(g.state,'result');
+  assert.deepEqual({points:g.points,level:g.level,churu:g.churu,left:g.left},record);
+ }
+});
+test('restarting while the result animation is running has no delayed result transition',()=>{
+ const g=classic();g.start();g.end('caught');advance(g,.1);g.start();
+ advance(g,ENDING_DURATION+1);
+ assert.equal(g.state,'play');assert.equal(g.lastReason,'');assert.equal(g.points,0);
+});
 function safeBag(g){
  const before=g.points;
  for(let frame=0;frame<1500&&g.state==='play'&&g.points===before;frame++){
@@ -12,12 +33,12 @@ function safeBag(g){
  }
  assert.equal(g.points,before+1);advance(g,1.1);
 }
-test('10 characters keep the selected identity through gameplay, ending and replay',()=>{assert.equal(new Set(CATS.map(c=>c.id)).size,10);for(let i=0;i<10;i++){const g=new Game({random:()=>.99});g.select(i);g.start();g.level=29;g.hold();advance(g,3);assert.equal(g.state,'ending');assert.equal(g.lastReason,'caught');assert.equal(g.selected,i);advance(g,ENDING_DURATION+.5);assert.equal(g.state,'result');g.start();assert.equal(g.selected,i);assert.equal(g.points,0);assert.equal(g.danger,0);assert.equal(g.tear,0);}});
+test('10 characters keep the selected identity through gameplay, ending and replay',()=>{assert.equal(new Set(CATS.map(c=>c.id)).size,10);for(let i=0;i<10;i++){const g=new Game({random:()=>.99});g.select(i);g.start();g.level=29;g.hold();advance(g,3);assert.equal(g.state,'result');assert.equal(g.lastReason,'caught');assert.equal(g.selected,i);advance(g,ENDING_DURATION+.5);assert.equal(g.state,'result');g.start();assert.equal(g.selected,i);assert.equal(g.points,0);assert.equal(g.danger,0);assert.equal(g.tear,0);}});
 test('releasing preserves the tear and lowers danger; segmented holds score only once',()=>{const events=[],g=classic({onEvent:e=>events.push(e)});g.start();g.hold();advance(g,.9);g.release();const tear=g.tear,risk=g.danger;advance(g,.8);assert.equal(g.tear,tear);assert.ok(g.danger<risk);safeBag(g);assert.equal(g.points,1);assert.equal(events.filter(e=>e.type==='snack').length,1);assert.equal(g.level,1);assert.equal(g.tear,0);});
 test('seven cleared stages start a fever',()=>{const g=classic();g.start();for(let i=0;i<7;i++)safeBag(g);assert.equal(g.points,7);assert.equal(g.level,7);assert.equal(g.state,'fever');});
-test('holding too long catches the player and rejects further input',()=>{const g=classic({random:()=>.99});g.start();g.hold();advance(g,2.55);assert.equal(g.state,'ending');assert.equal(g.lastReason,'caught');assert.equal(g.holding,false);assert.equal(g.hold(),false);assert.equal(g.points,0);});
+test('holding too long catches the player and rejects further input',()=>{const g=classic({random:()=>.99});g.start();g.hold();advance(g,2.55);assert.equal(g.state,'result');assert.equal(g.lastReason,'caught');assert.equal(g.holding,false);assert.equal(g.hold(),false);assert.equal(g.points,0);});
 test('pause freezes timer, risk, tear, warning and material spring, resume releases grip',()=>{const g=classic();g.start();g.hold();advance(g,.8);g.pause();const snapshot=g.snapshot();advance(g,3);assert.deepEqual(g.snapshot(),snapshot);g.resume();assert.equal(g.holding,false);advance(g,.5);assert.ok(g.left<snapshot.left);assert.ok(g.danger<snapshot.danger);assert.equal(g.tear,snapshot.tear);});
-test('time expiry finishes a round even while a bag is incomplete',()=>{const g=classic();g.start();g.hold();advance(g,.7);g.release();advance(g,ROUND_SECONDS);assert.equal(g.state,'ending');assert.equal(g.lastReason,'timeout');assert.equal(g.left,0);advance(g,8.1);assert.equal(g.state,'result');});
+test('time expiry finishes a round even while a bag is incomplete',()=>{const g=classic();g.start();g.hold();advance(g,.7);g.release();advance(g,ROUND_SECONDS);assert.equal(g.state,'result');assert.equal(g.lastReason,'timeout');assert.equal(g.left,0);advance(g,8.1);assert.equal(g.state,'result');});
 test('preview ends at selection or result without changing score or selected cat',()=>{const g=classic();g.select(9);g.change('select');g.preview();advance(g,8.1);assert.equal(g.state,'select');assert.equal(g.selected,9);g.points=4;g.change('result');g.preview();advance(g,8.1);assert.equal(g.state,'result');assert.equal(g.points,4);});
 test('progress and spring remain continuous and settle on release',()=>{const g=classic();g.start();g.hold();let prior=0;for(let i=0;i<90;i++){g.update(1/120);assert.ok(g.visualTear>=prior);assert.ok(g.visualTear-prior<.01);prior=g.visualTear;}assert.ok(g.tension>.9);g.release();advance(g,1);assert.ok(Math.abs(g.tension)<.001);assert.ok(Math.abs(g.visualTear-g.tear)<.001);});
 
@@ -133,7 +154,7 @@ test('cheese hide unlocks on the 30th bag; both directions and the deadline are 
   advance(g,.6);
   if(response==='late')advance(g,2);
   else {g.hold();g.cues.drag(g,(response==='correct'?-1:1)*g.cues.direction*55,1);advance(g,.5);}
-  assert.equal(g.state,response==='correct'?'play':'ending');
+  assert.equal(g.state,response==='correct'?'play':'result');
   assert.equal(g.tear,0);
  }
 });

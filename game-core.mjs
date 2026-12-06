@@ -33,7 +33,6 @@ export function packageForStage(stage){
  return PACKAGES[3+Math.floor((stage-30)/10)%newPrints];
 }
 export const ENDING_DURATION=8;
-export const CAUGHT_BEAT=.4;
 export class Game {
  constructor({random=Math.random,onEvent=()=>{}}={}){this.random=random;this.onEvent=onEvent;this.selected=0;this.state='loading';this.clock=0;this.stateTime=0;this.resetRound();}
  get cat(){return CATS[this.selected]}
@@ -89,7 +88,7 @@ export class Game {
   return target?this.swipe({x:target.x-28,y:target.y},{x:target.x+28,y:target.y}):false;
  }
  resume(){if(this.state==='paused'){this.change(this.resumeState);this.stateTime=this.pausedTime;}}
- end(reason){this.lastReason=reason;this.onEvent({type:reason});this.change('ending');}
+ end(reason){this.lastReason=reason;this.onEvent({type:reason});this.change('result');}
  preview(){this.previewReturn=this.state==='result'?'result':'select';this.change('preview');}
  warn(stage){
   this.warnStage=stage;this.warnTime=0;this.warning=stage===1?'ear':'peek';
@@ -107,7 +106,6 @@ export class Game {
    if(this.stateTime>=.4)this.nextLesson();
    return;
   }
-  if(this.state==='ending'&&this.stateTime>=ENDING_DURATION+(this.lastReason==='caught'?CAUGHT_BEAT:0)){this.change('result');return;}
   if(this.state==='preview'&&this.stateTime>=ENDING_DURATION){this.change(this.previewReturn);return;}
   if(this.state==='fever'){
    const previousWave=this.flight.wave;this.flight.update(dt);
@@ -135,7 +133,7 @@ export class Game {
     this.flight=new ChuruFlight(this.random);this.feverLeft=5;this.combo=0;this.lastSwipe=-Infinity;
     this.change('fever');
    }else this.onEvent({type:'newbag'});}}
-  else if(this.cues){this.cues.update(this,dt);if(this.state==="ending")return;}
+  else if(this.cues){this.cues.update(this,dt);if(this.state!=='play')return;}
   else if(this.holding){
    this.danger=Math.min(1,this.danger+dt*this.sensitivity*this.temperament.alert/this.difficulty.danger);
    if(this.danger>=1){this.end('caught');return;}
