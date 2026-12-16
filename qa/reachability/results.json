@@ -1,0 +1,5161 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-16T05:50:12.339Z",
+  "policies": {
+    "steady": {
+      "reaction": 0.2,
+      "tapDown": 0.09,
+      "tapGap": 0.11,
+      "feverGap": 0.1
+    },
+    "fast": {
+      "reaction": 0.1,
+      "tapDown": 0.05,
+      "tapGap": 0.05,
+      "feverGap": 0.1
+    },
+    "framePerfect": {
+      "reaction": 0,
+      "tapDown": 0,
+      "tapGap": 0,
+      "feverGap": 0.1
+    }
+  },
+  "hzValues": [
+    30,
+    60,
+    120
+  ],
+  "seeds": 1000,
+  "totalRounds": 90000,
+  "method": "Uninterrupted real Game from start to result; only input methods; no stage/time/score/cue/RNG injection; fixed seeded LCG; game.js integration in <= 1/120 s slices per input/render frame; fever keyboard input at most 10 Hz; eye/gaze response delayed by policy; stages count active play after the previous bag completion animation.",
+  "limitations": "Core simulation, not human playtesting. Zero reaction framePerfect is diagnostic automation, not a human performance claim. Failure in this sample is not a proof of impossibility. Same-temperament cats use identical gameplay. Keyboard fever input provides favorable rewards. Browser input/render confirmation is recorded separately.",
+  "rows": [
+    {
+      "catId": "cheese",
+      "temperament": "normal",
+      "policy": "steady",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 54,
+      "q25": 59,
+      "median": 59,
+      "q75": 60,
+      "maxStage": 63,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 360
+    },
+    {
+      "catId": "black",
+      "temperament": "sensitive",
+      "policy": "steady",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 48,
+      "q25": 49,
+      "median": 49,
+      "q75": 51,
+      "maxStage": 53,
+      "reached": {
+        "30": 1000,
+        "50": 415,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 515
+    },
+    {
+      "catId": "tuxedo",
+      "temperament": "normal",
+      "policy": "steady",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 54,
+      "q25": 59,
+      "median": 59,
+      "q75": 60,
+      "maxStage": 63,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 360
+    },
+    {
+      "catId": "calico",
+      "temperament": "alert",
+      "policy": "steady",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 51,
+      "q25": 55,
+      "median": 55,
+      "q75": 56,
+      "maxStage": 60,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 484
+    },
+    {
+      "catId": "white",
+      "temperament": "normal",
+      "policy": "steady",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 54,
+      "q25": 59,
+      "median": 59,
+      "q75": 60,
+      "maxStage": 63,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 360
+    },
+    {
+      "catId": "boss",
+      "temperament": "gentle",
+      "policy": "steady",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 56,
+      "q25": 60,
+      "median": 61,
+      "q75": 62,
+      "maxStage": 66,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 314
+    },
+    {
+      "catId": "siamese",
+      "temperament": "sensitive",
+      "policy": "steady",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 48,
+      "q25": 49,
+      "median": 49,
+      "q75": 51,
+      "maxStage": 53,
+      "reached": {
+        "30": 1000,
+        "50": 415,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 515
+    },
+    {
+      "catId": "fluffy",
+      "temperament": "gentle",
+      "policy": "steady",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 56,
+      "q25": 60,
+      "median": 61,
+      "q75": 62,
+      "maxStage": 66,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 314
+    },
+    {
+      "catId": "spots",
+      "temperament": "alert",
+      "policy": "steady",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 51,
+      "q25": 55,
+      "median": 55,
+      "q75": 56,
+      "maxStage": 60,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 484
+    },
+    {
+      "catId": "grandpa",
+      "temperament": "gentle",
+      "policy": "steady",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 56,
+      "q25": 60,
+      "median": 61,
+      "q75": 62,
+      "maxStage": 66,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 314
+    },
+    {
+      "catId": "cheese",
+      "temperament": "normal",
+      "policy": "steady",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 56,
+      "q25": 60,
+      "median": 61,
+      "q75": 62,
+      "maxStage": 66,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 440
+    },
+    {
+      "catId": "black",
+      "temperament": "sensitive",
+      "policy": "steady",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 49,
+      "q25": 51,
+      "median": 52,
+      "q75": 52,
+      "maxStage": 54,
+      "reached": {
+        "30": 1000,
+        "50": 931,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 292
+    },
+    {
+      "catId": "tuxedo",
+      "temperament": "normal",
+      "policy": "steady",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 56,
+      "q25": 60,
+      "median": 61,
+      "q75": 62,
+      "maxStage": 66,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 440
+    },
+    {
+      "catId": "calico",
+      "temperament": "alert",
+      "policy": "steady",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 52,
+      "q25": 56,
+      "median": 58,
+      "q75": 59,
+      "maxStage": 61,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 158
+    },
+    {
+      "catId": "white",
+      "temperament": "normal",
+      "policy": "steady",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 56,
+      "q25": 60,
+      "median": 61,
+      "q75": 62,
+      "maxStage": 66,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 440
+    },
+    {
+      "catId": "boss",
+      "temperament": "gentle",
+      "policy": "steady",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 59,
+      "q25": 62,
+      "median": 63,
+      "q75": 63,
+      "maxStage": 67,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 152
+    },
+    {
+      "catId": "siamese",
+      "temperament": "sensitive",
+      "policy": "steady",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 49,
+      "q25": 51,
+      "median": 52,
+      "q75": 52,
+      "maxStage": 54,
+      "reached": {
+        "30": 1000,
+        "50": 931,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 292
+    },
+    {
+      "catId": "fluffy",
+      "temperament": "gentle",
+      "policy": "steady",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 59,
+      "q25": 62,
+      "median": 63,
+      "q75": 63,
+      "maxStage": 67,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 152
+    },
+    {
+      "catId": "spots",
+      "temperament": "alert",
+      "policy": "steady",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 52,
+      "q25": 56,
+      "median": 58,
+      "q75": 59,
+      "maxStage": 61,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 158
+    },
+    {
+      "catId": "grandpa",
+      "temperament": "gentle",
+      "policy": "steady",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 59,
+      "q25": 62,
+      "median": 63,
+      "q75": 63,
+      "maxStage": 67,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 152
+    },
+    {
+      "catId": "cheese",
+      "temperament": "normal",
+      "policy": "steady",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 56,
+      "q25": 61,
+      "median": 62,
+      "q75": 63,
+      "maxStage": 67,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 766
+    },
+    {
+      "catId": "black",
+      "temperament": "sensitive",
+      "policy": "steady",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 49,
+      "q25": 52,
+      "median": 53,
+      "q75": 53,
+      "maxStage": 55,
+      "reached": {
+        "30": 1000,
+        "50": 999,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 886
+    },
+    {
+      "catId": "tuxedo",
+      "temperament": "normal",
+      "policy": "steady",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 56,
+      "q25": 61,
+      "median": 62,
+      "q75": 63,
+      "maxStage": 67,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 766
+    },
+    {
+      "catId": "calico",
+      "temperament": "alert",
+      "policy": "steady",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 54,
+      "q25": 58,
+      "median": 59,
+      "q75": 60,
+      "maxStage": 62,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 158
+    },
+    {
+      "catId": "white",
+      "temperament": "normal",
+      "policy": "steady",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 56,
+      "q25": 61,
+      "median": 62,
+      "q75": 63,
+      "maxStage": 67,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 766
+    },
+    {
+      "catId": "boss",
+      "temperament": "gentle",
+      "policy": "steady",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 59,
+      "q25": 63,
+      "median": 65,
+      "q75": 66,
+      "maxStage": 69,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 89
+    },
+    {
+      "catId": "siamese",
+      "temperament": "sensitive",
+      "policy": "steady",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 49,
+      "q25": 52,
+      "median": 53,
+      "q75": 53,
+      "maxStage": 55,
+      "reached": {
+        "30": 1000,
+        "50": 999,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 886
+    },
+    {
+      "catId": "fluffy",
+      "temperament": "gentle",
+      "policy": "steady",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 59,
+      "q25": 63,
+      "median": 65,
+      "q75": 66,
+      "maxStage": 69,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 89
+    },
+    {
+      "catId": "spots",
+      "temperament": "alert",
+      "policy": "steady",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 54,
+      "q25": 58,
+      "median": 59,
+      "q75": 60,
+      "maxStage": 62,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 158
+    },
+    {
+      "catId": "grandpa",
+      "temperament": "gentle",
+      "policy": "steady",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 59,
+      "q25": 63,
+      "median": 65,
+      "q75": 66,
+      "maxStage": 69,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 89
+    },
+    {
+      "catId": "cheese",
+      "temperament": "normal",
+      "policy": "fast",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 69,
+      "q25": 76,
+      "median": 77,
+      "q75": 80,
+      "maxStage": 86,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 999,
+        "80": 378,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 996,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 40
+    },
+    {
+      "catId": "black",
+      "temperament": "sensitive",
+      "policy": "fast",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 58,
+      "q25": 61,
+      "median": 62,
+      "q75": 63,
+      "maxStage": 68,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 480
+    },
+    {
+      "catId": "tuxedo",
+      "temperament": "normal",
+      "policy": "fast",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 69,
+      "q25": 76,
+      "median": 77,
+      "q75": 80,
+      "maxStage": 86,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 999,
+        "80": 378,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 996,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 40
+    },
+    {
+      "catId": "calico",
+      "temperament": "alert",
+      "policy": "fast",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 66,
+      "q25": 70,
+      "median": 73,
+      "q75": 74,
+      "maxStage": 82,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 822,
+        "80": 7,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 725,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 684
+    },
+    {
+      "catId": "white",
+      "temperament": "normal",
+      "policy": "fast",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 69,
+      "q25": 76,
+      "median": 77,
+      "q75": 80,
+      "maxStage": 86,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 999,
+        "80": 378,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 996,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 40
+    },
+    {
+      "catId": "boss",
+      "temperament": "gentle",
+      "policy": "fast",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 74,
+      "q25": 80,
+      "median": 82,
+      "q75": 83,
+      "maxStage": 89,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 879,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 62
+    },
+    {
+      "catId": "siamese",
+      "temperament": "sensitive",
+      "policy": "fast",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 58,
+      "q25": 61,
+      "median": 62,
+      "q75": 63,
+      "maxStage": 68,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 0,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 0,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 480
+    },
+    {
+      "catId": "fluffy",
+      "temperament": "gentle",
+      "policy": "fast",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 74,
+      "q25": 80,
+      "median": 82,
+      "q75": 83,
+      "maxStage": 89,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 879,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 62
+    },
+    {
+      "catId": "spots",
+      "temperament": "alert",
+      "policy": "fast",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 66,
+      "q25": 70,
+      "median": 73,
+      "q75": 74,
+      "maxStage": 82,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 822,
+        "80": 7,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 725,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 684
+    },
+    {
+      "catId": "grandpa",
+      "temperament": "gentle",
+      "policy": "fast",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 74,
+      "q25": 80,
+      "median": 82,
+      "q75": 83,
+      "maxStage": 89,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 879,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 62
+    },
+    {
+      "catId": "cheese",
+      "temperament": "normal",
+      "policy": "fast",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 74,
+      "q25": 81,
+      "median": 83,
+      "q75": 84,
+      "maxStage": 94,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 894,
+        "90": 20,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 14,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 605
+    },
+    {
+      "catId": "black",
+      "temperament": "sensitive",
+      "policy": "fast",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 60,
+      "q25": 65,
+      "median": 67,
+      "q75": 68,
+      "maxStage": 74,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 31,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 9,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 684
+    },
+    {
+      "catId": "tuxedo",
+      "temperament": "normal",
+      "policy": "fast",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 74,
+      "q25": 81,
+      "median": 83,
+      "q75": 84,
+      "maxStage": 94,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 894,
+        "90": 20,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 14,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 605
+    },
+    {
+      "catId": "calico",
+      "temperament": "alert",
+      "policy": "fast",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 69,
+      "q25": 75,
+      "median": 76,
+      "q75": 79,
+      "maxStage": 87,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 994,
+        "80": 244,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 981,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 650
+    },
+    {
+      "catId": "white",
+      "temperament": "normal",
+      "policy": "fast",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 74,
+      "q25": 81,
+      "median": 83,
+      "q75": 84,
+      "maxStage": 94,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 894,
+        "90": 20,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 14,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 605
+    },
+    {
+      "catId": "boss",
+      "temperament": "gentle",
+      "policy": "fast",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 76,
+      "q25": 84,
+      "median": 88,
+      "q75": 89,
+      "maxStage": 98,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 994,
+        "90": 235,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 171,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 62
+    },
+    {
+      "catId": "siamese",
+      "temperament": "sensitive",
+      "policy": "fast",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 60,
+      "q25": 65,
+      "median": 67,
+      "q75": 68,
+      "maxStage": 74,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 31,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 9,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 684
+    },
+    {
+      "catId": "fluffy",
+      "temperament": "gentle",
+      "policy": "fast",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 76,
+      "q25": 84,
+      "median": 88,
+      "q75": 89,
+      "maxStage": 98,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 994,
+        "90": 235,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 171,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 62
+    },
+    {
+      "catId": "spots",
+      "temperament": "alert",
+      "policy": "fast",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 69,
+      "q25": 75,
+      "median": 76,
+      "q75": 79,
+      "maxStage": 87,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 994,
+        "80": 244,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 981,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 650
+    },
+    {
+      "catId": "grandpa",
+      "temperament": "gentle",
+      "policy": "fast",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 76,
+      "q25": 84,
+      "median": 88,
+      "q75": 89,
+      "maxStage": 98,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 994,
+        "90": 235,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 171,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 62
+    },
+    {
+      "catId": "cheese",
+      "temperament": "normal",
+      "policy": "fast",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 74,
+      "q25": 81,
+      "median": 83,
+      "q75": 84,
+      "maxStage": 94,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 900,
+        "90": 23,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 14,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 605
+    },
+    {
+      "catId": "black",
+      "temperament": "sensitive",
+      "policy": "fast",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 60,
+      "q25": 66,
+      "median": 67,
+      "q75": 68,
+      "maxStage": 74,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 52,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 13,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 684
+    },
+    {
+      "catId": "tuxedo",
+      "temperament": "normal",
+      "policy": "fast",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 74,
+      "q25": 81,
+      "median": 83,
+      "q75": 84,
+      "maxStage": 94,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 900,
+        "90": 23,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 14,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 605
+    },
+    {
+      "catId": "calico",
+      "temperament": "alert",
+      "policy": "fast",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 69,
+      "q25": 75,
+      "median": 76,
+      "q75": 80,
+      "maxStage": 87,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 998,
+        "80": 276,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 985,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 650
+    },
+    {
+      "catId": "white",
+      "temperament": "normal",
+      "policy": "fast",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 74,
+      "q25": 81,
+      "median": 83,
+      "q75": 84,
+      "maxStage": 94,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 900,
+        "90": 23,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 14,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 605
+    },
+    {
+      "catId": "boss",
+      "temperament": "gentle",
+      "policy": "fast",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 76,
+      "q25": 84,
+      "median": 88,
+      "q75": 89,
+      "maxStage": 98,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 995,
+        "90": 244,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 180,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 62
+    },
+    {
+      "catId": "siamese",
+      "temperament": "sensitive",
+      "policy": "fast",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 60,
+      "q25": 66,
+      "median": 67,
+      "q75": 68,
+      "maxStage": 74,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 52,
+        "80": 0,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 13,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 684
+    },
+    {
+      "catId": "fluffy",
+      "temperament": "gentle",
+      "policy": "fast",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 76,
+      "q25": 84,
+      "median": 88,
+      "q75": 89,
+      "maxStage": 98,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 995,
+        "90": 244,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 180,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 62
+    },
+    {
+      "catId": "spots",
+      "temperament": "alert",
+      "policy": "fast",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 69,
+      "q25": 75,
+      "median": 76,
+      "q75": 80,
+      "maxStage": 87,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 998,
+        "80": 276,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 985,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 650
+    },
+    {
+      "catId": "grandpa",
+      "temperament": "gentle",
+      "policy": "fast",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 76,
+      "q25": 84,
+      "median": 88,
+      "q75": 89,
+      "maxStage": 98,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 995,
+        "90": 244,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 180,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 62
+    },
+    {
+      "catId": "cheese",
+      "temperament": "normal",
+      "policy": "framePerfect",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 81,
+      "q25": 91,
+      "median": 95,
+      "q75": 97,
+      "maxStage": 112,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 856,
+        "100": 123,
+        "110": 1
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 811,
+        "100": 123
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 605
+    },
+    {
+      "catId": "black",
+      "temperament": "sensitive",
+      "policy": "framePerfect",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 67,
+      "q25": 75,
+      "median": 77,
+      "q75": 80,
+      "maxStage": 87,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 990,
+        "80": 299,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 983,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 684
+    },
+    {
+      "catId": "tuxedo",
+      "temperament": "normal",
+      "policy": "framePerfect",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 81,
+      "q25": 91,
+      "median": 95,
+      "q75": 97,
+      "maxStage": 112,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 856,
+        "100": 123,
+        "110": 1
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 811,
+        "100": 123
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 605
+    },
+    {
+      "catId": "calico",
+      "temperament": "alert",
+      "policy": "framePerfect",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 75,
+      "q25": 84,
+      "median": 88,
+      "q75": 90,
+      "maxStage": 102,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 996,
+        "90": 339,
+        "100": 3,
+        "110": 0
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 266,
+        "100": 3
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 684
+    },
+    {
+      "catId": "white",
+      "temperament": "normal",
+      "policy": "framePerfect",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 81,
+      "q25": 91,
+      "median": 95,
+      "q75": 97,
+      "maxStage": 112,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 856,
+        "100": 123,
+        "110": 1
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 811,
+        "100": 123
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 605
+    },
+    {
+      "catId": "boss",
+      "temperament": "gentle",
+      "policy": "framePerfect",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 82,
+      "q25": 96,
+      "median": 98,
+      "q75": 103,
+      "maxStage": 117,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 978,
+        "100": 445,
+        "110": 22
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 968,
+        "100": 443
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 108
+    },
+    {
+      "catId": "siamese",
+      "temperament": "sensitive",
+      "policy": "framePerfect",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 67,
+      "q25": 75,
+      "median": 77,
+      "q75": 80,
+      "maxStage": 87,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 990,
+        "80": 299,
+        "90": 0,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 983,
+        "90": 0,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 684
+    },
+    {
+      "catId": "fluffy",
+      "temperament": "gentle",
+      "policy": "framePerfect",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 82,
+      "q25": 96,
+      "median": 98,
+      "q75": 103,
+      "maxStage": 117,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 978,
+        "100": 445,
+        "110": 22
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 968,
+        "100": 443
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 108
+    },
+    {
+      "catId": "spots",
+      "temperament": "alert",
+      "policy": "framePerfect",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 75,
+      "q25": 84,
+      "median": 88,
+      "q75": 90,
+      "maxStage": 102,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 996,
+        "90": 339,
+        "100": 3,
+        "110": 0
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 266,
+        "100": 3
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 684
+    },
+    {
+      "catId": "grandpa",
+      "temperament": "gentle",
+      "policy": "framePerfect",
+      "hz": 30,
+      "runs": 1000,
+      "minStage": 82,
+      "q25": 96,
+      "median": 98,
+      "q75": 103,
+      "maxStage": 117,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 978,
+        "100": 445,
+        "110": 22
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 968,
+        "100": 443
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 108
+    },
+    {
+      "catId": "cheese",
+      "temperament": "normal",
+      "policy": "framePerfect",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 86,
+      "q25": 97,
+      "median": 102,
+      "q75": 105,
+      "maxStage": 124,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 988,
+        "100": 643,
+        "110": 109
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 983,
+        "100": 642
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 605
+    },
+    {
+      "catId": "black",
+      "temperament": "sensitive",
+      "policy": "framePerfect",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 69,
+      "q25": 80,
+      "median": 82,
+      "q75": 84,
+      "maxStage": 95,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 999,
+        "80": 785,
+        "90": 20,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 998,
+        "90": 8,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 684
+    },
+    {
+      "catId": "tuxedo",
+      "temperament": "normal",
+      "policy": "framePerfect",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 86,
+      "q25": 97,
+      "median": 102,
+      "q75": 105,
+      "maxStage": 124,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 988,
+        "100": 643,
+        "110": 109
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 983,
+        "100": 642
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 605
+    },
+    {
+      "catId": "calico",
+      "temperament": "alert",
+      "policy": "framePerfect",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 80,
+      "q25": 91,
+      "median": 95,
+      "q75": 97,
+      "maxStage": 111,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 829,
+        "100": 149,
+        "110": 3
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 781,
+        "100": 147
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 83
+    },
+    {
+      "catId": "white",
+      "temperament": "normal",
+      "policy": "framePerfect",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 86,
+      "q25": 97,
+      "median": 102,
+      "q75": 105,
+      "maxStage": 124,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 988,
+        "100": 643,
+        "110": 109
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 983,
+        "100": 642
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 605
+    },
+    {
+      "catId": "boss",
+      "temperament": "gentle",
+      "policy": "framePerfect",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 84,
+      "q25": 103,
+      "median": 108,
+      "q75": 111,
+      "maxStage": 129,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 998,
+        "100": 892,
+        "110": 380
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 997,
+        "100": 891
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 108
+    },
+    {
+      "catId": "siamese",
+      "temperament": "sensitive",
+      "policy": "framePerfect",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 69,
+      "q25": 80,
+      "median": 82,
+      "q75": 84,
+      "maxStage": 95,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 999,
+        "80": 785,
+        "90": 20,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 998,
+        "90": 8,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 684
+    },
+    {
+      "catId": "fluffy",
+      "temperament": "gentle",
+      "policy": "framePerfect",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 84,
+      "q25": 103,
+      "median": 108,
+      "q75": 111,
+      "maxStage": 129,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 998,
+        "100": 892,
+        "110": 380
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 997,
+        "100": 891
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 108
+    },
+    {
+      "catId": "spots",
+      "temperament": "alert",
+      "policy": "framePerfect",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 80,
+      "q25": 91,
+      "median": 95,
+      "q75": 97,
+      "maxStage": 111,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 829,
+        "100": 149,
+        "110": 3
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 781,
+        "100": 147
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 83
+    },
+    {
+      "catId": "grandpa",
+      "temperament": "gentle",
+      "policy": "framePerfect",
+      "hz": 60,
+      "runs": 1000,
+      "minStage": 84,
+      "q25": 103,
+      "median": 108,
+      "q75": 111,
+      "maxStage": 129,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 998,
+        "100": 892,
+        "110": 380
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 997,
+        "100": 891
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 108
+    },
+    {
+      "catId": "cheese",
+      "temperament": "normal",
+      "policy": "framePerfect",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 87,
+      "q25": 102,
+      "median": 105,
+      "q75": 110,
+      "maxStage": 132,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 999,
+        "100": 847,
+        "110": 323
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 999,
+        "100": 845
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 605
+    },
+    {
+      "catId": "black",
+      "temperament": "sensitive",
+      "policy": "framePerfect",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 72,
+      "q25": 82,
+      "median": 84,
+      "q75": 88,
+      "maxStage": 97,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 918,
+        "90": 131,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 95,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 583
+    },
+    {
+      "catId": "tuxedo",
+      "temperament": "normal",
+      "policy": "framePerfect",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 87,
+      "q25": 102,
+      "median": 105,
+      "q75": 110,
+      "maxStage": 132,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 999,
+        "100": 847,
+        "110": 323
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 999,
+        "100": 845
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 605
+    },
+    {
+      "catId": "calico",
+      "temperament": "alert",
+      "policy": "framePerfect",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 82,
+      "q25": 95,
+      "median": 97,
+      "q75": 102,
+      "maxStage": 117,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 942,
+        "100": 388,
+        "110": 27
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 921,
+        "100": 386
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 83
+    },
+    {
+      "catId": "white",
+      "temperament": "normal",
+      "policy": "framePerfect",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 87,
+      "q25": 102,
+      "median": 105,
+      "q75": 110,
+      "maxStage": 132,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 999,
+        "100": 847,
+        "110": 323
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 999,
+        "100": 845
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 605
+    },
+    {
+      "catId": "boss",
+      "temperament": "gentle",
+      "policy": "framePerfect",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 87,
+      "q25": 108,
+      "median": 111,
+      "q75": 117,
+      "maxStage": 137,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 999,
+        "100": 966,
+        "110": 669
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 998,
+        "100": 965
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 108
+    },
+    {
+      "catId": "siamese",
+      "temperament": "sensitive",
+      "policy": "framePerfect",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 72,
+      "q25": 82,
+      "median": 84,
+      "q75": 88,
+      "maxStage": 97,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 918,
+        "90": 131,
+        "100": 0,
+        "110": 0
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 95,
+        "100": 0
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 583
+    },
+    {
+      "catId": "fluffy",
+      "temperament": "gentle",
+      "policy": "framePerfect",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 87,
+      "q25": 108,
+      "median": 111,
+      "q75": 117,
+      "maxStage": 137,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 999,
+        "100": 966,
+        "110": 669
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 998,
+        "100": 965
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 108
+    },
+    {
+      "catId": "spots",
+      "temperament": "alert",
+      "policy": "framePerfect",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 82,
+      "q25": 95,
+      "median": 97,
+      "q75": 102,
+      "maxStage": 117,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 942,
+        "100": 388,
+        "110": 27
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 921,
+        "100": 386
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 83
+    },
+    {
+      "catId": "grandpa",
+      "temperament": "gentle",
+      "policy": "framePerfect",
+      "hz": 120,
+      "runs": 1000,
+      "minStage": 87,
+      "q25": 108,
+      "median": 111,
+      "q75": 117,
+      "maxStage": 137,
+      "reached": {
+        "30": 1000,
+        "50": 1000,
+        "70": 1000,
+        "80": 1000,
+        "90": 999,
+        "100": 966,
+        "110": 669
+      },
+      "cleared": {
+        "70": 1000,
+        "90": 998,
+        "100": 965
+      },
+      "reasons": {
+        "caught": 0,
+        "timeout": 1000
+      },
+      "bestSeed": 108
+    }
+  ],
+  "witnesses": [
+    {
+      "catId": "cheese",
+      "temperament": "normal",
+      "seed": 360,
+      "hz": 30,
+      "policy": "steady",
+      "frames": 7352,
+      "points": 62,
+      "maxActiveStage": 63,
+      "resultStage": 63,
+      "reason": "timeout",
+      "elapsed": 245.0666666666081,
+      "left": 0,
+      "fevers": 8,
+      "feverSeconds": 40,
+      "perfectSeconds": 0,
+      "playSeconds": 194.9999999999531,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 3422,
+          "elapsed": 114.06666666670351,
+          "left": 85.96666666665038,
+          "points": 29
+        },
+        "50": {
+          "frame": 5899,
+          "elapsed": 196.6249999999855,
+          "left": 37.18333333329769,
+          "points": 49
+        }
+      },
+      "clearedMilestones": {},
+      "inputCount": 1060
+    },
+    {
+      "catId": "black",
+      "temperament": "sensitive",
+      "seed": 515,
+      "hz": 30,
+      "policy": "steady",
+      "frames": 7015,
+      "points": 52,
+      "maxActiveStage": 53,
+      "resultStage": 53,
+      "reason": "timeout",
+      "elapsed": 233.833333333285,
+      "left": 0,
+      "fevers": 7,
+      "feverSeconds": 35,
+      "perfectSeconds": 0,
+      "playSeconds": 189.99999999996152,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 3818,
+          "elapsed": 127.25833333338068,
+          "left": 72.77499999997322,
+          "points": 29
+        },
+        "50": {
+          "frame": 6655,
+          "elapsed": 221.82499999996259,
+          "left": 11.983333333303275,
+          "points": 49
+        }
+      },
+      "clearedMilestones": {},
+      "inputCount": 929
+    },
+    {
+      "catId": "calico",
+      "temperament": "alert",
+      "seed": 484,
+      "hz": 30,
+      "policy": "steady",
+      "frames": 7352,
+      "points": 59,
+      "maxActiveStage": 60,
+      "resultStage": 60,
+      "reason": "timeout",
+      "elapsed": 245.0666666666081,
+      "left": 0,
+      "fevers": 8,
+      "feverSeconds": 40,
+      "perfectSeconds": 0,
+      "playSeconds": 194.99999999995518,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 3524,
+          "elapsed": 117.46666666670622,
+          "left": 82.56666666664768,
+          "points": 29
+        },
+        "50": {
+          "frame": 6157,
+          "elapsed": 205.20833333331103,
+          "left": 28.599999999967203,
+          "points": 49
+        }
+      },
+      "clearedMilestones": {},
+      "inputCount": 875
+    },
+    {
+      "catId": "boss",
+      "temperament": "gentle",
+      "seed": 314,
+      "hz": 30,
+      "policy": "steady",
+      "frames": 7690,
+      "points": 65,
+      "maxActiveStage": 66,
+      "resultStage": 66,
+      "reason": "timeout",
+      "elapsed": 256.33333333326453,
+      "left": 0,
+      "fevers": 9,
+      "feverSeconds": 45,
+      "perfectSeconds": 0,
+      "playSeconds": 199.9999999999485,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 3237,
+          "elapsed": 107.87500000003192,
+          "left": 92.15833333332198,
+          "points": 29
+        },
+        "50": {
+          "frame": 5789,
+          "elapsed": 192.95833333332217,
+          "left": 40.84999999996415,
+          "points": 49
+        }
+      },
+      "clearedMilestones": {},
+      "inputCount": 1208
+    },
+    {
+      "catId": "cheese",
+      "temperament": "normal",
+      "seed": 440,
+      "hz": 60,
+      "policy": "steady",
+      "frames": 15380,
+      "points": 65,
+      "maxActiveStage": 66,
+      "resultStage": 66,
+      "reason": "timeout",
+      "elapsed": 256.33333333326453,
+      "left": 0,
+      "fevers": 9,
+      "feverSeconds": 45,
+      "perfectSeconds": 0,
+      "playSeconds": 199.99999999994844,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 6563,
+          "elapsed": 109.37500000003311,
+          "left": 90.65833333332078,
+          "points": 29
+        },
+        "50": {
+          "frame": 11693,
+          "elapsed": 194.8749999999871,
+          "left": 38.93333333329759,
+          "points": 49
+        }
+      },
+      "clearedMilestones": {},
+      "inputCount": 1422
+    },
+    {
+      "catId": "black",
+      "temperament": "sensitive",
+      "seed": 292,
+      "hz": 60,
+      "policy": "steady",
+      "frames": 14029,
+      "points": 53,
+      "maxActiveStage": 54,
+      "resultStage": 54,
+      "reason": "timeout",
+      "elapsed": 233.81666666661835,
+      "left": 0,
+      "fevers": 7,
+      "feverSeconds": 35,
+      "perfectSeconds": 0,
+      "playSeconds": 189.99999999996163,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 7569,
+          "elapsed": 126.15000000004646,
+          "left": 73.88333333330743,
+          "points": 29
+        },
+        "50": {
+          "frame": 13204,
+          "elapsed": 220.06666666663085,
+          "left": 13.741666666636618,
+          "points": 49
+        }
+      },
+      "clearedMilestones": {},
+      "inputCount": 993
+    },
+    {
+      "catId": "calico",
+      "temperament": "alert",
+      "seed": 158,
+      "hz": 60,
+      "policy": "steady",
+      "frames": 14704,
+      "points": 60,
+      "maxActiveStage": 61,
+      "resultStage": 61,
+      "reason": "timeout",
+      "elapsed": 245.0666666666081,
+      "left": 0,
+      "fevers": 8,
+      "feverSeconds": 40,
+      "perfectSeconds": 0,
+      "playSeconds": 194.9999999999531,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 6761,
+          "elapsed": 112.68333333336908,
+          "left": 87.34999999998482,
+          "points": 29
+        },
+        "50": {
+          "frame": 11914,
+          "elapsed": 198.55833333331708,
+          "left": 35.249999999964466,
+          "points": 49
+        }
+      },
+      "clearedMilestones": {},
+      "inputCount": 1263
+    },
+    {
+      "catId": "boss",
+      "temperament": "gentle",
+      "seed": 152,
+      "hz": 60,
+      "policy": "steady",
+      "frames": 15380,
+      "points": 66,
+      "maxActiveStage": 67,
+      "resultStage": 67,
+      "reason": "timeout",
+      "elapsed": 256.33333333326453,
+      "left": 0,
+      "fevers": 9,
+      "feverSeconds": 45,
+      "perfectSeconds": 0,
+      "playSeconds": 199.99999999994682,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 6233,
+          "elapsed": 103.88333333336207,
+          "left": 96.14999999999182,
+          "points": 29
+        },
+        "50": {
+          "frame": 11172,
+          "elapsed": 186.199999999995,
+          "left": 47.60833333329538,
+          "points": 49
+        }
+      },
+      "clearedMilestones": {},
+      "inputCount": 1348
+    },
+    {
+      "catId": "cheese",
+      "temperament": "normal",
+      "seed": 766,
+      "hz": 120,
+      "policy": "steady",
+      "frames": 30759,
+      "points": 66,
+      "maxActiveStage": 67,
+      "resultStage": 67,
+      "reason": "timeout",
+      "elapsed": 256.3249999999312,
+      "left": 0,
+      "fevers": 9,
+      "feverSeconds": 45,
+      "perfectSeconds": 0,
+      "playSeconds": 199.99999999994867,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 12801,
+          "elapsed": 106.67500000003096,
+          "left": 93.35833333332293,
+          "points": 29
+        },
+        "50": {
+          "frame": 22803,
+          "elapsed": 190.0249999999915,
+          "left": 43.783333333297314,
+          "points": 49
+        }
+      },
+      "clearedMilestones": {},
+      "inputCount": 1731
+    },
+    {
+      "catId": "black",
+      "temperament": "sensitive",
+      "seed": 886,
+      "hz": 120,
+      "policy": "steady",
+      "frames": 28057,
+      "points": 54,
+      "maxActiveStage": 55,
+      "resultStage": 55,
+      "reason": "timeout",
+      "elapsed": 233.80833333328502,
+      "left": 0,
+      "fevers": 7,
+      "feverSeconds": 35,
+      "perfectSeconds": 0,
+      "playSeconds": 189.99999999996163,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 14796,
+          "elapsed": 123.3000000000442,
+          "left": 76.7333333333097,
+          "points": 29
+        },
+        "50": {
+          "frame": 25707,
+          "elapsed": 214.2249999999695,
+          "left": 19.583333333302953,
+          "points": 49
+        }
+      },
+      "clearedMilestones": {},
+      "inputCount": 1054
+    },
+    {
+      "catId": "calico",
+      "temperament": "alert",
+      "seed": 158,
+      "hz": 120,
+      "policy": "steady",
+      "frames": 29408,
+      "points": 61,
+      "maxActiveStage": 62,
+      "resultStage": 62,
+      "reason": "timeout",
+      "elapsed": 245.0666666666081,
+      "left": 0,
+      "fevers": 8,
+      "feverSeconds": 40,
+      "perfectSeconds": 0,
+      "playSeconds": 194.9999999999531,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 13389,
+          "elapsed": 111.57500000003486,
+          "left": 88.45833333331903,
+          "points": 29
+        },
+        "50": {
+          "frame": 23618,
+          "elapsed": 196.816666666652,
+          "left": 36.99166666663103,
+          "points": 49
+        }
+      },
+      "clearedMilestones": {},
+      "inputCount": 1556
+    },
+    {
+      "catId": "boss",
+      "temperament": "gentle",
+      "seed": 89,
+      "hz": 120,
+      "policy": "steady",
+      "frames": 30759,
+      "points": 68,
+      "maxActiveStage": 69,
+      "resultStage": 69,
+      "reason": "timeout",
+      "elapsed": 256.3249999999312,
+      "left": 0,
+      "fevers": 9,
+      "feverSeconds": 45,
+      "perfectSeconds": 0,
+      "playSeconds": 199.99999999994674,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 12433,
+          "elapsed": 103.60833333336186,
+          "left": 96.42499999999204,
+          "points": 29
+        },
+        "50": {
+          "frame": 21979,
+          "elapsed": 183.1583333333311,
+          "left": 50.64999999996149,
+          "points": 49
+        }
+      },
+      "clearedMilestones": {},
+      "inputCount": 1675
+    },
+    {
+      "catId": "cheese",
+      "temperament": "normal",
+      "seed": 40,
+      "hz": 30,
+      "policy": "fast",
+      "frames": 8703,
+      "points": 86,
+      "maxActiveStage": 86,
+      "resultStage": 86,
+      "reason": "timeout",
+      "elapsed": 290.0999999999005,
+      "left": 0,
+      "fevers": 12,
+      "feverSeconds": 60,
+      "perfectSeconds": 0,
+      "playSeconds": 214.99999999993102,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 2885,
+          "elapsed": 96.16666666668927,
+          "left": 103.86666666666656,
+          "points": 29
+        },
+        "50": {
+          "frame": 5011,
+          "elapsed": 167.02500000001243,
+          "left": 66.78333333329368,
+          "points": 49
+        },
+        "70": {
+          "frame": 6892,
+          "elapsed": 229.73333333328873,
+          "left": 26.591666666627503,
+          "points": 69
+        },
+        "80": {
+          "frame": 7982,
+          "elapsed": 266.066666666589,
+          "left": 12.77499999996219,
+          "points": 79
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 6922,
+          "elapsed": 230.70833333328784,
+          "left": 25.61666666662756
+        }
+      },
+      "inputCount": 1466
+    },
+    {
+      "catId": "black",
+      "temperament": "sensitive",
+      "seed": 480,
+      "hz": 30,
+      "policy": "fast",
+      "frames": 7690,
+      "points": 67,
+      "maxActiveStage": 68,
+      "resultStage": 68,
+      "reason": "timeout",
+      "elapsed": 256.33333333326453,
+      "left": 0,
+      "fevers": 9,
+      "feverSeconds": 45,
+      "perfectSeconds": 0,
+      "playSeconds": 199.99999999994867,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 3461,
+          "elapsed": 115.34166666670453,
+          "left": 84.69166666664937,
+          "points": 29
+        },
+        "50": {
+          "frame": 5817,
+          "elapsed": 193.89166666665466,
+          "left": 39.91666666663087,
+          "points": 49
+        }
+      },
+      "clearedMilestones": {},
+      "inputCount": 1178
+    },
+    {
+      "catId": "calico",
+      "temperament": "alert",
+      "seed": 684,
+      "hz": 30,
+      "policy": "fast",
+      "frames": 8366,
+      "points": 81,
+      "maxActiveStage": 82,
+      "resultStage": 82,
+      "reason": "timeout",
+      "elapsed": 278.8666666665774,
+      "left": 0,
+      "fevers": 11,
+      "feverSeconds": 55,
+      "perfectSeconds": 0,
+      "playSeconds": 209.99999999993577,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 2913,
+          "elapsed": 97.10000000002334,
+          "left": 102.93333333333055,
+          "points": 29
+        },
+        "50": {
+          "frame": 5153,
+          "elapsed": 171.7416666666748,
+          "left": 62.066666666625345,
+          "points": 49
+        },
+        "70": {
+          "frame": 7038,
+          "elapsed": 234.574999999951,
+          "left": 21.74999999996154,
+          "points": 69
+        },
+        "80": {
+          "frame": 8237,
+          "elapsed": 274.54999999991463,
+          "left": 4.291666666629089,
+          "points": 79
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 7068,
+          "elapsed": 235.57499999995008,
+          "left": 20.749999999961595
+        }
+      },
+      "inputCount": 1415
+    },
+    {
+      "catId": "boss",
+      "temperament": "gentle",
+      "seed": 62,
+      "hz": 30,
+      "policy": "fast",
+      "frames": 8703,
+      "points": 89,
+      "maxActiveStage": 89,
+      "resultStage": 89,
+      "reason": "timeout",
+      "elapsed": 290.0999999999005,
+      "left": 0,
+      "fevers": 12,
+      "feverSeconds": 60,
+      "perfectSeconds": 0,
+      "playSeconds": 214.99999999993582,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 2713,
+          "elapsed": 90.43333333335137,
+          "left": 109.60000000001105,
+          "points": 29
+        },
+        "50": {
+          "frame": 4864,
+          "elapsed": 162.10833333335023,
+          "left": 71.69999999996895,
+          "points": 49
+        },
+        "70": {
+          "frame": 6689,
+          "elapsed": 222.9666666666282,
+          "left": 33.358333333298475,
+          "points": 69
+        },
+        "80": {
+          "frame": 7835,
+          "elapsed": 261.15833333326015,
+          "left": 17.683333333299935,
+          "points": 79
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 6719,
+          "elapsed": 223.94166666662733,
+          "left": 32.38333333329853
+        }
+      },
+      "inputCount": 1585
+    },
+    {
+      "catId": "cheese",
+      "temperament": "normal",
+      "seed": 605,
+      "hz": 60,
+      "policy": "fast",
+      "frames": 18082,
+      "points": 94,
+      "maxActiveStage": 94,
+      "resultStage": 94,
+      "reason": "timeout",
+      "elapsed": 301.3666666665569,
+      "left": 0,
+      "fevers": 13,
+      "feverSeconds": 65,
+      "perfectSeconds": 0,
+      "playSeconds": 219.99999999993048,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus",
+        "pearl"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 5524,
+          "elapsed": 92.066666666686,
+          "left": 107.96666666667528,
+          "points": 29
+        },
+        "50": {
+          "frame": 9904,
+          "elapsed": 165.05833333334755,
+          "left": 68.7499999999657,
+          "points": 49
+        },
+        "70": {
+          "frame": 13561,
+          "elapsed": 226.01666666662544,
+          "left": 30.30833333329774,
+          "points": 69
+        },
+        "80": {
+          "frame": 15554,
+          "elapsed": 259.2333333332619,
+          "left": 19.608333333298916,
+          "points": 79
+        },
+        "90": {
+          "frame": 17115,
+          "elapsed": 285.2499999999049,
+          "left": 4.849999999966369,
+          "points": 89
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 13607,
+          "elapsed": 226.77499999995808,
+          "left": 29.54999999996445
+        },
+        "90": {
+          "frame": 17161,
+          "elapsed": 286.00833333323754,
+          "left": 4.091666666632998
+        }
+      },
+      "inputCount": 1942
+    },
+    {
+      "catId": "black",
+      "temperament": "sensitive",
+      "seed": 684,
+      "hz": 60,
+      "policy": "fast",
+      "frames": 16055,
+      "points": 73,
+      "maxActiveStage": 74,
+      "resultStage": 74,
+      "reason": "timeout",
+      "elapsed": 267.5833333332543,
+      "left": 0,
+      "fevers": 10,
+      "feverSeconds": 50,
+      "perfectSeconds": 0,
+      "playSeconds": 204.99999999994057,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 6336,
+          "elapsed": 105.60000000003011,
+          "left": 94.43333333332379,
+          "points": 29
+        },
+        "50": {
+          "frame": 10872,
+          "elapsed": 181.1916666666662,
+          "left": 52.616666666626564,
+          "points": 49
+        },
+        "70": {
+          "frame": 15046,
+          "elapsed": 250.7583333332696,
+          "left": 5.566666666629547,
+          "points": 69
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 15189,
+          "elapsed": 253.1499999999341,
+          "left": 3.1749999999628056
+        }
+      },
+      "inputCount": 1433
+    },
+    {
+      "catId": "calico",
+      "temperament": "alert",
+      "seed": 650,
+      "hz": 60,
+      "policy": "fast",
+      "frames": 17406,
+      "points": 87,
+      "maxActiveStage": 87,
+      "resultStage": 87,
+      "reason": "timeout",
+      "elapsed": 290.0999999999005,
+      "left": 0,
+      "fevers": 12,
+      "feverSeconds": 60,
+      "perfectSeconds": 0,
+      "playSeconds": 214.99999999993568,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 5466,
+          "elapsed": 91.10000000001857,
+          "left": 108.93333333334385,
+          "points": 29
+        },
+        "50": {
+          "frame": 9671,
+          "elapsed": 161.17500000001775,
+          "left": 72.63333333330303,
+          "points": 49
+        },
+        "70": {
+          "frame": 13526,
+          "elapsed": 225.43333333329264,
+          "left": 30.89166666663195,
+          "points": 69
+        },
+        "80": {
+          "frame": 15851,
+          "elapsed": 264.1833333332574,
+          "left": 14.658333333300106,
+          "points": 79
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 13625,
+          "elapsed": 227.0749999999578,
+          "left": 29.249999999965375
+        }
+      },
+      "inputCount": 1616
+    },
+    {
+      "catId": "boss",
+      "temperament": "gentle",
+      "seed": 62,
+      "hz": 60,
+      "policy": "fast",
+      "frames": 18082,
+      "points": 97,
+      "maxActiveStage": 98,
+      "resultStage": 98,
+      "reason": "timeout",
+      "elapsed": 301.3666666665569,
+      "left": 0,
+      "fevers": 13,
+      "feverSeconds": 65,
+      "perfectSeconds": 0,
+      "playSeconds": 219.99999999993062,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus",
+        "pearl"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 5137,
+          "elapsed": 85.61666666668087,
+          "left": 114.41666666668155,
+          "points": 29
+        },
+        "50": {
+          "frame": 9313,
+          "elapsed": 155.2083333333565,
+          "left": 78.59999999997444,
+          "points": 49
+        },
+        "70": {
+          "frame": 12799,
+          "elapsed": 213.316666666637,
+          "left": 43.008333333296875,
+          "points": 69
+        },
+        "80": {
+          "frame": 15016,
+          "elapsed": 250.25833333327006,
+          "left": 28.583333333298263,
+          "points": 79
+        },
+        "90": {
+          "frame": 16669,
+          "elapsed": 277.8166666665783,
+          "left": 12.283333333299474,
+          "points": 89
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 12845,
+          "elapsed": 214.07499999996963,
+          "left": 42.249999999963585
+        },
+        "90": {
+          "frame": 16768,
+          "elapsed": 279.4583333332435,
+          "left": 10.6416666666329
+        }
+      },
+      "inputCount": 1867
+    },
+    {
+      "catId": "cheese",
+      "temperament": "normal",
+      "seed": 605,
+      "hz": 120,
+      "policy": "fast",
+      "frames": 36163,
+      "points": 94,
+      "maxActiveStage": 94,
+      "resultStage": 94,
+      "reason": "timeout",
+      "elapsed": 301.3583333332236,
+      "left": 0,
+      "fevers": 13,
+      "feverSeconds": 65,
+      "perfectSeconds": 0,
+      "playSeconds": 219.9999999999303,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus",
+        "pearl"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 11040,
+          "elapsed": 92.00000000001928,
+          "left": 108.033333333342,
+          "points": 29
+        },
+        "50": {
+          "frame": 19785,
+          "elapsed": 164.87500000001438,
+          "left": 68.933333333299,
+          "points": 49
+        },
+        "70": {
+          "frame": 27092,
+          "elapsed": 225.76666666662567,
+          "left": 30.558333333297554,
+          "points": 69
+        },
+        "80": {
+          "frame": 31074,
+          "elapsed": 258.9499999999288,
+          "left": 19.891666666632062,
+          "points": 79
+        },
+        "90": {
+          "frame": 34193,
+          "elapsed": 284.94166666657185,
+          "left": 5.158333333299547,
+          "points": 89
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 27183,
+          "elapsed": 226.5249999999583,
+          "left": 29.799999999964264
+        },
+        "90": {
+          "frame": 34284,
+          "elapsed": 285.6999999999045,
+          "left": 4.399999999966176
+        }
+      },
+      "inputCount": 2257
+    },
+    {
+      "catId": "black",
+      "temperament": "sensitive",
+      "seed": 684,
+      "hz": 120,
+      "policy": "fast",
+      "frames": 32110,
+      "points": 73,
+      "maxActiveStage": 74,
+      "resultStage": 74,
+      "reason": "timeout",
+      "elapsed": 267.5833333332543,
+      "left": 0,
+      "fevers": 10,
+      "feverSeconds": 50,
+      "perfectSeconds": 0,
+      "playSeconds": 204.99999999994017,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 12639,
+          "elapsed": 105.32500000002989,
+          "left": 94.708333333324,
+          "points": 29
+        },
+        "50": {
+          "frame": 21688,
+          "elapsed": 180.7333333333333,
+          "left": 53.07499999995953,
+          "points": 49
+        },
+        "70": {
+          "frame": 30014,
+          "elapsed": 250.11666666660352,
+          "left": 6.208333333295904,
+          "points": 69
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 30299,
+          "elapsed": 252.49166666660136,
+          "left": 3.8333333332957955
+        }
+      },
+      "inputCount": 1538
+    },
+    {
+      "catId": "calico",
+      "temperament": "alert",
+      "seed": 650,
+      "hz": 120,
+      "policy": "fast",
+      "frames": 34812,
+      "points": 87,
+      "maxActiveStage": 87,
+      "resultStage": 87,
+      "reason": "timeout",
+      "elapsed": 290.0999999999005,
+      "left": 0,
+      "fevers": 12,
+      "feverSeconds": 60,
+      "perfectSeconds": 0,
+      "playSeconds": 214.99999999993568,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 10920,
+          "elapsed": 91.00000000001849,
+          "left": 109.03333333334393,
+          "points": 29
+        },
+        "50": {
+          "frame": 19318,
+          "elapsed": 160.98333333335125,
+          "left": 72.82499999996985,
+          "points": 49
+        },
+        "70": {
+          "frame": 27017,
+          "elapsed": 225.14166666662624,
+          "left": 31.1833333332986,
+          "points": 69
+        },
+        "80": {
+          "frame": 31659,
+          "elapsed": 263.8249999999244,
+          "left": 15.01666666663342,
+          "points": 79
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 27213,
+          "elapsed": 226.77499999995808,
+          "left": 29.549999999965358
+        }
+      },
+      "inputCount": 1756
+    },
+    {
+      "catId": "boss",
+      "temperament": "gentle",
+      "seed": 62,
+      "hz": 120,
+      "policy": "fast",
+      "frames": 36163,
+      "points": 97,
+      "maxActiveStage": 98,
+      "resultStage": 98,
+      "reason": "timeout",
+      "elapsed": 301.3583333332236,
+      "left": 0,
+      "fevers": 13,
+      "feverSeconds": 65,
+      "perfectSeconds": 0,
+      "playSeconds": 219.99999999993054,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus",
+        "pearl"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 10267,
+          "elapsed": 85.55833333334749,
+          "left": 114.47500000001493,
+          "points": 29
+        },
+        "50": {
+          "frame": 18609,
+          "elapsed": 155.0750000000233,
+          "left": 78.73333333330788,
+          "points": 49
+        },
+        "70": {
+          "frame": 25576,
+          "elapsed": 213.13333333330382,
+          "left": 43.191666666630084,
+          "points": 69
+        },
+        "80": {
+          "frame": 30006,
+          "elapsed": 250.04999999993692,
+          "left": 28.79166666663147,
+          "points": 79
+        },
+        "90": {
+          "frame": 33310,
+          "elapsed": 277.5833333332452,
+          "left": 12.51666666663268,
+          "points": 89
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 25667,
+          "elapsed": 213.89166666663647,
+          "left": 42.433333333296794
+        },
+        "90": {
+          "frame": 33506,
+          "elapsed": 279.21666666657705,
+          "left": 10.88333333329944
+        }
+      },
+      "inputCount": 2077
+    },
+    {
+      "catId": "cheese",
+      "temperament": "normal",
+      "seed": 605,
+      "hz": 30,
+      "policy": "framePerfect",
+      "frames": 9717,
+      "points": 112,
+      "maxActiveStage": 112,
+      "resultStage": 112,
+      "reason": "timeout",
+      "elapsed": 323.89999999986975,
+      "left": 0,
+      "fevers": 15,
+      "feverSeconds": 75,
+      "perfectSeconds": 0,
+      "playSeconds": 229.99999999991888,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus",
+        "pearl",
+        "crown"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 2561,
+          "elapsed": 85.36666666668067,
+          "left": 114.66666666668175,
+          "points": 29
+        },
+        "50": {
+          "frame": 4581,
+          "elapsed": 152.69166666669213,
+          "left": 81.11666666664311,
+          "points": 49
+        },
+        "70": {
+          "frame": 6268,
+          "elapsed": 208.93333333330764,
+          "left": 47.39166666662675,
+          "points": 69
+        },
+        "80": {
+          "frame": 7163,
+          "elapsed": 238.76666666661384,
+          "left": 40.074999999961065,
+          "points": 79
+        },
+        "90": {
+          "frame": 7853,
+          "elapsed": 261.7666666665929,
+          "left": 28.33333333329535,
+          "points": 89
+        },
+        "100": {
+          "frame": 8861,
+          "elapsed": 295.36666666656237,
+          "left": 17.249999999963215,
+          "points": 99
+        },
+        "110": {
+          "frame": 9572,
+          "elapsed": 319.0666666665408,
+          "left": 4.808333333297075,
+          "points": 109
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 6282,
+          "elapsed": 209.3749999999739,
+          "left": 46.949999999960106
+        },
+        "90": {
+          "frame": 7867,
+          "elapsed": 262.2083333332592,
+          "left": 27.89166666662871
+        },
+        "100": {
+          "frame": 8875,
+          "elapsed": 295.80833333322863,
+          "left": 16.808333333296574
+        }
+      },
+      "inputCount": 2070
+    },
+    {
+      "catId": "black",
+      "temperament": "sensitive",
+      "seed": 684,
+      "hz": 30,
+      "policy": "framePerfect",
+      "frames": 8703,
+      "points": 87,
+      "maxActiveStage": 87,
+      "resultStage": 87,
+      "reason": "timeout",
+      "elapsed": 290.0999999999005,
+      "left": 0,
+      "fevers": 12,
+      "feverSeconds": 60,
+      "perfectSeconds": 0,
+      "playSeconds": 214.99999999992954,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 2856,
+          "elapsed": 95.20000000002183,
+          "left": 104.83333333333445,
+          "points": 29
+        },
+        "50": {
+          "frame": 4923,
+          "elapsed": 164.09166666668176,
+          "left": 69.7166666666279,
+          "points": 49
+        },
+        "70": {
+          "frame": 6803,
+          "elapsed": 226.74166666662478,
+          "left": 29.58333333329255,
+          "points": 69
+        },
+        "80": {
+          "frame": 7923,
+          "elapsed": 264.09999999992414,
+          "left": 14.741666666627296,
+          "points": 79
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 6868,
+          "elapsed": 228.93333333328945,
+          "left": 27.39166666662601
+        }
+      },
+      "inputCount": 1513
+    },
+    {
+      "catId": "calico",
+      "temperament": "alert",
+      "seed": 684,
+      "hz": 30,
+      "policy": "framePerfect",
+      "frames": 9379,
+      "points": 101,
+      "maxActiveStage": 102,
+      "resultStage": 102,
+      "reason": "timeout",
+      "elapsed": 312.63333333321333,
+      "left": 0,
+      "fevers": 14,
+      "feverSeconds": 70,
+      "perfectSeconds": 0,
+      "playSeconds": 224.99999999991772,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus",
+        "pearl",
+        "crown"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 2589,
+          "elapsed": 86.30000000001475,
+          "left": 113.73333333334256,
+          "points": 29
+        },
+        "50": {
+          "frame": 4597,
+          "elapsed": 153.20833333335833,
+          "left": 80.59999999997092,
+          "points": 49
+        },
+        "70": {
+          "frame": 6202,
+          "elapsed": 206.70833333330967,
+          "left": 49.616666666621505,
+          "points": 69
+        },
+        "80": {
+          "frame": 7299,
+          "elapsed": 243.2833333332764,
+          "left": 35.55833333328954,
+          "points": 79
+        },
+        "90": {
+          "frame": 8243,
+          "elapsed": 274.7666666665811,
+          "left": 15.333333333290973,
+          "points": 89
+        },
+        "100": {
+          "frame": 9240,
+          "elapsed": 307.9999999998842,
+          "left": 4.616666666624706,
+          "points": 99
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 6216,
+          "elapsed": 207.1749999999759,
+          "left": 49.149999999954865
+        },
+        "90": {
+          "frame": 8257,
+          "elapsed": 275.20833333324737,
+          "left": 14.891666666624332
+        },
+        "100": {
+          "frame": 9281,
+          "elapsed": 309.34166666654966,
+          "left": 3.2749999999580117
+        }
+      },
+      "inputCount": 1763
+    },
+    {
+      "catId": "boss",
+      "temperament": "gentle",
+      "seed": 108,
+      "hz": 30,
+      "policy": "framePerfect",
+      "frames": 10054,
+      "points": 116,
+      "maxActiveStage": 117,
+      "resultStage": 117,
+      "reason": "timeout",
+      "elapsed": 335.13333333319287,
+      "left": 0,
+      "fevers": 16,
+      "feverSeconds": 80,
+      "perfectSeconds": 0,
+      "playSeconds": 234.99999999991022,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus",
+        "pearl",
+        "crown"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 2550,
+          "elapsed": 85.00000000001371,
+          "left": 115.03333333334871,
+          "points": 29
+        },
+        "50": {
+          "frame": 4374,
+          "elapsed": 145.7916666666984,
+          "left": 88.0166666666486,
+          "points": 49
+        },
+        "70": {
+          "frame": 5892,
+          "elapsed": 196.37499999998573,
+          "left": 59.949999999955104,
+          "points": 69
+        },
+        "80": {
+          "frame": 6824,
+          "elapsed": 227.46666666662412,
+          "left": 51.37499999995616,
+          "points": 79
+        },
+        "90": {
+          "frame": 7783,
+          "elapsed": 259.4333333332617,
+          "left": 30.666666666624288,
+          "points": 89
+        },
+        "100": {
+          "frame": 8650,
+          "elapsed": 288.33333333323543,
+          "left": 24.283333333291885,
+          "points": 99
+        },
+        "110": {
+          "frame": 9340,
+          "elapsed": 311.3333333332145,
+          "left": 12.54166666662617,
+          "points": 109
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 5906,
+          "elapsed": 196.84166666665197,
+          "left": 59.48333333328846
+        },
+        "90": {
+          "frame": 7797,
+          "elapsed": 259.874999999928,
+          "left": 30.224999999957646
+        },
+        "100": {
+          "frame": 8664,
+          "elapsed": 288.7749999999017,
+          "left": 23.841666666625244
+        }
+      },
+      "inputCount": 2073
+    },
+    {
+      "catId": "cheese",
+      "temperament": "normal",
+      "seed": 605,
+      "hz": 60,
+      "policy": "framePerfect",
+      "frames": 20784,
+      "points": 124,
+      "maxActiveStage": 124,
+      "resultStage": 124,
+      "reason": "timeout",
+      "elapsed": 346.3999999998493,
+      "left": 0,
+      "fevers": 17,
+      "feverSeconds": 85,
+      "perfectSeconds": 0,
+      "playSeconds": 239.9999999999064,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus",
+        "pearl",
+        "crown"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 4886,
+          "elapsed": 81.43333333334421,
+          "left": 118.60000000001821,
+          "points": 29
+        },
+        "50": {
+          "frame": 8770,
+          "elapsed": 146.15833333336474,
+          "left": 87.64999999998165,
+          "points": 49
+        },
+        "70": {
+          "frame": 11987,
+          "elapsed": 199.78333333331597,
+          "left": 56.54166666662239,
+          "points": 69
+        },
+        "80": {
+          "frame": 13658,
+          "elapsed": 227.63333333329064,
+          "left": 51.20833333328993,
+          "points": 79
+        },
+        "90": {
+          "frame": 14921,
+          "elapsed": 248.6833333332715,
+          "left": 41.4166666666241,
+          "points": 89
+        },
+        "100": {
+          "frame": 16844,
+          "elapsed": 280.73333333324234,
+          "left": 31.88333333329188,
+          "points": 99
+        },
+        "110": {
+          "frame": 18148,
+          "elapsed": 302.4666666665559,
+          "left": 21.40833333329276,
+          "points": 109
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 12001,
+          "elapsed": 200.00833333331576,
+          "left": 56.3166666666224
+        },
+        "90": {
+          "frame": 14935,
+          "elapsed": 248.9083333332713,
+          "left": 41.191666666624116
+        },
+        "100": {
+          "frame": 16858,
+          "elapsed": 280.95833333324214,
+          "left": 31.658333333291893
+        }
+      },
+      "inputCount": 2470
+    },
+    {
+      "catId": "black",
+      "temperament": "sensitive",
+      "seed": 684,
+      "hz": 60,
+      "policy": "framePerfect",
+      "frames": 18082,
+      "points": 94,
+      "maxActiveStage": 95,
+      "resultStage": 95,
+      "reason": "timeout",
+      "elapsed": 301.3666666665569,
+      "left": 0,
+      "fevers": 13,
+      "feverSeconds": 65,
+      "perfectSeconds": 0,
+      "playSeconds": 219.99999999992775,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus",
+        "pearl"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 5460,
+          "elapsed": 91.00000000001849,
+          "left": 109.03333333334069,
+          "points": 29
+        },
+        "50": {
+          "frame": 9426,
+          "elapsed": 157.09166666668813,
+          "left": 76.71666666663637,
+          "points": 49
+        },
+        "70": {
+          "frame": 13030,
+          "elapsed": 217.15833333330016,
+          "left": 39.166666666627854,
+          "points": 69
+        },
+        "80": {
+          "frame": 15194,
+          "elapsed": 253.23333333326735,
+          "left": 25.60833333329586,
+          "points": 79
+        },
+        "90": {
+          "frame": 16980,
+          "elapsed": 282.99999999990695,
+          "left": 7.099999999963766,
+          "points": 89
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 13161,
+          "elapsed": 219.34999999996484,
+          "left": 36.97499999996131
+        },
+        "90": {
+          "frame": 17123,
+          "elapsed": 285.3749999999048,
+          "left": 4.724999999963648
+        }
+      },
+      "inputCount": 1693
+    },
+    {
+      "catId": "calico",
+      "temperament": "alert",
+      "seed": 83,
+      "hz": 60,
+      "policy": "framePerfect",
+      "frames": 19433,
+      "points": 111,
+      "maxActiveStage": 111,
+      "resultStage": 111,
+      "reason": "timeout",
+      "elapsed": 323.8833333332031,
+      "left": 0,
+      "fevers": 15,
+      "feverSeconds": 75,
+      "perfectSeconds": 0,
+      "playSeconds": 229.99999999991448,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus",
+        "pearl",
+        "crown"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 5145,
+          "elapsed": 85.75000000001431,
+          "left": 114.28333333334811,
+          "points": 29
+        },
+        "50": {
+          "frame": 8632,
+          "elapsed": 143.85833333336683,
+          "left": 89.94999999998348,
+          "points": 49
+        },
+        "70": {
+          "frame": 11978,
+          "elapsed": 199.6333333333161,
+          "left": 56.691666666621956,
+          "points": 69
+        },
+        "80": {
+          "frame": 14080,
+          "elapsed": 234.65833333328425,
+          "left": 44.1833333332899,
+          "points": 79
+        },
+        "90": {
+          "frame": 15910,
+          "elapsed": 265.16666666658983,
+          "left": 24.93333333329128,
+          "points": 89
+        },
+        "100": {
+          "frame": 17725,
+          "elapsed": 295.408333333229,
+          "left": 17.208333333292288,
+          "points": 99
+        },
+        "110": {
+          "frame": 19287,
+          "elapsed": 321.449999999872,
+          "left": 2.4249999999593266,
+          "points": 109
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 11992,
+          "elapsed": 199.8583333333159,
+          "left": 56.46666666662197
+        },
+        "90": {
+          "frame": 15924,
+          "elapsed": 265.39166666658963,
+          "left": 24.708333333291293
+        },
+        "100": {
+          "frame": 17803,
+          "elapsed": 296.7083333332278,
+          "left": 15.908333333292362
+        }
+      },
+      "inputCount": 2080
+    },
+    {
+      "catId": "boss",
+      "temperament": "gentle",
+      "seed": 108,
+      "hz": 60,
+      "policy": "framePerfect",
+      "frames": 21459,
+      "points": 129,
+      "maxActiveStage": 129,
+      "resultStage": 129,
+      "reason": "timeout",
+      "elapsed": 357.64999999983905,
+      "left": 0,
+      "fevers": 18,
+      "feverSeconds": 90,
+      "perfectSeconds": 0,
+      "playSeconds": 244.99999999989987,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus",
+        "pearl",
+        "crown"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 4874,
+          "elapsed": 81.23333333334405,
+          "left": 118.80000000002323,
+          "points": 29
+        },
+        "50": {
+          "frame": 8354,
+          "elapsed": 139.2250000000377,
+          "left": 94.58333333332536,
+          "points": 49
+        },
+        "70": {
+          "frame": 11197,
+          "elapsed": 186.60833333332795,
+          "left": 69.71666666663094,
+          "points": 69
+        },
+        "80": {
+          "frame": 12957,
+          "elapsed": 215.94999999996793,
+          "left": 62.891666666620495,
+          "points": 79
+        },
+        "90": {
+          "frame": 14822,
+          "elapsed": 247.033333333273,
+          "left": 43.066666666621906,
+          "points": 89
+        },
+        "100": {
+          "frame": 16435,
+          "elapsed": 273.9166666665819,
+          "left": 38.699999999956056,
+          "points": 99
+        },
+        "110": {
+          "frame": 17698,
+          "elapsed": 294.96666666656273,
+          "left": 28.90833333329023,
+          "points": 109
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 11211,
+          "elapsed": 186.84166666666107,
+          "left": 69.48333333329742
+        },
+        "90": {
+          "frame": 14836,
+          "elapsed": 247.2583333332728,
+          "left": 42.84166666662192
+        },
+        "100": {
+          "frame": 16449,
+          "elapsed": 274.14166666658167,
+          "left": 38.47499999995607
+        }
+      },
+      "inputCount": 2439
+    },
+    {
+      "catId": "cheese",
+      "temperament": "normal",
+      "seed": 605,
+      "hz": 120,
+      "policy": "framePerfect",
+      "frames": 42918,
+      "points": 132,
+      "maxActiveStage": 132,
+      "resultStage": 132,
+      "reason": "timeout",
+      "elapsed": 357.64999999983905,
+      "left": 0,
+      "fevers": 18,
+      "feverSeconds": 90,
+      "perfectSeconds": 0,
+      "playSeconds": 244.99999999990177,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus",
+        "pearl",
+        "crown"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 9532,
+          "elapsed": 79.43333333334262,
+          "left": 120.60000000002086,
+          "points": 29
+        },
+        "50": {
+          "frame": 17139,
+          "elapsed": 142.82500000003444,
+          "left": 90.98333333331868,
+          "points": 49
+        },
+        "70": {
+          "frame": 23418,
+          "elapsed": 195.14999999998685,
+          "left": 61.174999999956086,
+          "points": 69
+        },
+        "80": {
+          "frame": 26637,
+          "elapsed": 221.97499999996245,
+          "left": 56.86666666662271,
+          "points": 79
+        },
+        "90": {
+          "frame": 29044,
+          "elapsed": 242.03333333327754,
+          "left": 48.0666666666235,
+          "points": 89
+        },
+        "100": {
+          "frame": 32791,
+          "elapsed": 273.25833333324914,
+          "left": 39.35833333329123,
+          "points": 99
+        },
+        "110": {
+          "frame": 35278,
+          "elapsed": 293.9833333332303,
+          "left": 29.891666666625383,
+          "points": 109
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 23432,
+          "elapsed": 195.2666666666534,
+          "left": 61.058333333289426
+        },
+        "90": {
+          "frame": 29058,
+          "elapsed": 242.1499999999441,
+          "left": 47.94999999995684
+        },
+        "100": {
+          "frame": 32805,
+          "elapsed": 273.3749999999157,
+          "left": 39.24166666662457
+        }
+      },
+      "inputCount": 2931
+    },
+    {
+      "catId": "black",
+      "temperament": "sensitive",
+      "seed": 583,
+      "hz": 120,
+      "policy": "framePerfect",
+      "frames": 36163,
+      "points": 97,
+      "maxActiveStage": 97,
+      "resultStage": 97,
+      "reason": "timeout",
+      "elapsed": 301.3583333332236,
+      "left": 0,
+      "fevers": 13,
+      "feverSeconds": 65,
+      "perfectSeconds": 0,
+      "playSeconds": 219.99999999992903,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus",
+        "pearl"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 11033,
+          "elapsed": 91.9416666666859,
+          "left": 108.09166666667652,
+          "points": 29
+        },
+        "50": {
+          "frame": 18976,
+          "elapsed": 158.13333333335385,
+          "left": 75.67499999997212,
+          "points": 49
+        },
+        "70": {
+          "frame": 25507,
+          "elapsed": 212.55833333330435,
+          "left": 43.76666666662866,
+          "points": 69
+        },
+        "80": {
+          "frame": 29972,
+          "elapsed": 249.76666666660384,
+          "left": 29.074999999963396,
+          "points": 79
+        },
+        "90": {
+          "frame": 33379,
+          "elapsed": 278.1583333332447,
+          "left": 11.94166666663132,
+          "points": 89
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 25607,
+          "elapsed": 213.39166666663692,
+          "left": 42.93333333329537
+        },
+        "90": {
+          "frame": 33550,
+          "elapsed": 279.5833333332434,
+          "left": 10.516666666631401
+        }
+      },
+      "inputCount": 1683
+    },
+    {
+      "catId": "calico",
+      "temperament": "alert",
+      "seed": 83,
+      "hz": 120,
+      "policy": "framePerfect",
+      "frames": 40216,
+      "points": 117,
+      "maxActiveStage": 117,
+      "resultStage": 117,
+      "reason": "timeout",
+      "elapsed": 335.13333333319287,
+      "left": 0,
+      "fevers": 16,
+      "feverSeconds": 80,
+      "perfectSeconds": 0,
+      "playSeconds": 234.9999999999083,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus",
+        "pearl",
+        "crown"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 10013,
+          "elapsed": 83.44166666667914,
+          "left": 116.59166666668328,
+          "points": 29
+        },
+        "50": {
+          "frame": 16790,
+          "elapsed": 139.91666666670375,
+          "left": 93.89166666665328,
+          "points": 49
+        },
+        "70": {
+          "frame": 23287,
+          "elapsed": 194.05833333332117,
+          "left": 62.26666666662164,
+          "points": 69
+        },
+        "80": {
+          "frame": 27418,
+          "elapsed": 228.48333333328986,
+          "left": 50.358333333287774,
+          "points": 79
+        },
+        "90": {
+          "frame": 31027,
+          "elapsed": 258.5583333332625,
+          "left": 31.54166666662246,
+          "points": 89
+        },
+        "100": {
+          "frame": 34551,
+          "elapsed": 287.92499999990247,
+          "left": 24.69166666662342,
+          "points": 99
+        },
+        "110": {
+          "frame": 37589,
+          "elapsed": 313.2416666665461,
+          "left": 10.63333333329117,
+          "points": 109
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 23301,
+          "elapsed": 194.17499999998773,
+          "left": 62.14999999995498
+        },
+        "90": {
+          "frame": 31041,
+          "elapsed": 258.67499999992907,
+          "left": 31.4249999999558
+        },
+        "100": {
+          "frame": 34702,
+          "elapsed": 289.18333333323466,
+          "left": 23.433333333290157
+        }
+      },
+      "inputCount": 2445
+    },
+    {
+      "catId": "boss",
+      "temperament": "gentle",
+      "seed": 108,
+      "hz": 120,
+      "policy": "framePerfect",
+      "frames": 44269,
+      "points": 136,
+      "maxActiveStage": 137,
+      "resultStage": 137,
+      "reason": "timeout",
+      "elapsed": 368.90833333316215,
+      "left": 0,
+      "fevers": 19,
+      "feverSeconds": 95,
+      "perfectSeconds": 0,
+      "playSeconds": 249.99999999989632,
+      "packages": [
+        "potato",
+        "cookie",
+        "puff",
+        "tide",
+        "orchard",
+        "comet",
+        "lava",
+        "garden",
+        "circus",
+        "pearl",
+        "crown"
+      ],
+      "milestones": {
+        "30": {
+          "frame": 9514,
+          "elapsed": 79.2833333333425,
+          "left": 120.75000000002751,
+          "points": 29
+        },
+        "50": {
+          "frame": 16304,
+          "elapsed": 135.86666666670743,
+          "left": 97.94166666666409,
+          "points": 49
+        },
+        "70": {
+          "frame": 21797,
+          "elapsed": 181.6416666666658,
+          "left": 74.68333333330429,
+          "points": 69
+        },
+        "80": {
+          "frame": 25210,
+          "elapsed": 210.0833333333066,
+          "left": 68.75833333329162,
+          "points": 79
+        },
+        "90": {
+          "frame": 28883,
+          "elapsed": 240.6916666666121,
+          "left": 49.40833333328895,
+          "points": 89
+        },
+        "100": {
+          "frame": 31987,
+          "elapsed": 266.55833333325523,
+          "left": 46.05833333328971,
+          "points": 99
+        },
+        "110": {
+          "frame": 34394,
+          "elapsed": 286.6166666665703,
+          "left": 37.258333333290494,
+          "points": 109
+        }
+      },
+      "clearedMilestones": {
+        "70": {
+          "frame": 21811,
+          "elapsed": 181.75833333333236,
+          "left": 74.56666666663753
+        },
+        "90": {
+          "frame": 28897,
+          "elapsed": 240.80833333327865,
+          "left": 49.29166666662229
+        },
+        "100": {
+          "frame": 32001,
+          "elapsed": 266.6749999999218,
+          "left": 45.94166666662305
+        }
+      },
+      "inputCount": 2814
+    }
+  ],
+  "sourceSHA256": {
+    "game-core.mjs": "66e0a89230d84ebc13d4b0b2b247c25eaeb35d79ba45d14de0d43ba9d0c1cc8e",
+    "game.js": "b16e8a1f1651cb4aa3e7aa48a88034b153b42483537f21437c1a55bfa10d8605",
+    "cheese-cues.mjs": "35815672659a2367abd5a348f11d1e4003e00e05adfc6f7c98918605d7257dd0",
+    "churu.mjs": "c8d07ee5e4250974de5b5154e3f6329ce4449980de7cbca9a3f5b5a4e15c197d",
+    "qa/stage-reachability.mjs": "f32cb400a8781670e2b8f0c936f5a4e1f99147f4006c5872438d535158d30d91"
+  }
+}

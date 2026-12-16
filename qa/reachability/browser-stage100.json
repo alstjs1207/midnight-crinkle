@@ -1,0 +1,86 @@
+{
+  "catId": "boss",
+  "policy": "framePerfect",
+  "hz": 120,
+  "method": "Unmodified game.js; synthetic Space/arrow DOM events; requestAnimationFrame virtual clock at 120Hz; actual canvas rendering each frame; default 155s budget; no stage/time/score injection",
+  "milestones": {
+    "30": {
+      "frame": 9426,
+      "elapsed": 78.55000000000858,
+      "points": 29,
+      "left": 121.47500000003876
+    },
+    "70": {
+      "frame": 23141,
+      "elapsed": 192.8416666666556,
+      "points": 69,
+      "left": 63.466666666631696
+    },
+    "90": {
+      "frame": 30499,
+      "elapsed": 254.1583333332665,
+      "points": 89,
+      "left": 35.899999999927815
+    },
+    "100": {
+      "frame": 34532,
+      "elapsed": 287.7666666665693,
+      "points": 99,
+      "left": 24.824999999959793
+    }
+  },
+  "errors": [],
+  "snapshot": {
+    "cue": {
+      "practice": false,
+      "step": 0,
+      "guided": false,
+      "mistake": "",
+      "slide": 2.566550159398164e-59,
+      "noisePerBag": 0.5926873639842722,
+      "kind": "paw",
+      "age": 0,
+      "sleepLeft": 0,
+      "resuming": false,
+      "quietTime": 0,
+      "stage": 100,
+      "version": 155,
+      "direction": 0,
+      "readTime": 0.31,
+      "window": 0.8820243929128627,
+      "glideTime": null,
+      "dragOffset": 0,
+      "waitingForGesture": false,
+      "eyeSettled": false,
+      "lastPawTapAt": null,
+      "downTime": 0,
+      "work": 0,
+      "armed": false,
+      "glideStart": 48
+    },
+    "targets": [],
+    "feverLeft": 0,
+    "churu": 196,
+    "combo": 14,
+    "state": "play",
+    "selected": 5,
+    "cat": "boss",
+    "temperament": "gentle",
+    "left": 24.824999999959793,
+    "points": 99,
+    "level": 99,
+    "tear": 0,
+    "visualTear": 0,
+    "danger": 0,
+    "holding": false,
+    "tension": -0.00003116339656513697,
+    "complete": 0,
+    "warning": null,
+    "warnStage": 0,
+    "stateTime": 3.433333333325321,
+    "lastReason": ""
+  },
+  "frames": 34532,
+  "elapsed": 287.7666666665693,
+  "inputCount": 2188
+}

@@ -2,8 +2,8 @@
   "date": "2026-12-11",
   "passed": true,
   "webBytes": 83407067,
-  "aitBytes": 82704601,
-  "unpackedBytes": 83408086,
+  "aitBytes": 82704715,
+  "unpackedBytes": 83408174,
   "limitBytes": 100000000,
   "reviewedWebpCount": 110,
   "reviewedWebpBytes": 70613560,
@@ -14,5 +14,5 @@
   "webHashesMatchDeployAssets": true,
   "sourceCombinationPngsExcluded": true,
   "qaPreviewsExcluded": true,
-  "bundleSHA256": "4cf00913b7587a23157614ca15a50b90d10b68250de06fcd65ce99a6cc87cc54"
+  "bundleSHA256": "4b753a2714d9fb17f3f00680cf1e39f709fa9762db2bb3f96633105eafbc4108"
 }

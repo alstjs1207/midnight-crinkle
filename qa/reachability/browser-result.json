@@ -1,0 +1,93 @@
+{
+  "catId": "boss",
+  "policy": "framePerfect",
+  "hz": 120,
+  "method": "Unmodified game.js; synthetic Space/arrow DOM events; requestAnimationFrame virtual clock at 120Hz; actual canvas rendering each frame; default 155s budget; no stage/time/score injection",
+  "milestones": {
+    "30": {
+      "frame": 9426,
+      "elapsed": 78.55000000000858,
+      "points": 29,
+      "left": 121.47500000003876
+    },
+    "70": {
+      "frame": 23141,
+      "elapsed": 192.8416666666556,
+      "points": 69,
+      "left": 63.466666666631696
+    },
+    "90": {
+      "frame": 30499,
+      "elapsed": 254.1583333332665,
+      "points": 89,
+      "left": 35.899999999927815
+    },
+    "100": {
+      "frame": 34532,
+      "elapsed": 287.7666666665693,
+      "points": 99,
+      "left": 24.824999999959793
+    },
+    "110": {
+      "frame": 37835,
+      "elapsed": 315.29166666654424,
+      "points": 109,
+      "left": 8.566666666675198
+    }
+  },
+  "errors": [],
+  "snapshot": {
+    "cue": {
+      "practice": false,
+      "step": 0,
+      "guided": false,
+      "mistake": "",
+      "slide": 1.8092278077416826e-14,
+      "noisePerBag": 0.32011908768764774,
+      "kind": "ear",
+      "age": 0.11666666666639502,
+      "sleepLeft": 0,
+      "resuming": false,
+      "quietTime": 0.00833333333331393,
+      "stage": 119,
+      "version": 181,
+      "direction": 0,
+      "readTime": 0.31,
+      "window": 1.0877438666264059,
+      "glideTime": null,
+      "dragOffset": 2.0672794386826323e-14,
+      "waitingForGesture": false,
+      "eyeSettled": false,
+      "lastPawTapAt": null,
+      "downTime": 0.00833333333331393,
+      "work": 0,
+      "armed": false,
+      "glideStart": 48
+    },
+    "targets": [],
+    "feverLeft": 0,
+    "churu": 224,
+    "combo": 14,
+    "state": "result",
+    "selected": 5,
+    "cat": "boss",
+    "temperament": "gentle",
+    "left": 0,
+    "points": 119,
+    "level": 118,
+    "tear": 1,
+    "visualTear": 0.9999954551045201,
+    "danger": 0,
+    "holding": false,
+    "tension": 0.00019346087798672798,
+    "complete": 0.22500000000191728,
+    "warning": null,
+    "warnStage": 0,
+    "stateTime": 0,
+    "lastReason": "timeout"
+  },
+  "frames": 40216,
+  "elapsed": 335.13333333319287,
+  "inputCount": 2545,
+  "saveReady": true
+}

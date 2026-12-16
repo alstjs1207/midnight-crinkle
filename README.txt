@@ -18,6 +18,8 @@
 
 검증
   npm test
+  npm run qa:reachability — 최신 규칙으로 90,000회 연속 플레이 측정
+  후반 단계 도달 조건과 결과: qa/reachability/report.md
   게임 규칙·입력·상태 전이는 game-core.mjs에서 관리합니다.
   브라우저 QA 결과는 QA.txt, 캐릭터 확인 이미지는 qa/characters.jpg에 있습니다.
 
