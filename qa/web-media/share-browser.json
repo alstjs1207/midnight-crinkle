@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "secure": true,
+  "rows": [
+    {
+      "case": "native PNG + text",
+      "passed": true,
+      "filename": "한밤에-몰래-뜯냥-치즈-0봉지.png",
+      "sha256": "ce1238a47cecc4b264438b3d9ecbb9f3a7c6b5db80b48565a7afa76ebc5d2d5c"
+    },
+    {
+      "case": "text-only native sharing",
+      "passed": true
+    },
+    {
+      "case": "file capability exception",
+      "passed": true
+    },
+    {
+      "case": "share denial -> clipboard",
+      "passed": true
+    },
+    {
+      "case": "share cancellation",
+      "passed": true
+    },
+    {
+      "case": "share unavailable -> clipboard",
+      "passed": true
+    },
+    {
+      "case": "clipboard denied -> selectable text",
+      "passed": true
+    },
+    {
+      "case": "both APIs unavailable",
+      "passed": true
+    }
+  ],
+  "activation": {
+    "active": true,
+    "files": 1,
+    "text": "한밤에 몰래 뜯냥 · 치즈 (보통 고양이) · 도달 1단계 · 이번 0봉지 · 내 최고 0봉지 · 츄르 0개"
+  }
+}

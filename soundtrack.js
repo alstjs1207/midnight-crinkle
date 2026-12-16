@@ -5,7 +5,9 @@ const samples = new Map();
 const active = new Set();
 const levels = new WeakMap();
 let context, music, wrapper, state = 'loading', enabled = true, ready = false;
-let focused = true;
+let focused = true, resuming;
+const soundPreference='midnight-snack:sound';
+try{enabled=localStorage.getItem(soundPreference)!=='off';}catch{/* Session controls remain available without storage. */}
 let nextBreath = 0, lastSecond = 30, lastBeat = '';
 const soundButton = document.querySelector('#sound');
 
@@ -42,27 +44,53 @@ function syncMusic() {
  if (state === 'paused' || document.hidden || !focused || !enabled) {stop(music);music=undefined;return;}
  if (!music) music = play('midnight-caper', .23, 1, true);
 }
+function resumeAudio(){
+ if(!context||!enabled||!focused||document.hidden||context.state==='closed')return;
+ if(context.state==='running'){syncMusic();return;}
+ if(!resuming){
+  let pending;try{pending=context.resume();}catch{return;}
+  resuming=Promise.resolve(pending).then(syncMusic)
+   .catch(()=>{/* Autoplay or an OS interruption may require the next tap. */})
+   .finally(()=>{resuming=undefined;});
+ }
+}
 function unlock() {
  if (!enabled) return;
- if (!context) {
-  context = new AudioContext();
+ if (!context || context.state==='closed') {
+  const Audio=globalThis.AudioContext||globalThis.webkitAudioContext;
+  if(!Audio){
+   enabled=false;soundButton.textContent='♪ 사용 불가';soundButton.disabled=true;
+   soundButton.setAttribute('aria-pressed','false');
+   soundButton.setAttribute('aria-label','이 브라우저에서는 소리를 사용할 수 없어요');
+   return;
+  }
+  try{context=new Audio();}catch{return;}
+  context.onstatechange=()=>{
+   if(context.state==='running')syncMusic();else silence();
+  };
   Promise.allSettled(names.map(async name => {
-   const response = await fetch('audio/' + name + '.wav');
-   if (!response.ok) throw Error(name);
-   samples.set(name, await context.decodeAudioData(await response.arrayBuffer()));
+   const controller=new AbortController();
+   const timeout=setTimeout(()=>controller.abort(),15000);
+   try{
+    const response = await fetch('audio/' + name + '.wav',{signal:controller.signal});
+    if (!response.ok) throw Error(name);
+    samples.set(name, await context.decodeAudioData(await response.arrayBuffer()));
+    // Play decoded samples immediately; one slow request must not gate all audio.
+    ready=true;syncMusic();
+   }finally{clearTimeout(timeout);}
   })).then(results => {
-   // One missing effect must not disable music and every other decoded sample.
    for(const result of results)if(result.status==='rejected')console.error('Audio asset',result.reason);
-   ready=true;syncMusic();
   });
  }
- if(context.state !== 'running') context.resume().then(syncMusic).catch(()=>{/* Retry on the next user gesture. */});
+ resumeAudio();
 }
 document.addEventListener('pointerdown',unlock,true);
 document.addEventListener('keydown',unlock,true);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)silence();else syncMusic();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)silence();else resumeAudio();});
 window.addEventListener('blur',()=>{focused=false;silence();});
-window.addEventListener('focus',()=>{focused=true;syncMusic();});
+window.addEventListener('focus',()=>{focused=true;resumeAudio();});
+window.addEventListener('pagehide',silence);
+window.addEventListener('pageshow',()=>{focused=document.hasFocus?.()??true;resumeAudio();});
 function label(){
  soundButton.textContent=enabled?'♪ ON':'♪ OFF';
  soundButton.setAttribute('aria-pressed',String(enabled));
@@ -70,6 +98,7 @@ function label(){
 }
 soundButton.onclick=()=>{
  enabled=!enabled;label();
+ try{localStorage.setItem(soundPreference,enabled?'on':'off');}catch{/* Private browsing may deny writes. */}
  if(enabled){unlock();syncMusic();play('click');}else silence();
 };
 label();

@@ -1,0 +1,28 @@
+{
+  "persisted": {
+    "sound": "♪ OFF",
+    "contexts": [],
+    "samples": 0,
+    "loops": [],
+    "active": 0,
+    "errors": []
+  },
+  "afterMutedInput": {
+    "contexts": [],
+    "samples": 0,
+    "loops": [],
+    "active": 0,
+    "errors": []
+  },
+  "unmuted": {
+    "contexts": [
+      "running"
+    ],
+    "samples": 26,
+    "loops": [
+      "audio/midnight-caper.wav"
+    ],
+    "active": 1,
+    "errors": []
+  }
+}

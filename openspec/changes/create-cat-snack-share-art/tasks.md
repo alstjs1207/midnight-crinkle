@@ -46,3 +46,7 @@
 - 증거: qa/share-art/production/coverage-and-duplicates.json, compression/report.md, compression/build-checks.json, end-to-end/integration.json, end-to-end/sites-deployment.json.
 
 검증 범위: 실제 파일 저장·동적 합성은 Chromium에서 확인했다. navigator.share와 클립보드는 실제 PNG File·텍스트를 전달하는 모의 호출로 검증했다. GPU/iOS/Android 메모리와 네이티브 공유창은 별도 실기기 확인 범위다.
+
+2026-12-16 웹 저장·공유 대체 경로와 오디오 후속 보완은
+`../fix-web-media-compatibility/`에서 별도로 추적한다. 이 변경의 그림 제작·선택 계약을 사용하며
+실제 OS 공유창·Safari·휴대폰 실기기 검증 상태를 Chromium 결과와 구분한다.

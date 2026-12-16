@@ -1,0 +1,19 @@
+{
+  "page": "http://127.0.0.1:8976/dist/",
+  "touchScroll": {
+    "before": {
+      "scrollTop": 0,
+      "scrollHeight": 209,
+      "height": 179,
+      "x": 339.65625,
+      "y": 232.0390625,
+      "touch": "pan-y"
+    },
+    "after": 30
+  },
+  "manualText": {
+    "visible": true,
+    "value": "한밤에 몰래 뜯냥 · 치즈 (보통 고양이) · 도달 1단계 · 이번 0봉지 · 내 최고 0봉지 · 츄르 0개"
+  },
+  "errors": []
+}

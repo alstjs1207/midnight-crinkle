@@ -1,0 +1,16 @@
+{
+  "error": null,
+  "passed": true,
+  "cases": 180,
+  "combinations": 110,
+  "fallbacks": 10,
+  "race": {
+    "passed": true,
+    "filename": "한밤에-몰래-뜯냥-할배냥-109봉지.png",
+    "sha256": "91a71acff9b1a7afbfd50e0fe5adcbf94ac9c0407cd1086033529c2447d191b8"
+  },
+  "commonArtFailure": {
+    "passed": true,
+    "bytes": 193423
+  }
+}

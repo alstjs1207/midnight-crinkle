@@ -1,8 +1,8 @@
 import {HIDE_DISTANCE} from './cheese-cues.mjs?v=8';
 import {spriteNames,clips} from './sprites/manifest.js';
-import {prepareRecord,shareRecord,saveBest} from './record.js?v=share1101';
+import {prepareRecord,shareRecord,saveBest,discardRecord} from './record.js?v=webmedia1';
 import {seamMotion} from './foil.js';
-import {soundEvent,soundFrame,endingSound} from './soundtrack.js?v=audio2';
+import {soundEvent,soundFrame,endingSound} from './soundtrack.js?v=audio3';
 import {Game,CATS,usesCuePatterns,TEMPERAMENTS,ENDING_DURATION,PACKAGES,packageForStage} from './game-core.mjs?v=allcats1';
 const $=s=>document.querySelector(s), canvas=$('#scene'),ctx=canvas.getContext('2d');
 const sprites={},thumbs=[];
@@ -18,7 +18,7 @@ window.catGame={snapshot:()=>game.snapshot(),characters:CATS.map(({id,name})=>({
 function event(e){
  soundEvent(e,game);
  if(e.type==='state'&&e.state==='result')roundBest=saveBest(game.cat.id,game.points);
- if(e.type==='state'){pointerId=null;spaceHeld=false;nextBagHeld=false;syncUI();}
+ if(e.type==='state'){if(e.state!=='result')discardRecord();pointerId=null;spaceHeld=false;nextBagHeld=false;syncUI();}
  if(e.type==='perfect')bonusUntil=game.clock+.75;
  if(e.type==='select')refreshSelection();
  if(e.type==='churu'&&game.combo===e.hits.length)firstTreatTime=game.clock;
@@ -224,7 +224,7 @@ function suspend(){
  // The tutorial has no paused state, so cancel its physical input explicitly too.
  releaseInput(false);pointerId=null;spaceHeld=false;nextBagHeld=false;swipeOrigin=null;
  game.pause();
-}document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});window.addEventListener('blur',suspend);
+}document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});window.addEventListener('blur',suspend);window.addEventListener('pagehide',suspend);
 
 const characterSheets = [];
 const tileSize = 128;

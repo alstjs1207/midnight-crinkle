@@ -13,15 +13,23 @@ export function saveBest(catId,score){
  sessionBests.set(catId,best);
  return best;
 }
+export function discardRecord(){
+ if(record?.url)URL.revokeObjectURL(record.url);
+ record=null;
+}
 export async function prepareRecord(game,atlas,bagAtlas,outcome,best){
  const save=document.querySelector('#save'),status=document.querySelector('#share-status');
- if(record?.url)URL.revokeObjectURL(record.url);
+ discardRecord();
  const stage=game.level+1;
  const filename=`한밤에-몰래-뜯냥-${game.cat.name}-${game.points}봉지.png`;
  const text=`한밤에 몰래 뜯냥 · ${game.cat.name} (${game.temperament.name}) · 도달 ${stage}단계 · 이번 ${game.points}봉지 · 내 최고 ${best}봉지 · 츄르 ${game.churu}개`;
  const data={catId:game.cat.id,name:game.cat.name,temperament:game.cat.temperament,selected:game.selected,
   points:game.points,stage,best,churu:game.churu};
- const current={text,preparing:true};
+ const current={text,preparing:true,sharing:false};
+ const copy=document.querySelector('#share-copy'),open=document.querySelector('#open-record');
+ if(copy){copy.hidden=true;copy.value='';}
+ if(open){open.hidden=true;open.removeAttribute('href');}
+ document.querySelector('#result-card')?.classList.remove('copy-visible');
  record=current;save.removeAttribute('href');save.setAttribute('aria-disabled','true');
  save.textContent='이미지 준비 중…';status.textContent='';
  save.onclick=event=>{
@@ -30,17 +38,19 @@ export async function prepareRecord(game,atlas,bagAtlas,outcome,best){
    status.textContent=current.preparing?'이미지를 준비하고 있어요. 잠시 후 다시 눌러 주세요.':'이미지를 만들 수 없어요. 결과 화면을 다시 열어 주세요.';
    return;
   }
-  status.textContent='이미지 다운로드를 시작했어요. 저장한 파일을 확인해 주세요.';
+  status.textContent='다운로드를 시작했어요. 파일이 보이지 않으면 아래에서 이미지를 열어 저장해 주세요.';
  };
  try{
-  const [art]=await Promise.all([loadRecordArtwork(data),document.fonts.load('bold 54px Galmuri11').catch(()=>[])]);
+  const [art]=await Promise.all([loadRecordArtwork(data),(document.fonts?.load?.('bold 54px Galmuri11')||Promise.resolve([])).catch(()=>[])]);
   if(record!==current)return;
   const card=drawRecordCard(document.createElement('canvas'),data,atlas,bagAtlas,art);
   const blob=await new Promise(resolve=>card.toBlob(resolve,'image/png'));
   if(record!==current)return;
   if(!blob)throw new Error('Record encoding failed');
-  current.file=new File([blob],filename,{type:'image/png'});
+  try{if(typeof File==='function')current.file=new File([blob],filename,{type:'image/png'});}
+  catch{/* Download still works when this browser cannot construct share files. */}
   current.url=URL.createObjectURL(blob);save.href=current.url;save.download=filename;
+  if(open){open.href=current.url;open.hidden=false;}
   current.preparing=false;
   save.removeAttribute('aria-disabled');save.textContent='이미지 저장';
  }catch{
@@ -49,23 +59,47 @@ export async function prepareRecord(game,atlas,bagAtlas,outcome,best){
   status.textContent='이미지를 만들 수 없어요. 결과 화면을 다시 열어 주세요.';
  }
 }
-export async function shareRecord(){
- const current=record;
- if(!current)return;
- const status=document.querySelector('#share-status');
- if(current.preparing){status.textContent='이미지를 준비하고 있어요. 잠시 후 다시 눌러 주세요.';return;}
+async function copyRecord(current,status){
+ if(record!==current)return;
  try{
-  if(navigator.share){
-   const payload={text:current.text};
-   if(current.file&&navigator.canShare?.({files:[current.file]}))payload.files=[current.file];
-   await navigator.share(payload);
-  }else if(navigator.clipboard){
+  if(typeof navigator.clipboard?.writeText==='function'){
    await navigator.clipboard.writeText(current.text);
    if(record!==current)return;
    status.textContent='공유할 기록을 복사했어요.';
-  }else status.textContent=current.text;
- }catch(error){
-  if(record!==current)return;
-  if(error.name!=='AbortError')status.textContent='공유할 수 없어요. 이미지 저장을 이용하세요.';
- }
+   return;
+  }
+ }catch{/* Selection below also works when clipboard access is denied. */}
+ if(record!==current)return;
+ const copy=document.querySelector('#share-copy');
+ if(copy){
+  copy.value=current.text;copy.hidden=false;
+  document.querySelector('#result-card')?.classList.add('copy-visible');
+  copy.focus();copy.select();
+  status.textContent='선택된 기록을 복사해 공유해 주세요. 이미지는 저장해 함께 보낼 수 있어요.';
+ }else status.textContent=current.text;
+}
+export async function shareRecord(){
+ const current=record;
+ if(!current||current.sharing)return;
+ const status=document.querySelector('#share-status');
+ if(current.preparing){status.textContent='이미지를 준비하고 있어요. 잠시 후 다시 눌러 주세요.';return;}
+ current.sharing=true;
+ try{
+  if(typeof navigator.share==='function'){
+   const payload={text:current.text};
+   try{if(current.file&&navigator.canShare?.({files:[current.file]}))payload.files=[current.file];}
+   catch{/* A failed file probe must not prevent text sharing. */}
+   try{
+    // Keep this call before any await to retain the original tap activation.
+    await navigator.share(payload);
+    if(record!==current)return;
+    status.textContent=payload.files?'공유창으로 기록을 전달했어요.':
+     '공유창으로 기록 글을 전달했어요. 이미지는 저장해 함께 보낼 수 있어요.';
+    return;
+   }catch(error){
+    if(record!==current||error.name==='AbortError')return;
+   }
+  }
+  await copyRecord(current,status);
+ }finally{current.sharing=false;}
 }

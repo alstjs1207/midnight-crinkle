@@ -1,0 +1,234 @@
+{
+  "beforeGesture": {
+    "contexts": [],
+    "samples": 0,
+    "loops": [],
+    "active": 0,
+    "errors": []
+  },
+  "afterGesture": {
+    "contexts": [
+      "running"
+    ],
+    "samples": 26,
+    "loops": [
+      "audio/midnight-caper.wav"
+    ],
+    "active": 1,
+    "errors": []
+  },
+  "suspended": {
+    "contexts": [
+      "suspended"
+    ],
+    "samples": 26,
+    "loops": [],
+    "active": 0,
+    "errors": []
+  },
+  "restored": {
+    "contexts": [
+      "running"
+    ],
+    "samples": 26,
+    "loops": [
+      "audio/midnight-caper.wav"
+    ],
+    "active": 1,
+    "errors": []
+  },
+  "holding": {
+    "contexts": [
+      "running"
+    ],
+    "samples": 26,
+    "loops": [
+      "audio/midnight-caper.wav",
+      "audio/foil.wav"
+    ],
+    "active": 6,
+    "errors": []
+  },
+  "paused": {
+    "contexts": [
+      "running"
+    ],
+    "samples": 26,
+    "loops": [],
+    "active": 2,
+    "errors": []
+  },
+  "resumed": {
+    "contexts": [
+      "running"
+    ],
+    "samples": 26,
+    "loops": [
+      "audio/midnight-caper.wav"
+    ],
+    "active": 5,
+    "errors": []
+  },
+  "pagehide": {
+    "contexts": [
+      "running"
+    ],
+    "samples": 26,
+    "loops": [],
+    "active": 0,
+    "errors": []
+  },
+  "pageshow": {
+    "contexts": [
+      "running"
+    ],
+    "samples": 26,
+    "loops": [
+      "audio/midnight-caper.wav"
+    ],
+    "active": 1,
+    "errors": []
+  },
+  "muted": {
+    "contexts": [
+      "running"
+    ],
+    "samples": 26,
+    "loops": [],
+    "active": 0,
+    "errors": []
+  },
+  "samples": {
+    "audio/tick.wav": {
+      "duration": 0.165,
+      "peak": 0.4159702658653259,
+      "rms": 0.05529256423658185
+    },
+    "audio/pause.wav": {
+      "duration": 0.26,
+      "peak": 0.41965436935424805,
+      "rms": 0.08219516064231741
+    },
+    "audio/resume.wav": {
+      "duration": 0.26,
+      "peak": 0.4147897958755493,
+      "rms": 0.0821055299871231
+    },
+    "audio/warning.wav": {
+      "duration": 0.29,
+      "peak": 0.4717682898044586,
+      "rms": 0.08728474820683756
+    },
+    "audio/click.wav": {
+      "duration": 0.18,
+      "peak": 0.42691969871520996,
+      "rms": 0.06359427352542224
+    },
+    "audio/grip.wav": {
+      "duration": 0.13,
+      "peak": 0.262539803981781,
+      "rms": 0.03723353399779621
+    },
+    "audio/boing.wav": {
+      "duration": 0.33,
+      "peak": 0.43845513463020325,
+      "rms": 0.0894832504167845
+    },
+    "audio/release.wav": {
+      "duration": 0.16,
+      "peak": 0.24530543386936188,
+      "rms": 0.02770312625619813
+    },
+    "audio/fail.wav": {
+      "duration": 0.68,
+      "peak": 0.48175984621047974,
+      "rms": 0.10654972685034818
+    },
+    "audio/timeout.wav": {
+      "duration": 0.63,
+      "peak": 0.49652335047721863,
+      "rms": 0.10648481950903199
+    },
+    "audio/step.wav": {
+      "duration": 0.11,
+      "peak": 0.2972666919231415,
+      "rms": 0.06383140622897812
+    },
+    "audio/select.wav": {
+      "duration": 0.25,
+      "peak": 0.44065237045288086,
+      "rms": 0.08014874959796667
+    },
+    "audio/crunch.wav": {
+      "duration": 0.36,
+      "peak": 0.4099925458431244,
+      "rms": 0.07427783066719136
+    },
+    "audio/chirp.wav": {
+      "duration": 0.23,
+      "peak": 0.7476766109466553,
+      "rms": 0.35672493941873007
+    },
+    "audio/slide.wav": {
+      "duration": 0.39,
+      "peak": 0.39891350269317627,
+      "rms": 0.04792813410926626
+    },
+    "audio/launch.wav": {
+      "duration": 0.19,
+      "peak": 0.25757136940956116,
+      "rms": 0.09725669071589933
+    },
+    "audio/slice.wav": {
+      "duration": 0.22,
+      "peak": 0.5503694415092468,
+      "rms": 0.09293538136763003
+    },
+    "audio/foil.wav": {
+      "duration": 0.74,
+      "peak": 0.41535815596580505,
+      "rms": 0.04861634339966986
+    },
+    "audio/meow.wav": {
+      "duration": 0.61,
+      "peak": 0.7220960259437561,
+      "rms": 0.3510618868126799
+    },
+    "audio/success.wav": {
+      "duration": 0.545,
+      "peak": 0.46512508392333984,
+      "rms": 0.10065309447254865
+    },
+    "audio/start.wav": {
+      "duration": 0.46,
+      "peak": 0.47054189443588257,
+      "rms": 0.09806048941318136
+    },
+    "audio/rip.wav": {
+      "duration": 0.38,
+      "peak": 0.4236643314361572,
+      "rms": 0.09755190315711157
+    },
+    "audio/cascade.wav": {
+      "duration": 0.35,
+      "peak": 0.32568323612213135,
+      "rms": 0.11125987132605517
+    },
+    "audio/fever-in.wav": {
+      "duration": 0.55,
+      "peak": 0.32928377389907837,
+      "rms": 0.1123939914981063
+    },
+    "audio/purr.wav": {
+      "duration": 1.35,
+      "peak": 0.33033692836761475,
+      "rms": 0.06096466425727907
+    },
+    "audio/midnight-caper.wav": {
+      "duration": 24,
+      "peak": 0.6708931922912598,
+      "rms": 0.08842479918277397
+    }
+  },
+  "errors": []
+}
