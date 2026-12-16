@@ -1,0 +1,32 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/"><title>고양이 110종 공유 카드 비교</title>
+<style>@font-face{font-family:Galmuri11;font-weight:700;src:url('/fonts/Galmuri11-Bold.woff2')}body{margin:0;background:#09172c;color:#ffefc1;font:16px system-ui;line-height:1.5}main{max-width:1500px;margin:auto;padding:24px}select{font:inherit;padding:10px;margin:8px}section{display:grid;grid-template-columns:1fr 1fr;gap:20px}canvas{width:100%;height:auto}a{color:#9fe9d5}@media(max-width:650px){section{grid-template-columns:1fr}}</style>
+<main><h1>고양이 110종 · 원본/배포 공유 카드 비교</h1><label>고양이 <select id="cat"></select></label><label>봉지 <select id="packet"></select></label><p id="status">준비 중</p><section><article><h2>원본 그림</h2><div id="original"></div><a id="original-save">PNG 저장</a></article><article><h2>배포 압축본</h2><div id="deploy"></div><a id="deploy-save">PNG 저장</a></article></section></main>
+<script type="module">
+import {CATS,PACKAGES} from '/game-core.mjs';
+import {drawRecordCard,loadRecordArtwork} from '/record-card.mjs?v=record-scenes2';
+const stages=[8,15,25,35,45,55,65,75,85,95,105];
+const names=['감자칩','초코쿠키','옥수수콘','김부각','복숭아 링','별 과자','매운 삼각칩','녹차웨하스','캐러멜 팝콘','흑임자 과자','왕관 과자'];
+const load=src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error(src));img.src=src;});
+for(const cat of CATS)document.querySelector('#cat').add(new Option(cat.name,cat.id));
+PACKAGES.forEach(([,id],index)=>document.querySelector('#packet').add(new Option(names[index],id)));
+let request=0;
+window.renderShareCase=async(catId,packageId)=>{
+ const ticket=++request,selected=CATS.findIndex(cat=>cat.id===catId),packetIndex=PACKAGES.findIndex(([,id])=>id===packageId);
+ if(selected<0||packetIndex<0)throw Error('Unknown combination');
+ document.querySelector('#cat').value=catId;document.querySelector('#packet').value=packageId;
+ const [base,original,deploy]=await Promise.all([loadRecordArtwork(),load(`/record-art/combinations/${catId}-${packageId}.png`),load(`/record-art/deploy/${catId}-${packageId}.webp`),document.fonts.load('bold 54px Galmuri11')]);
+ if(ticket!==request)return null;
+ const data={catId,name:CATS[selected].name,temperament:CATS[selected].temperament,selected,stage:stages[packetIndex],points:stages[packetIndex]-1,best:999,churu:42};
+ const results={id:catId+'-'+packageId,data};
+ for(const [name,scene] of [['original',original],['deploy',deploy]]){
+  const card=drawRecordCard(document.createElement('canvas'),data,null,null,{...base,scene});
+  document.querySelector('#'+name).replaceChildren(card);
+  const link=document.querySelector('#'+name+'-save');link.href=card.toDataURL('image/png');link.download=`${catId}-${packageId}-${name}.png`;results[name]=link.href;
+ }
+ document.querySelector('#status').textContent=`${data.name} · ${names[packetIndex]} · 도달 ${data.stage}단계 · 임의 기록 · 카드 1189×1323`;
+ window.renderedCase=results;return results;
+};
+const change=()=>window.renderShareCase(document.querySelector('#cat').value,document.querySelector('#packet').value).catch(error=>{document.querySelector('#status').textContent=String(error);});
+document.querySelector('#cat').onchange=change;document.querySelector('#packet').onchange=change;
+await window.renderShareCase('cheese','potato');window.shareViewerReady=true;
+</script></html>

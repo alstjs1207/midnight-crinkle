@@ -1,0 +1,35 @@
+{
+  "id": "tuxedo-comet",
+  "maxAttempts": 2,
+  "attempts": [
+    {
+      "number": 1,
+      "status": "generated",
+      "startedAt": "2026-12-10T18:06:39.022Z",
+      "prompt": "Use case: precise-object-edit. Asset type: production upper illustration panel of the Korean pixel-art cat game share card.\nImage 1 is the locked approved target-cat potato panel. Image 2 is the target PACKET atlas. Change ONLY the packet and the matching snack in the mouth/on the cushion. Preserve the cat identity and all room pixels as closely as possible.\nTarget cat 턱시도 / tuxedo: A slender BLACK AND WHITE tuxedo cat. White forehead blaze and muzzle, white chest and paws; black ears/head sides/back/tail, golden eyes. Keep its distinctive ruffled white jabot and red oval jewel in a small gold collar from reference. Composed and elegant.\nMaintain the SAME cozy polished pixel illustration, navy moonlit window, turquoise crescent moon, warm amber lamp/books left, framed mountain picture/plants right, wooden floor and teal round cushion, gold top/side pixel border and exact fixed title '한밤에 몰래 뜯냥'. ONE LANDSCAPE panel 1568×1003, aspect 1.563, matching the reference scene. Not a tall card and not a collage. End immediately above the runtime nameplate; no nameplate or statistics panel.\nONE cat centered slightly right, naturally sitting on the cushion hugging ONE OPEN packet in front of its torso. Keep the packet roughly the same size/position and its front print visible. One front paw rests on the packet rim near the matching snack at the mouth; the other front paw hugs the packet side. TWO front paws and TWO hind paws TOTAL. Two hind paws can show on either side of the packet; one tail curling to right. All limbs attach naturally to shoulders/hips hidden behind packet. No spare paw, duplicate leg, detached hand, extra arm, twisted anatomy, floating packet, or second cat. Do not duplicate the reference cat behind the target cat. Adapt its fur, build, face, eye expression and accessories to the target identity, rather than recoloring the orange kitten.\nPacket comet (별 과자): 남색 우주 봉지, 노란 별과 주황 혜성 꼬리. Actual edible snack: 노란 별 모양 과자. The snack near mouth and on cushion MUST match this type. Packet atlas has two frames: sealed left, OPEN right. Ignore all colored strips or transparent pixels OUTSIDE the bag; they are not part of the scene. Match the printed front motif faithfully. Keep only text already present on that packet; do NOT invent text on picture-only packets.\nNo cat name, difficulty label/badge, score, stage, best record, churu count, watermark, new slogan, extra UI, or example numbers. Preserve the existing fixed game title. Do not add decorative props or extra bags. Match crisp stepped pixel edges, navy/teal palette and warm lamp lighting. Output ONE finished production illustration.",
+      "references": [
+        "/Users/msyu/study/cat/record-art/combinations/tuxedo-potato.png",
+        "/Users/msyu/study/cat/bags/comet.webp"
+      ],
+      "finishedAt": "2026-12-10T18:08:21.968Z",
+      "source": "/Users/msyu/.codex/generated_images/01a260b3-bc1c-7fc0-858f-d4d9cb98dd4f/exec-39ed6b80-989e-433f-97df-6579e70fd997.png",
+      "image": "record-art/combinations/tuxedo-comet.png",
+      "bytes": 1850590,
+      "width": 1568,
+      "height": 1003,
+      "sha256": "b89d7f90a2ca2e9d1cf5a13c52df16d101edd2c59c4cf77d0638f6a5437708d2",
+      "review": {
+        "status": "ok",
+        "reviewedAt": "2026-12-10T18:13:38.017Z",
+        "method": "Direct visual inspection of generated image against cat and packet references",
+        "note": "Direct vision: comet overview and anatomy sheet; correct cat, navy comet bag and star crackers, natural four limbs and one tail, no serious defect."
+      }
+    }
+  ],
+  "review": {
+    "status": "ok",
+    "reviewedAt": "2026-12-10T18:13:38.017Z",
+    "method": "Direct visual inspection of generated image against cat and packet references",
+    "note": "Direct vision: comet overview and anatomy sheet; correct cat, navy comet bag and star crackers, natural four limbs and one tail, no serious defect."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "expected": {
+    "filename": "한밤에-몰래-뜯냥-치즈-109봉지.png",
+    "sha256": "566129f1c81ea56ecde8648c871e97693fef364371317bd5990cb8f879f24d8c",
+    "bytes": 2271547
+  },
+  "actual": {
+    "filename": "한밤에-몰래-뜯냥-치즈-109봉지.png",
+    "bytes": 2271547,
+    "sha256": "566129f1c81ea56ecde8648c871e97693fef364371317bd5990cb8f879f24d8c"
+  },
+  "passed": true
+}

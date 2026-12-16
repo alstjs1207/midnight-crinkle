@@ -1,0 +1,2257 @@
+{
+  "date": "2026-12-11",
+  "mode": "Actual drawRecordCard PNG comparisons; RGB SSIM via FFmpeg, exact footer and outer frame pixel hashes",
+  "encoding": {
+    "format": "WebP",
+    "mode": "near-lossless",
+    "nearLossless": 40,
+    "compressionEffort": 75,
+    "method": 4,
+    "metadata": "none",
+    "resize": {
+      "width": 1189,
+      "height": 760,
+      "filter": "point"
+    }
+  },
+  "count": 110,
+  "screeningPassed": 110,
+  "checked": 110,
+  "ok": 110,
+  "review": 0,
+  "bad": 0,
+  "regions": {
+    "scene": [
+      25,
+      25,
+      1138,
+      730
+    ],
+    "title": [
+      210,
+      30,
+      820,
+      120
+    ],
+    "face": [
+      495,
+      185,
+      320,
+      250
+    ],
+    "packet": [
+      425,
+      390,
+      290,
+      240
+    ],
+    "ornament": [
+      460,
+      445,
+      220,
+      180
+    ]
+  },
+  "items": [
+    {
+      "id": "cheese-potato",
+      "name": "치즈 × 감자칩",
+      "sha256": "b909f6cb8633f2c5eabc0576d54b96872b1870bf9e8354c979d170cbf1107590",
+      "metrics": {
+        "scene": 0.989776,
+        "title": 0.996889,
+        "face": 0.993503,
+        "packet": 0.993743,
+        "ornament": 0.993707
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "cheese-cookie",
+      "name": "치즈 × 초코쿠키",
+      "sha256": "d229afccb0e4cfeec12966ddb33e062c3aa2193695a81e6048ebd1662780c451",
+      "metrics": {
+        "scene": 0.990238,
+        "title": 0.997369,
+        "face": 0.993358,
+        "packet": 0.995051,
+        "ornament": 0.995278
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "cheese-puff",
+      "name": "치즈 × 옥수수콘",
+      "sha256": "be630d92448d07391acfd82d7e4116721da4530ffddeda0dd47f080f963da614",
+      "metrics": {
+        "scene": 0.990609,
+        "title": 0.997311,
+        "face": 0.992338,
+        "packet": 0.994459,
+        "ornament": 0.994655
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "cheese-tide",
+      "name": "치즈 × 김부각",
+      "sha256": "2923c853fcfebd6d85d3390b5ed18ad6fac80c7d5229ff37e20ebf3ec1e40151",
+      "metrics": {
+        "scene": 0.989688,
+        "title": 0.997215,
+        "face": 0.993305,
+        "packet": 0.995245,
+        "ornament": 0.995077
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "cheese-orchard",
+      "name": "치즈 × 복숭아 링",
+      "sha256": "0c0a174073a43d09e91501b34be8ce853d8d119e7b0ffbd2f82f7f12302909ea",
+      "metrics": {
+        "scene": 0.990134,
+        "title": 0.997232,
+        "face": 0.991739,
+        "packet": 0.994108,
+        "ornament": 0.993088
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "cheese-comet",
+      "name": "치즈 × 별 과자",
+      "sha256": "62c60cda7602ad83726125132710ae100191594affdcd3e4cf53d8de869d2f2b",
+      "metrics": {
+        "scene": 0.989552,
+        "title": 0.996588,
+        "face": 0.991265,
+        "packet": 0.993398,
+        "ornament": 0.99209
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "cheese-lava",
+      "name": "치즈 × 매운 삼각칩",
+      "sha256": "b8470fa9964257230e57203ed74e3a0b3f58ba713bea1e425fdcdcc781aa7d04",
+      "metrics": {
+        "scene": 0.989102,
+        "title": 0.996908,
+        "face": 0.993051,
+        "packet": 0.991777,
+        "ornament": 0.990367
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "cheese-garden",
+      "name": "치즈 × 녹차웨하스",
+      "sha256": "acc3bd706d88bc11bbd9276a6ca39e7cb89f551fc00c0d4ddea48e5c2f4d9ae4",
+      "metrics": {
+        "scene": 0.990095,
+        "title": 0.996625,
+        "face": 0.992598,
+        "packet": 0.994787,
+        "ornament": 0.995014
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "cheese-circus",
+      "name": "치즈 × 캐러멜 팝콘",
+      "sha256": "40701c9b41594cbbb50bf558238cdc3ac29688f0d798c4b359911343a83d686c",
+      "metrics": {
+        "scene": 0.990354,
+        "title": 0.997075,
+        "face": 0.992533,
+        "packet": 0.994581,
+        "ornament": 0.994744
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "cheese-pearl",
+      "name": "치즈 × 흑임자 과자",
+      "sha256": "e5613bcc0c71e9aa2538b4bcfd27f560c0d527b163e1c5eb5f9a7ed6c66cda18",
+      "metrics": {
+        "scene": 0.990335,
+        "title": 0.996993,
+        "face": 0.993388,
+        "packet": 0.996059,
+        "ornament": 0.995633
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "cheese-crown",
+      "name": "치즈 × 왕관 과자",
+      "sha256": "76cafdcb078db83fd8fc38ba2028714b06e67252d1689792b5f4875a5c2397b0",
+      "metrics": {
+        "scene": 0.990036,
+        "title": 0.997064,
+        "face": 0.992831,
+        "packet": 0.993157,
+        "ornament": 0.991624
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "black-potato",
+      "name": "까망이 × 감자칩",
+      "sha256": "d35fa6a6a6c4cdeb0a39406169ccf5880dd650913c59fcb8d364f63dc7fdc356",
+      "metrics": {
+        "scene": 0.988117,
+        "title": 0.996636,
+        "face": 0.989572,
+        "packet": 0.991599,
+        "ornament": 0.991404
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "black-cookie",
+      "name": "까망이 × 초코쿠키",
+      "sha256": "41f9837d67353dee9cc527f0d091ae9caf7493de3cfbb9a7e86d48ff8004f20e",
+      "metrics": {
+        "scene": 0.987843,
+        "title": 0.995074,
+        "face": 0.989282,
+        "packet": 0.992131,
+        "ornament": 0.99276
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "black-puff",
+      "name": "까망이 × 옥수수콘",
+      "sha256": "ae459813b56630872aa60a8127d68deb493243bbd35ac856c1e3d241d5bdcb4b",
+      "metrics": {
+        "scene": 0.987641,
+        "title": 0.996184,
+        "face": 0.988678,
+        "packet": 0.991976,
+        "ornament": 0.992934
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "black-tide",
+      "name": "까망이 × 김부각",
+      "sha256": "bbefd6e6625b0d852a371980d2dff75d4768f53ff469040bb736ced015d726c8",
+      "metrics": {
+        "scene": 0.987897,
+        "title": 0.995444,
+        "face": 0.988242,
+        "packet": 0.991893,
+        "ornament": 0.992634
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "black-orchard",
+      "name": "까망이 × 복숭아 링",
+      "sha256": "abb0e7e21904545a7cb1c080701afd552b4493ad63da4094888f214252cf4bd5",
+      "metrics": {
+        "scene": 0.988224,
+        "title": 0.996539,
+        "face": 0.989179,
+        "packet": 0.992008,
+        "ornament": 0.992683
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "black-comet",
+      "name": "까망이 × 별 과자",
+      "sha256": "8d3e541a7183b876c47b5452bd07348f1c0d95a3f0dc930b3cf5a3ae1bceb63c",
+      "metrics": {
+        "scene": 0.988412,
+        "title": 0.996058,
+        "face": 0.98803,
+        "packet": 0.990557,
+        "ornament": 0.990068
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "black-lava",
+      "name": "까망이 × 매운 삼각칩",
+      "sha256": "b6e08f7467426e350eaff9a5d46ac112902464136ce256046953b7f062430fb1",
+      "metrics": {
+        "scene": 0.987502,
+        "title": 0.996254,
+        "face": 0.988913,
+        "packet": 0.988756,
+        "ornament": 0.98809
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "black-garden",
+      "name": "까망이 × 녹차웨하스",
+      "sha256": "1cdd23824172ddb539c9a3ce7b3b26bc172eef29d8f04ccd29b701fe547e4a77",
+      "metrics": {
+        "scene": 0.988303,
+        "title": 0.996154,
+        "face": 0.988549,
+        "packet": 0.993272,
+        "ornament": 0.993739
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "black-circus",
+      "name": "까망이 × 캐러멜 팝콘",
+      "sha256": "4da190320971a5d8a4e751842409b1031ef0e9c1358044dfd758b90708325b06",
+      "metrics": {
+        "scene": 0.98798,
+        "title": 0.995745,
+        "face": 0.988671,
+        "packet": 0.992429,
+        "ornament": 0.992225
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "black-pearl",
+      "name": "까망이 × 흑임자 과자",
+      "sha256": "ef3eebddd54eb5bf2257b1989761c55c64e23fa59186f98e77830b19ae26cfa4",
+      "metrics": {
+        "scene": 0.988753,
+        "title": 0.996342,
+        "face": 0.989641,
+        "packet": 0.993231,
+        "ornament": 0.993517
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "black-crown",
+      "name": "까망이 × 왕관 과자",
+      "sha256": "718fa50188911fd6fde497dd053ad6a30762d62a2bc36efa9482d9e22146cd7f",
+      "metrics": {
+        "scene": 0.98853,
+        "title": 0.996198,
+        "face": 0.988303,
+        "packet": 0.990774,
+        "ornament": 0.989913
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "tuxedo-potato",
+      "name": "턱시도 × 감자칩",
+      "sha256": "d1b5c2d88fbb3320803dcba7b5f84eefa1254782db80fe2c73802061db363d1d",
+      "metrics": {
+        "scene": 0.9893,
+        "title": 0.996632,
+        "face": 0.992193,
+        "packet": 0.993313,
+        "ornament": 0.99326
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "tuxedo-cookie",
+      "name": "턱시도 × 초코쿠키",
+      "sha256": "9fb7f9aeb2acf3c8bceedf2665acd9195ed33829bc19578ca2a9851c9c1b0c59",
+      "metrics": {
+        "scene": 0.988771,
+        "title": 0.996167,
+        "face": 0.991113,
+        "packet": 0.994483,
+        "ornament": 0.994636
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "tuxedo-puff",
+      "name": "턱시도 × 옥수수콘",
+      "sha256": "822b3874b10eb3b68d62055b367a1a2776f883e38422c6b35c0e016384eb9503",
+      "metrics": {
+        "scene": 0.989581,
+        "title": 0.995804,
+        "face": 0.991729,
+        "packet": 0.994242,
+        "ornament": 0.995023
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "tuxedo-tide",
+      "name": "턱시도 × 김부각",
+      "sha256": "157a8577a95a0cd3f25df874e466a015764b25da600642251e43db3c46efd539",
+      "metrics": {
+        "scene": 0.989322,
+        "title": 0.99618,
+        "face": 0.991817,
+        "packet": 0.994577,
+        "ornament": 0.994898
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "tuxedo-orchard",
+      "name": "턱시도 × 복숭아 링",
+      "sha256": "a771c0cb08ab5d51fa1974fff36e8c5a94cff8b96fb0a6926e67b2b21216b2a5",
+      "metrics": {
+        "scene": 0.988669,
+        "title": 0.995922,
+        "face": 0.991915,
+        "packet": 0.993919,
+        "ornament": 0.99313
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "tuxedo-comet",
+      "name": "턱시도 × 별 과자",
+      "sha256": "5e4b1387cc416dcf992ce682f1f5efb811ae0eea9714eb6022a57db048cd7ba5",
+      "metrics": {
+        "scene": 0.988858,
+        "title": 0.996046,
+        "face": 0.99146,
+        "packet": 0.993078,
+        "ornament": 0.99167
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "tuxedo-lava",
+      "name": "턱시도 × 매운 삼각칩",
+      "sha256": "f7c094ae95f219218b3df6bb3f8f6f110688b7d286da0dd6c6592c6b7b40a790",
+      "metrics": {
+        "scene": 0.989329,
+        "title": 0.996248,
+        "face": 0.991687,
+        "packet": 0.990816,
+        "ornament": 0.988734
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "tuxedo-garden",
+      "name": "턱시도 × 녹차웨하스",
+      "sha256": "2722471c9e0c7240a77c8ef84bc9220f4d4e0f86b828e89e003de0fcf4592ff7",
+      "metrics": {
+        "scene": 0.98978,
+        "title": 0.996498,
+        "face": 0.992479,
+        "packet": 0.99424,
+        "ornament": 0.994727
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "tuxedo-circus",
+      "name": "턱시도 × 캐러멜 팝콘",
+      "sha256": "53b1e82e385d4d2bbe644bfcbbe79f49dcebce10ea723b1e77681e6ba0aa893b",
+      "metrics": {
+        "scene": 0.989088,
+        "title": 0.996014,
+        "face": 0.991392,
+        "packet": 0.994299,
+        "ornament": 0.994784
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "tuxedo-pearl",
+      "name": "턱시도 × 흑임자 과자",
+      "sha256": "f18837a7be682ce34cfc0d672f764e9391305aa17e38369176d94c842c7ea608",
+      "metrics": {
+        "scene": 0.988583,
+        "title": 0.995862,
+        "face": 0.991239,
+        "packet": 0.995226,
+        "ornament": 0.994868
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "tuxedo-crown",
+      "name": "턱시도 × 왕관 과자",
+      "sha256": "212535abff493921bf841f9605f2bfdd836fecc26638c1303db7a1faf29e26ff",
+      "metrics": {
+        "scene": 0.989067,
+        "title": 0.995849,
+        "face": 0.990683,
+        "packet": 0.994455,
+        "ornament": 0.994147
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "calico-potato",
+      "name": "삼색이 × 감자칩",
+      "sha256": "798fc3e7779bf9b9c811555ae44c89c6b013e4ae09e51328fe71700add4b3f3a",
+      "metrics": {
+        "scene": 0.989341,
+        "title": 0.996933,
+        "face": 0.991503,
+        "packet": 0.994409,
+        "ornament": 0.994272
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "calico-cookie",
+      "name": "삼색이 × 초코쿠키",
+      "sha256": "c7a935efc09eac893056751e4eed63c524ab0fdb55639aa4d3ff3726e999ada2",
+      "metrics": {
+        "scene": 0.989199,
+        "title": 0.995659,
+        "face": 0.991449,
+        "packet": 0.994903,
+        "ornament": 0.995022
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "calico-puff",
+      "name": "삼색이 × 옥수수콘",
+      "sha256": "a9ecfc56915678f66837ebbc9a6f66b83563359adf0109688ead83eaba3ca92d",
+      "metrics": {
+        "scene": 0.989384,
+        "title": 0.995712,
+        "face": 0.991095,
+        "packet": 0.994912,
+        "ornament": 0.994874
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "calico-tide",
+      "name": "삼색이 × 김부각",
+      "sha256": "8b4bb96ce460837b18d6f88ceb201a036c757c52a6397cc864725886a628e6c7",
+      "metrics": {
+        "scene": 0.989206,
+        "title": 0.996587,
+        "face": 0.990882,
+        "packet": 0.994766,
+        "ornament": 0.994872
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "calico-orchard",
+      "name": "삼색이 × 복숭아 링",
+      "sha256": "2d1f338a6b5b1c39cc37e31c52602ef1162e1f608c0b5476e022aa584a48af9d",
+      "metrics": {
+        "scene": 0.989154,
+        "title": 0.996667,
+        "face": 0.989587,
+        "packet": 0.994054,
+        "ornament": 0.993688
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "calico-comet",
+      "name": "삼색이 × 별 과자",
+      "sha256": "b3f6ea3c3ebcebf8cfedf411858405aa126cf980767e6e00fed8e1c6a98b8a6e",
+      "metrics": {
+        "scene": 0.988856,
+        "title": 0.99505,
+        "face": 0.9912,
+        "packet": 0.99356,
+        "ornament": 0.992176
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "calico-lava",
+      "name": "삼색이 × 매운 삼각칩",
+      "sha256": "11fd18f4821160feb8c39c4dd4be0abe404543e62fc15798d01e23aab0eeb5b9",
+      "metrics": {
+        "scene": 0.987811,
+        "title": 0.996304,
+        "face": 0.990766,
+        "packet": 0.990567,
+        "ornament": 0.988849
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "calico-garden",
+      "name": "삼색이 × 녹차웨하스",
+      "sha256": "4bea45317cbcd6721dfea94d2f2b7134a8513dfc8a7bf98ebf97c3ff656e834a",
+      "metrics": {
+        "scene": 0.990105,
+        "title": 0.996817,
+        "face": 0.992385,
+        "packet": 0.995776,
+        "ornament": 0.995719
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "calico-circus",
+      "name": "삼색이 × 캐러멜 팝콘",
+      "sha256": "be79aeacc60b45f7f41ebad11ac003d62126d00354ca14b2f7d82bfbfbc95675",
+      "metrics": {
+        "scene": 0.989319,
+        "title": 0.996206,
+        "face": 0.990474,
+        "packet": 0.994328,
+        "ornament": 0.994152
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "calico-pearl",
+      "name": "삼색이 × 흑임자 과자",
+      "sha256": "700214f30b3b2b0bc7ec1bbc325fa0104895baabd3d2d00496f7dc8065cd8207",
+      "metrics": {
+        "scene": 0.988856,
+        "title": 0.995591,
+        "face": 0.988539,
+        "packet": 0.992883,
+        "ornament": 0.993259
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "calico-crown",
+      "name": "삼색이 × 왕관 과자",
+      "sha256": "8e599dbb69843b8583404f3460486ba4c2a5f917621c0d0660733a55c88774c9",
+      "metrics": {
+        "scene": 0.989291,
+        "title": 0.996475,
+        "face": 0.989964,
+        "packet": 0.992222,
+        "ornament": 0.989803
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "white-potato",
+      "name": "흰둥이 × 감자칩",
+      "sha256": "beb2ad0502091d89c9e4dd56e78eeaf72085ccd91fa7470934cac5a6e9f681bd",
+      "metrics": {
+        "scene": 0.988917,
+        "title": 0.996602,
+        "face": 0.988892,
+        "packet": 0.991312,
+        "ornament": 0.990298
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "white-cookie",
+      "name": "흰둥이 × 초코쿠키",
+      "sha256": "642ea8aec7eae232b3ec05ef1ca796340df4767e1788466fbe7c620b5ea81d58",
+      "metrics": {
+        "scene": 0.990231,
+        "title": 0.995253,
+        "face": 0.991579,
+        "packet": 0.994123,
+        "ornament": 0.994263
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "white-puff",
+      "name": "흰둥이 × 옥수수콘",
+      "sha256": "c054cc229331de6db52777950ee91a3b257089fb0c54aa23d18e1a879b10087f",
+      "metrics": {
+        "scene": 0.988579,
+        "title": 0.994883,
+        "face": 0.991175,
+        "packet": 0.99248,
+        "ornament": 0.991866
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "white-tide",
+      "name": "흰둥이 × 김부각",
+      "sha256": "be42628cc8aff60fbb3873ee7f062556ff459f9e9139d3e99441304c22fa8782",
+      "metrics": {
+        "scene": 0.988802,
+        "title": 0.99556,
+        "face": 0.990084,
+        "packet": 0.993813,
+        "ornament": 0.993478
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "white-orchard",
+      "name": "흰둥이 × 복숭아 링",
+      "sha256": "855238b14a79634ec58b18194109d6438fdaf03cf2d1a49e9444a371fc937457",
+      "metrics": {
+        "scene": 0.989487,
+        "title": 0.99576,
+        "face": 0.991104,
+        "packet": 0.992766,
+        "ornament": 0.991932
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "white-comet",
+      "name": "흰둥이 × 별 과자",
+      "sha256": "baf6dd960759f2084838a6f9bf720da3ab768475457611dffe42e34c5e713e77",
+      "metrics": {
+        "scene": 0.989289,
+        "title": 0.996249,
+        "face": 0.990969,
+        "packet": 0.99201,
+        "ornament": 0.990932
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "white-lava",
+      "name": "흰둥이 × 매운 삼각칩",
+      "sha256": "9ac78be621e50a627b8b40e752ed8ac1603d1833a1e38f1e2d5b76defcb7857e",
+      "metrics": {
+        "scene": 0.98915,
+        "title": 0.996148,
+        "face": 0.99097,
+        "packet": 0.991356,
+        "ornament": 0.989773
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "white-garden",
+      "name": "흰둥이 × 녹차웨하스",
+      "sha256": "bf5af8fa865810e0978c92ccbeba459148d3fda20e55b4103e9b77caa3251f3a",
+      "metrics": {
+        "scene": 0.989607,
+        "title": 0.996251,
+        "face": 0.991754,
+        "packet": 0.994434,
+        "ornament": 0.994606
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "white-circus",
+      "name": "흰둥이 × 캐러멜 팝콘",
+      "sha256": "652cf78893f3a06d25efd1f659d167af654cb61eb8d4263e9dfbb5b9cde493f3",
+      "metrics": {
+        "scene": 0.988521,
+        "title": 0.996518,
+        "face": 0.990602,
+        "packet": 0.99442,
+        "ornament": 0.994632
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "white-pearl",
+      "name": "흰둥이 × 흑임자 과자",
+      "sha256": "144a0081d36f8e6b1e1652217e9b83b9bd74cf68c5d4af95eec5874dbae116e3",
+      "metrics": {
+        "scene": 0.989594,
+        "title": 0.995536,
+        "face": 0.991643,
+        "packet": 0.994662,
+        "ornament": 0.994618
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "white-crown",
+      "name": "흰둥이 × 왕관 과자",
+      "sha256": "29f8c2254f7e2c4b6ae3cae6798d87bd4df23cc72933b306b206ff452188b343",
+      "metrics": {
+        "scene": 0.98896,
+        "title": 0.996823,
+        "face": 0.992078,
+        "packet": 0.991907,
+        "ornament": 0.990142
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "boss-potato",
+      "name": "회장님 × 감자칩",
+      "sha256": "dc4fdfe505c69e9310c743950c8e9969e01ef4fb74b118e211a46122bc1db97c",
+      "metrics": {
+        "scene": 0.989785,
+        "title": 0.996527,
+        "face": 0.991085,
+        "packet": 0.991074,
+        "ornament": 0.990984
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "boss-cookie",
+      "name": "회장님 × 초코쿠키",
+      "sha256": "20b613c7da305b9653649c84b9d1839d348f8d412ae5ce022382056f3944d626",
+      "metrics": {
+        "scene": 0.989967,
+        "title": 0.996411,
+        "face": 0.992416,
+        "packet": 0.993186,
+        "ornament": 0.993642
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "boss-puff",
+      "name": "회장님 × 옥수수콘",
+      "sha256": "08298fc0353c1c38c64cf42796abd67cde2a6698d8f5950a1f9d3dc4ef983256",
+      "metrics": {
+        "scene": 0.989975,
+        "title": 0.996335,
+        "face": 0.992758,
+        "packet": 0.993131,
+        "ornament": 0.993679
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "boss-tide",
+      "name": "회장님 × 김부각",
+      "sha256": "e2ded127e68d961528ba81d4ef5a08af831a059d84fa3ee86ddde69fdc5256df",
+      "metrics": {
+        "scene": 0.989521,
+        "title": 0.996074,
+        "face": 0.992398,
+        "packet": 0.994429,
+        "ornament": 0.995001
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "boss-orchard",
+      "name": "회장님 × 복숭아 링",
+      "sha256": "3fbf9b3128237b377d585ed1cc18daa738646594d8ff6042435abb56b4a2669b",
+      "metrics": {
+        "scene": 0.989712,
+        "title": 0.996112,
+        "face": 0.992224,
+        "packet": 0.992522,
+        "ornament": 0.992376
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "boss-comet",
+      "name": "회장님 × 별 과자",
+      "sha256": "cae93f51e9efb418cc619e5d60a647f081be41403cd72bd670e095500f3c2dac",
+      "metrics": {
+        "scene": 0.989605,
+        "title": 0.996198,
+        "face": 0.992127,
+        "packet": 0.991105,
+        "ornament": 0.98994
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "boss-lava",
+      "name": "회장님 × 매운 삼각칩",
+      "sha256": "c997bf60e7698cfe80d0c77877a69a393e73ae2b6d26a94efe4d26e14020a55b",
+      "metrics": {
+        "scene": 0.989744,
+        "title": 0.996165,
+        "face": 0.992698,
+        "packet": 0.989976,
+        "ornament": 0.988353
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "boss-garden",
+      "name": "회장님 × 녹차웨하스",
+      "sha256": "eb721371cc1a331ab63a9d20ac4635ee8a7a54a103586faffd2b05f19ed98138",
+      "metrics": {
+        "scene": 0.990079,
+        "title": 0.996483,
+        "face": 0.992857,
+        "packet": 0.99347,
+        "ornament": 0.993737
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "boss-circus",
+      "name": "회장님 × 캐러멜 팝콘",
+      "sha256": "838baa977e072b07b85fcde67406524dd498bc8b14c44f9c04e8c7cf273d2044",
+      "metrics": {
+        "scene": 0.988912,
+        "title": 0.995945,
+        "face": 0.990015,
+        "packet": 0.993656,
+        "ornament": 0.994293
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "boss-pearl",
+      "name": "회장님 × 흑임자 과자",
+      "sha256": "dd50672ff8f0642b4f631fd5161ab941fdb97085ac1b7222645456f493b46174",
+      "metrics": {
+        "scene": 0.989942,
+        "title": 0.996296,
+        "face": 0.992795,
+        "packet": 0.994368,
+        "ornament": 0.995148
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "boss-crown",
+      "name": "회장님 × 왕관 과자",
+      "sha256": "e8e4a1d56ca16f98f93cd75f9bbb7f47647991460ce00a0988f2c6ba90b1c9a3",
+      "metrics": {
+        "scene": 0.989482,
+        "title": 0.996675,
+        "face": 0.992548,
+        "packet": 0.990869,
+        "ornament": 0.989992
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "siamese-potato",
+      "name": "샴이 × 감자칩",
+      "sha256": "945b5e52d57669b661cea23371c92de1127b56ed7b9bf327f10d59ab1ecaed42",
+      "metrics": {
+        "scene": 0.988841,
+        "title": 0.996191,
+        "face": 0.989693,
+        "packet": 0.993276,
+        "ornament": 0.993063
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "siamese-cookie",
+      "name": "샴이 × 초코쿠키",
+      "sha256": "ecd3631a5ada4cd1efbebe62b81509128ee885cee7085f6eab946e238c19f214",
+      "metrics": {
+        "scene": 0.988653,
+        "title": 0.996628,
+        "face": 0.990789,
+        "packet": 0.994144,
+        "ornament": 0.994321
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "siamese-puff",
+      "name": "샴이 × 옥수수콘",
+      "sha256": "654c1be365add34942803737996bc2ce394b40cdb6356c7a46a36caf0f182f17",
+      "metrics": {
+        "scene": 0.988356,
+        "title": 0.996114,
+        "face": 0.989421,
+        "packet": 0.994213,
+        "ornament": 0.994021
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "siamese-tide",
+      "name": "샴이 × 김부각",
+      "sha256": "f32a47aee23eb5afac9fc4eb674728e4663388f324cf9facac39366572500111",
+      "metrics": {
+        "scene": 0.989326,
+        "title": 0.996539,
+        "face": 0.990871,
+        "packet": 0.994069,
+        "ornament": 0.994185
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "siamese-orchard",
+      "name": "샴이 × 복숭아 링",
+      "sha256": "2896a759324af1df4c7f211de0961aeef3d79923601abafb5a5097af8177ab29",
+      "metrics": {
+        "scene": 0.988783,
+        "title": 0.996287,
+        "face": 0.990161,
+        "packet": 0.993103,
+        "ornament": 0.992944
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "siamese-comet",
+      "name": "샴이 × 별 과자",
+      "sha256": "7c74ee27cbd400fd76aaded70522e92e7e7153cc92522f821ce5a59ecd36c158",
+      "metrics": {
+        "scene": 0.988372,
+        "title": 0.995954,
+        "face": 0.990108,
+        "packet": 0.991182,
+        "ornament": 0.989362
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "siamese-lava",
+      "name": "샴이 × 매운 삼각칩",
+      "sha256": "8a79e651f8abd14e02686606778d647dd6364f986fcc922c0f55894ca9564a9c",
+      "metrics": {
+        "scene": 0.988285,
+        "title": 0.996692,
+        "face": 0.989304,
+        "packet": 0.990027,
+        "ornament": 0.988051
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "siamese-garden",
+      "name": "샴이 × 녹차웨하스",
+      "sha256": "20f72550e4fbe09e6b058c47f4bf40895ce3129ba6707cf94b8674797612e34a",
+      "metrics": {
+        "scene": 0.987834,
+        "title": 0.995693,
+        "face": 0.989811,
+        "packet": 0.994521,
+        "ornament": 0.995332
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "siamese-circus",
+      "name": "샴이 × 캐러멜 팝콘",
+      "sha256": "ddf07ed1ac00f46feca83e7f070d701514bfe50e9a9ed544254f4213f459e8ff",
+      "metrics": {
+        "scene": 0.989088,
+        "title": 0.996113,
+        "face": 0.990447,
+        "packet": 0.993644,
+        "ornament": 0.993142
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "siamese-pearl",
+      "name": "샴이 × 흑임자 과자",
+      "sha256": "7b4fad4d92224d5535f249822c6fb6ba2e3f2783f6aa6cd73ead035a1cd071ed",
+      "metrics": {
+        "scene": 0.988682,
+        "title": 0.996078,
+        "face": 0.989881,
+        "packet": 0.99489,
+        "ornament": 0.994933
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "siamese-crown",
+      "name": "샴이 × 왕관 과자",
+      "sha256": "c38746e09e6fa65b9732a09681b5d513263877fc326e2b64751c25514c08400c",
+      "metrics": {
+        "scene": 0.988434,
+        "title": 0.996529,
+        "face": 0.988148,
+        "packet": 0.9927,
+        "ornament": 0.991729
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "fluffy-potato",
+      "name": "복실이 × 감자칩",
+      "sha256": "2685e296c4bc8f328242017d1d7bc6bc907f53ee3ca8e191a44f281dabd2949d",
+      "metrics": {
+        "scene": 0.989613,
+        "title": 0.996541,
+        "face": 0.993804,
+        "packet": 0.992517,
+        "ornament": 0.991795
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "fluffy-cookie",
+      "name": "복실이 × 초코쿠키",
+      "sha256": "f8de9c76206c396e901d800dcbf65386d1195cc2d4dcc31dc85c169cd42bbeb5",
+      "metrics": {
+        "scene": 0.989085,
+        "title": 0.996293,
+        "face": 0.992441,
+        "packet": 0.994833,
+        "ornament": 0.994627
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "fluffy-puff",
+      "name": "복실이 × 옥수수콘",
+      "sha256": "35f7af9d36a9c7ce4a11d6b50a288bfd704092f7a667d81139ea91689eef0789",
+      "metrics": {
+        "scene": 0.989277,
+        "title": 0.996152,
+        "face": 0.992164,
+        "packet": 0.9941,
+        "ornament": 0.993902
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "fluffy-tide",
+      "name": "복실이 × 김부각",
+      "sha256": "2033bb46cfbc730009fbeb6f3fb7360dffcc46a6fa55ef19f2bbc27f09c467fd",
+      "metrics": {
+        "scene": 0.989651,
+        "title": 0.996444,
+        "face": 0.993359,
+        "packet": 0.993923,
+        "ornament": 0.993733
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "fluffy-orchard",
+      "name": "복실이 × 복숭아 링",
+      "sha256": "3a9eedcdbf0a7dfca886a2c357a8cf1017ed10d1f104c2588e2debabfd6c5c1d",
+      "metrics": {
+        "scene": 0.989786,
+        "title": 0.995732,
+        "face": 0.993531,
+        "packet": 0.994327,
+        "ornament": 0.993487
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "fluffy-comet",
+      "name": "복실이 × 별 과자",
+      "sha256": "34e9b7b5cdbd2cee2f3470b7213e5b85e0a98cd14e72cf5701925c44d5d5550c",
+      "metrics": {
+        "scene": 0.989694,
+        "title": 0.996288,
+        "face": 0.993465,
+        "packet": 0.993813,
+        "ornament": 0.993008
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "fluffy-lava",
+      "name": "복실이 × 매운 삼각칩",
+      "sha256": "82736ed03b84d95822de222bf9dd90864581ba359c9290e6795122a6cfc3d32d",
+      "metrics": {
+        "scene": 0.989269,
+        "title": 0.995325,
+        "face": 0.993795,
+        "packet": 0.991331,
+        "ornament": 0.989268
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "fluffy-garden",
+      "name": "복실이 × 녹차웨하스",
+      "sha256": "a7f4d82c037b816655075089cc01bc78767ddb716f1be2baa84e42ec44c43e12",
+      "metrics": {
+        "scene": 0.989925,
+        "title": 0.996527,
+        "face": 0.992428,
+        "packet": 0.994737,
+        "ornament": 0.994587
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "fluffy-circus",
+      "name": "복실이 × 캐러멜 팝콘",
+      "sha256": "e7944f28944b97cd9a72484414a0eb60a6b3f6eec4229265968c1a2725f69c19",
+      "metrics": {
+        "scene": 0.989634,
+        "title": 0.996838,
+        "face": 0.992677,
+        "packet": 0.993516,
+        "ornament": 0.993072
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "fluffy-pearl",
+      "name": "복실이 × 흑임자 과자",
+      "sha256": "d7f7c4b9db48fc910cb66cf04e276c67970f02574eef54d62c23153bbdc3fb82",
+      "metrics": {
+        "scene": 0.989618,
+        "title": 0.995848,
+        "face": 0.992851,
+        "packet": 0.994888,
+        "ornament": 0.99442
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "fluffy-crown",
+      "name": "복실이 × 왕관 과자",
+      "sha256": "4882b7a3ce8a940b532370e1860196353f249c7a85cff6155c90c62a33f88494",
+      "metrics": {
+        "scene": 0.989415,
+        "title": 0.996483,
+        "face": 0.992908,
+        "packet": 0.993795,
+        "ornament": 0.992635
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "spots-potato",
+      "name": "점박이 × 감자칩",
+      "sha256": "e8f654b61cf6887b302ece4100d9f83d1a00a2f2165af6bf066bb27d3ee3005a",
+      "metrics": {
+        "scene": 0.989033,
+        "title": 0.996521,
+        "face": 0.99282,
+        "packet": 0.992629,
+        "ornament": 0.991766
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "spots-cookie",
+      "name": "점박이 × 초코쿠키",
+      "sha256": "f96ef532042039d7de6f7bf37115bf8c7468fd2572092b1848d5cab8cfaf27dc",
+      "metrics": {
+        "scene": 0.989032,
+        "title": 0.995467,
+        "face": 0.993227,
+        "packet": 0.994304,
+        "ornament": 0.994896
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "spots-puff",
+      "name": "점박이 × 옥수수콘",
+      "sha256": "58555a93b7fbf31e7a020315ce6d63901c7cca0ba26feb0f68cb578866958a9f",
+      "metrics": {
+        "scene": 0.987442,
+        "title": 0.995139,
+        "face": 0.990735,
+        "packet": 0.992381,
+        "ornament": 0.992007
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "spots-tide",
+      "name": "점박이 × 김부각",
+      "sha256": "514f12ea63b702e97d3ea8780989cbe21dfdbcb280af805bf21cba1d21d9a4f9",
+      "metrics": {
+        "scene": 0.989144,
+        "title": 0.996318,
+        "face": 0.993133,
+        "packet": 0.994561,
+        "ornament": 0.994945
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "spots-orchard",
+      "name": "점박이 × 복숭아 링",
+      "sha256": "4e2017f55645c33a3e814db7599cc851af83cb97687fdd6444f6aa2c6526007a",
+      "metrics": {
+        "scene": 0.989071,
+        "title": 0.995803,
+        "face": 0.991031,
+        "packet": 0.993965,
+        "ornament": 0.994188
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "spots-comet",
+      "name": "점박이 × 별 과자",
+      "sha256": "02cbd3436ab9a29a09128cc2ea0d5acba63dae42a6c628e7d5f582f4e7c4d847",
+      "metrics": {
+        "scene": 0.988395,
+        "title": 0.995794,
+        "face": 0.989994,
+        "packet": 0.992972,
+        "ornament": 0.992746
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "spots-lava",
+      "name": "점박이 × 매운 삼각칩",
+      "sha256": "640b19f005f227228597e960215464c5d094b2ff56c42c5643dc45aa57ff2441",
+      "metrics": {
+        "scene": 0.988678,
+        "title": 0.996134,
+        "face": 0.991296,
+        "packet": 0.990998,
+        "ornament": 0.98905
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "spots-garden",
+      "name": "점박이 × 녹차웨하스",
+      "sha256": "bbaabf41fa69c111d380af10d5f196ba7456eff1748ab1ae5ba67ae5afcb2202",
+      "metrics": {
+        "scene": 0.988764,
+        "title": 0.996017,
+        "face": 0.991422,
+        "packet": 0.994849,
+        "ornament": 0.995405
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "spots-circus",
+      "name": "점박이 × 캐러멜 팝콘",
+      "sha256": "803c06ce8cdaad5491c4048fad5f9fef90dfa787cf9e33a9556df0c5616019cd",
+      "metrics": {
+        "scene": 0.988054,
+        "title": 0.995158,
+        "face": 0.991729,
+        "packet": 0.992324,
+        "ornament": 0.991862
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "spots-pearl",
+      "name": "점박이 × 흑임자 과자",
+      "sha256": "7966bae67536cbfe40695bf8505be242a1b5a0cf0330e3713cd86d646b6a041f",
+      "metrics": {
+        "scene": 0.989135,
+        "title": 0.994887,
+        "face": 0.992366,
+        "packet": 0.995184,
+        "ornament": 0.995591
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "spots-crown",
+      "name": "점박이 × 왕관 과자",
+      "sha256": "d70f45ee09a705ec0fcff3969716757a74eb8c4902ec8fe133c602e73d4b5c81",
+      "metrics": {
+        "scene": 0.989527,
+        "title": 0.99596,
+        "face": 0.992355,
+        "packet": 0.993792,
+        "ornament": 0.992866
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "grandpa-potato",
+      "name": "할배냥 × 감자칩",
+      "sha256": "f0b7c824b15c93d4c8dba75713ee6fc05a2fc8ad787be5d675bda3830f88877c",
+      "metrics": {
+        "scene": 0.989968,
+        "title": 0.995782,
+        "face": 0.995263,
+        "packet": 0.993326,
+        "ornament": 0.992512
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "grandpa-cookie",
+      "name": "할배냥 × 초코쿠키",
+      "sha256": "bd41510d7529be1cc7c7f1c62eb4e183ca321b557b6e369e2903a4c39d310d7a",
+      "metrics": {
+        "scene": 0.989566,
+        "title": 0.995745,
+        "face": 0.995328,
+        "packet": 0.994256,
+        "ornament": 0.994126
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "grandpa-puff",
+      "name": "할배냥 × 옥수수콘",
+      "sha256": "1b255805b1815d94d7c5f15fe91409497e912738f8af193e775f5d79a4be942b",
+      "metrics": {
+        "scene": 0.989532,
+        "title": 0.995358,
+        "face": 0.99547,
+        "packet": 0.994823,
+        "ornament": 0.994732
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "grandpa-tide",
+      "name": "할배냥 × 김부각",
+      "sha256": "67f2089290c87a48ff19bc10335c6d4abb836305933aa5955f6d852474d894b3",
+      "metrics": {
+        "scene": 0.989752,
+        "title": 0.996211,
+        "face": 0.995903,
+        "packet": 0.995316,
+        "ornament": 0.995056
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "grandpa-orchard",
+      "name": "할배냥 × 복숭아 링",
+      "sha256": "27cb5c4401b04df12d95e9944502eb2219f1df80f004c4b3346952984b398905",
+      "metrics": {
+        "scene": 0.989815,
+        "title": 0.995403,
+        "face": 0.995105,
+        "packet": 0.99406,
+        "ornament": 0.993151
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "grandpa-comet",
+      "name": "할배냥 × 별 과자",
+      "sha256": "306860112fcb16e12260fb1ca8a70828862f68f57c1add814145fd12371d3a4a",
+      "metrics": {
+        "scene": 0.988933,
+        "title": 0.994067,
+        "face": 0.99539,
+        "packet": 0.992787,
+        "ornament": 0.990773
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "grandpa-lava",
+      "name": "할배냥 × 매운 삼각칩",
+      "sha256": "08e6880c897e5ddf867eb87061ff99f9ed97b0428d5a0afe2d687efe4ebfd4f4",
+      "metrics": {
+        "scene": 0.988071,
+        "title": 0.994918,
+        "face": 0.994182,
+        "packet": 0.991793,
+        "ornament": 0.990646
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "grandpa-garden",
+      "name": "할배냥 × 녹차웨하스",
+      "sha256": "b10e20c035db10e701bbc7c0ec8c95960aa72cfb2ce3fbf370290fd4216a7e11",
+      "metrics": {
+        "scene": 0.990103,
+        "title": 0.995941,
+        "face": 0.995232,
+        "packet": 0.994676,
+        "ornament": 0.994449
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "grandpa-circus",
+      "name": "할배냥 × 캐러멜 팝콘",
+      "sha256": "2b97a9e9768ac7ff3d1af75de06f1d4a42f7fd189c4e4a3bea96ef97effa4633",
+      "metrics": {
+        "scene": 0.989917,
+        "title": 0.995847,
+        "face": 0.995118,
+        "packet": 0.994557,
+        "ornament": 0.993655
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "grandpa-pearl",
+      "name": "할배냥 × 흑임자 과자",
+      "sha256": "e55bd2f741275d20a5b5f4980e8416d58011c4d9ff6af0442731e6c9bc88e060",
+      "metrics": {
+        "scene": 0.989803,
+        "title": 0.996019,
+        "face": 0.99545,
+        "packet": 0.995806,
+        "ornament": 0.995601
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    },
+    {
+      "id": "grandpa-crown",
+      "name": "할배냥 × 왕관 과자",
+      "sha256": "92b7c186766e786ff943391307b47ea8f29589a019595f4a0f931b67fcad0c90",
+      "metrics": {
+        "scene": 0.989822,
+        "title": 0.996186,
+        "face": 0.99574,
+        "packet": 0.992889,
+        "ornament": 0.991119
+      },
+      "unchanged": {
+        "footer": true,
+        "leftFrame": true,
+        "rightFrame": true
+      },
+      "decoded": true,
+      "screened": true,
+      "visualReview": "ok"
+    }
+  ]
+}

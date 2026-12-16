@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-10T18:35:59.018Z",
+  "method": "Runtime.getHeapUsage after explicit garbage collection, before and after 180 record preparations",
+  "before": {
+    "usedSize": 2385680,
+    "totalSize": 3145728,
+    "embedderHeapUsedSize": 1051608,
+    "backingStorageSize": 13175620
+  },
+  "after": {
+    "usedSize": 2624004,
+    "totalSize": 3407872,
+    "embedderHeapUsedSize": 3894848,
+    "backingStorageSize": 13187419
+  },
+  "usedSizeDelta": 238324,
+  "boundedApplicationSceneCache": 1,
+  "oneDecodedPanelRGBABytes": 3614560,
+  "oneOutputCanvasRGBABytes": 6292188,
+  "limitation": "V8/Chromium desktop measurements; GPU caches and iOS/Android native memory are not measured."
+}

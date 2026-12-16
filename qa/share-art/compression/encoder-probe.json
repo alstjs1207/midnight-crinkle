@@ -1,0 +1,38 @@
+{
+  "source": "record-art/combinations/cheese-potato.png",
+  "note": "Single-image exploratory encodings at original 1568x1003; not selected final deployment outputs.",
+  "profiles": [
+    {
+      "id": "near60",
+      "bytes": 1136856,
+      "ssim": 0.994732
+    },
+    {
+      "id": "near40",
+      "bytes": 1041808,
+      "ssim": 0.990285
+    },
+    {
+      "id": "near20",
+      "bytes": 984268,
+      "ssim": 0.982703
+    },
+    {
+      "id": "sharp90",
+      "bytes": 247946,
+      "ssim": 0.907953
+    },
+    {
+      "id": "sharp95",
+      "bytes": 329724,
+      "ssim": 0.914848
+    }
+  ],
+  "selected": {
+    "dimensions": "1189x760",
+    "mode": "near-lossless 40",
+    "compressionEffort": 75,
+    "method": 4,
+    "reason": "Retain RGB edge fidelity while fitting a 700 kB per-image budget."
+  }
+}

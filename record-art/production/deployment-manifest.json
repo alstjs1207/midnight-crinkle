@@ -1,0 +1,4270 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-11",
+  "encoding": {
+    "format": "WebP",
+    "mode": "near-lossless",
+    "nearLossless": 40,
+    "compressionEffort": 75,
+    "method": 4,
+    "metadata": "none",
+    "resize": {
+      "width": 1189,
+      "height": 760,
+      "filter": "point"
+    }
+  },
+  "qualityPolicy": {
+    "metricTool": "FFmpeg, RGB gbrp, compared against nearest-neighbor resized source PNG",
+    "screening": {
+      "ssimMin": 0.985,
+      "psnrDbMin": 42,
+      "maxImageBytes": 700000
+    },
+    "visualReview": "Screening metrics do not approve visuals; compare actual shared-card output, packaging lettering, faces and fine patterns before marking verified."
+  },
+  "selectionRule": "catId + packageForStage(game.level + 1)[1]",
+  "runtimeStatus": "connected",
+  "totals": {
+    "sourceBytes": 208650158,
+    "deployBytes": 70613560
+  },
+  "items": [
+    {
+      "id": "cheese-potato",
+      "catId": "cheese",
+      "packageId": "potato",
+      "name": "치즈 × 감자칩",
+      "source": "record-art/combinations/cheese-potato.png",
+      "sourceSHA256": "70265cb27d8bf2e51700f4a2fe1ec5a6484178f6a17ae2412ea3ed8dedcd9a4e",
+      "sourceBytes": 1824948,
+      "image": "record-art/deploy/cheese-potato.webp",
+      "sha256": "b909f6cb8633f2c5eabc0576d54b96872b1870bf9e8354c979d170cbf1107590",
+      "bytes": 641872,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990042,
+        "psnrDb": 45.321373
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision inspection of original/deploy shared-card pairs at rendered pixel size; quantitative RGB checks recorded separately.",
+        "checks": {
+          "face": "pass",
+          "lettering": "pass",
+          "packetPattern": "pass",
+          "colorEdges": "pass",
+          "layout": "pass"
+        },
+        "notes": [
+          "감자칩 글씨·발바닥 문양·입의 칩과 얼굴 윤곽 유지."
+        ],
+        "userCreativeApproval": "not_recorded"
+      }
+    },
+    {
+      "id": "cheese-cookie",
+      "catId": "cheese",
+      "packageId": "cookie",
+      "name": "치즈 × 초코쿠키",
+      "source": "record-art/combinations/cheese-cookie.png",
+      "sourceSHA256": "9eb6d71552c38ae9a8e6fe1dcea786442c279864198bc35b17bcf1b8c9dd8c31",
+      "sourceBytes": 1777160,
+      "image": "record-art/deploy/cheese-cookie.webp",
+      "sha256": "d229afccb0e4cfeec12966ddb33e062c3aa2193695a81e6048ebd1662780c451",
+      "bytes": 623036,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990455,
+        "psnrDb": 45.419545
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision inspection of original/deploy shared-card pairs at rendered pixel size; quantitative RGB checks recorded separately.",
+        "checks": {
+          "face": "pass",
+          "lettering": "pass",
+          "packetPattern": "pass",
+          "colorEdges": "pass",
+          "layout": "pass"
+        },
+        "notes": [
+          "초코쿠키 글씨·초콜릿 청크·앞발 윤곽 유지."
+        ],
+        "userCreativeApproval": "not_recorded"
+      }
+    },
+    {
+      "id": "cheese-puff",
+      "catId": "cheese",
+      "packageId": "puff",
+      "name": "치즈 × 옥수수콘",
+      "source": "record-art/combinations/cheese-puff.png",
+      "sourceSHA256": "1799348bbe3a825650455e42f58cbaa6764e7d3a1b1dbd5def6f3ca3c43d5ad3",
+      "sourceBytes": 1792528,
+      "image": "record-art/deploy/cheese-puff.webp",
+      "sha256": "be630d92448d07391acfd82d7e4116721da4530ffddeda0dd47f080f963da614",
+      "bytes": 633818,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990705,
+        "psnrDb": 45.479415
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision inspection of original/deploy shared-card pairs at rendered pixel size; quantitative RGB checks recorded separately.",
+        "checks": {
+          "face": "pass",
+          "lettering": "pass",
+          "packetPattern": "pass",
+          "colorEdges": "pass",
+          "layout": "pass"
+        },
+        "notes": [
+          "옥수수콘 글씨·보라/노랑 경계·굽은 콘 형태 유지."
+        ],
+        "userCreativeApproval": "not_recorded"
+      }
+    },
+    {
+      "id": "cheese-tide",
+      "catId": "cheese",
+      "packageId": "tide",
+      "name": "치즈 × 김부각",
+      "source": "record-art/combinations/cheese-tide.png",
+      "sourceSHA256": "dc8bbf1940e8b18c25f30590aecc34e38a596eeb4451f1ef6d8dbbd2069868e4",
+      "sourceBytes": 1816916,
+      "image": "record-art/deploy/cheese-tide.webp",
+      "sha256": "2923c853fcfebd6d85d3390b5ed18ad6fac80c7d5229ff37e20ebf3ec1e40151",
+      "bytes": 633832,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990087,
+        "psnrDb": 45.370949
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision inspection of original/deploy shared-card pairs at rendered pixel size; quantitative RGB checks recorded separately.",
+        "checks": {
+          "face": "pass",
+          "lettering": "pass",
+          "packetPattern": "pass",
+          "colorEdges": "pass",
+          "layout": "pass"
+        },
+        "notes": [
+          "김부각 글씨·김과 쌀튀김 알갱이 식별성 유지."
+        ],
+        "userCreativeApproval": "not_recorded"
+      }
+    },
+    {
+      "id": "cheese-orchard",
+      "catId": "cheese",
+      "packageId": "orchard",
+      "name": "치즈 × 복숭아 링",
+      "source": "record-art/combinations/cheese-orchard.png",
+      "sourceSHA256": "dbb309842fd466adeb53e4f357ccb4b977da8b191c5a61940f6ca8d2a04d5d3c",
+      "sourceBytes": 1854648,
+      "image": "record-art/deploy/cheese-orchard.webp",
+      "sha256": "0c0a174073a43d09e91501b34be8ce853d8d119e7b0ffbd2f82f7f12302909ea",
+      "bytes": 644298,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990448,
+        "psnrDb": 45.184844
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision inspection of original/deploy shared-card pairs at rendered pixel size; quantitative RGB checks recorded separately.",
+        "checks": {
+          "face": "pass",
+          "lettering": "pass",
+          "packetPattern": "pass",
+          "colorEdges": "pass",
+          "layout": "pass"
+        },
+        "notes": [
+          "분홍 체크·복숭아 단면·링 구멍과 과수원 문양 유지."
+        ],
+        "userCreativeApproval": "not_recorded"
+      }
+    },
+    {
+      "id": "cheese-comet",
+      "catId": "cheese",
+      "packageId": "comet",
+      "name": "치즈 × 별 과자",
+      "source": "record-art/combinations/cheese-comet.png",
+      "sourceSHA256": "adfd4d7791d3c9e8cc5ce9c1b8b0899fb7cc3a9f91c2f35a5e32433797a3b10d",
+      "sourceBytes": 1800644,
+      "image": "record-art/deploy/cheese-comet.webp",
+      "sha256": "62c60cda7602ad83726125132710ae100191594affdcd3e4cf53d8de869d2f2b",
+      "bytes": 629952,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989883,
+        "psnrDb": 45.340746
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision inspection of original/deploy shared-card pairs at rendered pixel size; quantitative RGB checks recorded separately.",
+        "checks": {
+          "face": "pass",
+          "lettering": "pass",
+          "packetPattern": "pass",
+          "colorEdges": "pass",
+          "layout": "pass"
+        },
+        "notes": [
+          "별 얼굴·혜성 꼬리·남색/노랑 경계 유지."
+        ],
+        "userCreativeApproval": "not_recorded"
+      }
+    },
+    {
+      "id": "cheese-lava",
+      "catId": "cheese",
+      "packageId": "lava",
+      "name": "치즈 × 매운 삼각칩",
+      "source": "record-art/combinations/cheese-lava.png",
+      "sourceSHA256": "0f59ca90f5231b7ec3be9e15627fb5ec8e69bcc1c9115fa9fa39e34cd5e1db73",
+      "sourceBytes": 1835276,
+      "image": "record-art/deploy/cheese-lava.webp",
+      "sha256": "b8470fa9964257230e57203ed74e3a0b3f58ba713bea1e425fdcdcc781aa7d04",
+      "bytes": 643632,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989469,
+        "psnrDb": 45.231213
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision inspection of original/deploy shared-card pairs at rendered pixel size; quantitative RGB checks recorded separately.",
+        "checks": {
+          "face": "pass",
+          "lettering": "pass",
+          "packetPattern": "pass",
+          "colorEdges": "pass",
+          "layout": "pass"
+        },
+        "notes": [
+          "화산의 불꽃·검은 선·삼각칩의 작은 무늬 유지."
+        ],
+        "userCreativeApproval": "not_recorded"
+      }
+    },
+    {
+      "id": "cheese-garden",
+      "catId": "cheese",
+      "packageId": "garden",
+      "name": "치즈 × 녹차웨하스",
+      "source": "record-art/combinations/cheese-garden.png",
+      "sourceSHA256": "965f33528281a019c507e2bfec4c152814f55aad5d66d6154ce5d6745c0c2b56",
+      "sourceBytes": 1843609,
+      "image": "record-art/deploy/cheese-garden.webp",
+      "sha256": "acc3bd706d88bc11bbd9276a6ca39e7cb89f551fc00c0d4ddea48e5c2f4d9ae4",
+      "bytes": 644192,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990308,
+        "psnrDb": 45.235476
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision inspection of original/deploy shared-card pairs at rendered pixel size; quantitative RGB checks recorded separately.",
+        "checks": {
+          "face": "pass",
+          "lettering": "pass",
+          "packetPattern": "pass",
+          "colorEdges": "pass",
+          "layout": "pass"
+        },
+        "notes": [
+          "녹차웨하스 글씨·웨하스 격자·녹색 크림층 유지."
+        ],
+        "userCreativeApproval": "not_recorded"
+      }
+    },
+    {
+      "id": "cheese-circus",
+      "catId": "cheese",
+      "packageId": "circus",
+      "name": "치즈 × 캐러멜 팝콘",
+      "source": "record-art/combinations/cheese-circus.png",
+      "sourceSHA256": "ccf65aa5f9b0e27e278e0d1664d8ceb9a5e8f5b31cfe7955b76d8738e9f0fff2",
+      "sourceBytes": 1828047,
+      "image": "record-art/deploy/cheese-circus.webp",
+      "sha256": "40701c9b41594cbbb50bf558238cdc3ac29688f0d798c4b359911343a83d686c",
+      "bytes": 642582,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990561,
+        "psnrDb": 45.315794
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision inspection of original/deploy shared-card pairs at rendered pixel size; quantitative RGB checks recorded separately.",
+        "checks": {
+          "face": "pass",
+          "lettering": "pass",
+          "packetPattern": "pass",
+          "colorEdges": "pass",
+          "layout": "pass"
+        },
+        "notes": [
+          "커튼/별/줄무늬 컵과 팝콘 광택 유지."
+        ],
+        "userCreativeApproval": "not_recorded"
+      }
+    },
+    {
+      "id": "cheese-pearl",
+      "catId": "cheese",
+      "packageId": "pearl",
+      "name": "치즈 × 흑임자 과자",
+      "source": "record-art/combinations/cheese-pearl.png",
+      "sourceSHA256": "629ea2131fdd5632e93b73518a635830a07573941f5bdd547eb4801e9a8de00e",
+      "sourceBytes": 1787020,
+      "image": "record-art/deploy/cheese-pearl.webp",
+      "sha256": "e5613bcc0c71e9aa2538b4bcfd27f560c0d527b163e1c5eb5f9a7ed6c66cda18",
+      "bytes": 618892,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990673,
+        "psnrDb": 45.403251
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision inspection of original/deploy shared-card pairs at rendered pixel size; quantitative RGB checks recorded separately.",
+        "checks": {
+          "face": "pass",
+          "lettering": "pass",
+          "packetPattern": "pass",
+          "colorEdges": "pass",
+          "layout": "pass"
+        },
+        "notes": [
+          "달 속 인물·구름·밝은 깨의 작은 점 식별성 유지."
+        ],
+        "userCreativeApproval": "not_recorded"
+      }
+    },
+    {
+      "id": "cheese-crown",
+      "catId": "cheese",
+      "packageId": "crown",
+      "name": "치즈 × 왕관 과자",
+      "source": "record-art/combinations/cheese-crown.png",
+      "sourceSHA256": "f481ea05d5b245082e4361ef3e1b0f7eb6f2b967322b4ceb92ac0a2aba71ec4b",
+      "sourceBytes": 1822231,
+      "image": "record-art/deploy/cheese-crown.webp",
+      "sha256": "76cafdcb078db83fd8fc38ba2028714b06e67252d1689792b5f4875a5c2397b0",
+      "bytes": 638904,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990385,
+        "psnrDb": 45.3059
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision inspection of original/deploy shared-card pairs at rendered pixel size; quantitative RGB checks recorded separately.",
+        "checks": {
+          "face": "pass",
+          "lettering": "pass",
+          "packetPattern": "pass",
+          "colorEdges": "pass",
+          "layout": "pass"
+        },
+        "notes": [
+          "왕관·월계수·리본·작은 왕관 과자 윤곽 유지."
+        ],
+        "userCreativeApproval": "not_recorded"
+      }
+    },
+    {
+      "id": "black-potato",
+      "catId": "black",
+      "packageId": "potato",
+      "name": "까망이 × 감자칩",
+      "source": "record-art/combinations/black-potato.png",
+      "sourceSHA256": "f0ea928d5d168807b077261b80da6777c2db1dd2c24040d45ea8a2a4d165c8fe",
+      "sourceBytes": 1830117,
+      "image": "record-art/deploy/black-potato.webp",
+      "sha256": "d35fa6a6a6c4cdeb0a39406169ccf5880dd650913c59fcb8d364f63dc7fdc356",
+      "bytes": 628358,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.98846,
+        "psnrDb": 45.184404
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-black-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "56a5a6d4dec6d317d72e0b491f8f5d58648694affa2a3f90dca390f2c7a093f6"
+      }
+    },
+    {
+      "id": "black-cookie",
+      "catId": "black",
+      "packageId": "cookie",
+      "name": "까망이 × 초코쿠키",
+      "source": "record-art/combinations/black-cookie.png",
+      "sourceSHA256": "d514271f2a64a4cb3aae7a96bf4c851c9e04bccb1d93812e43dd5cf71e445355",
+      "sourceBytes": 1806252,
+      "image": "record-art/deploy/black-cookie.webp",
+      "sha256": "41f9837d67353dee9cc527f0d091ae9caf7493de3cfbb9a7e86d48ff8004f20e",
+      "bytes": 616096,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988213,
+        "psnrDb": 45.185655
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-black-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "c4739c3143654ad21799275d97dc4e7301485666dece99df93e8854dc405f9cd"
+      }
+    },
+    {
+      "id": "black-puff",
+      "catId": "black",
+      "packageId": "puff",
+      "name": "까망이 × 옥수수콘",
+      "source": "record-art/combinations/black-puff.png",
+      "sourceSHA256": "b0553be055be9565d79c0134a933a154824457fb991f724687e87a374412cfe4",
+      "sourceBytes": 1829706,
+      "image": "record-art/deploy/black-puff.webp",
+      "sha256": "ae459813b56630872aa60a8127d68deb493243bbd35ac856c1e3d241d5bdcb4b",
+      "bytes": 623638,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.987989,
+        "psnrDb": 45.120184
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-black-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "e8763e5c3f9a71a0055ed0aafeec8e505e7a8a5e5af66b6c8c67b110e5edd1e0"
+      }
+    },
+    {
+      "id": "black-tide",
+      "catId": "black",
+      "packageId": "tide",
+      "name": "까망이 × 김부각",
+      "source": "record-art/combinations/black-tide.png",
+      "sourceSHA256": "0d587ce0dfb0509fa20194c94ad2e5e4a1de1c46e5aefcc536c4b4d1cb26324d",
+      "sourceBytes": 1862308,
+      "image": "record-art/deploy/black-tide.webp",
+      "sha256": "bbefd6e6625b0d852a371980d2dff75d4768f53ff469040bb736ced015d726c8",
+      "bytes": 626788,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988335,
+        "psnrDb": 45.067326
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-black-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "42ae2cfe6d5643394c753d641d0793105613743c0a0f8eb8c0c0e4450e472673"
+      }
+    },
+    {
+      "id": "black-orchard",
+      "catId": "black",
+      "packageId": "orchard",
+      "name": "까망이 × 복숭아 링",
+      "source": "record-art/combinations/black-orchard.png",
+      "sourceSHA256": "ac545949531f8957c2489a4d556d3912a4fe85b9b0c8cb9f0ad9a98be0abca55",
+      "sourceBytes": 1865733,
+      "image": "record-art/deploy/black-orchard.webp",
+      "sha256": "abb0e7e21904545a7cb1c080701afd552b4493ad63da4094888f214252cf4bd5",
+      "bytes": 632422,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988389,
+        "psnrDb": 45.024422
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-black-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "b15d94cece6e950fba2c90eceea90aca30b8ce96a5cf336ab9355f1a6e1cad1c"
+      }
+    },
+    {
+      "id": "black-comet",
+      "catId": "black",
+      "packageId": "comet",
+      "name": "까망이 × 별 과자",
+      "source": "record-art/combinations/black-comet.png",
+      "sourceSHA256": "f1791fbc5f76a78bf60754bade3f42644489df81dc29fdff5fb75490fa76fcdd",
+      "sourceBytes": 1845265,
+      "image": "record-art/deploy/black-comet.webp",
+      "sha256": "8d3e541a7183b876c47b5452bd07348f1c0d95a3f0dc930b3cf5a3ae1bceb63c",
+      "bytes": 631320,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988747,
+        "psnrDb": 45.174589
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-black-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "2a40c80d0669947fc7644476f2adecc2db0ca4bd95686da0c2cf8de514fce5e3"
+      }
+    },
+    {
+      "id": "black-lava",
+      "catId": "black",
+      "packageId": "lava",
+      "name": "까망이 × 매운 삼각칩",
+      "source": "record-art/combinations/black-lava.png",
+      "sourceSHA256": "26679ccdd395a656337e735564a306f3a4a0a3a5074bd3366f19ee3f52508979",
+      "sourceBytes": 1848312,
+      "image": "record-art/deploy/black-lava.webp",
+      "sha256": "b6e08f7467426e350eaff9a5d46ac112902464136ce256046953b7f062430fb1",
+      "bytes": 628452,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.987982,
+        "psnrDb": 45.052789
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-black-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "74711e3232237c5a518c81ad5aff413afc612e46c8ed8f12cf6c51e4044f2599"
+      }
+    },
+    {
+      "id": "black-garden",
+      "catId": "black",
+      "packageId": "garden",
+      "name": "까망이 × 녹차웨하스",
+      "source": "record-art/combinations/black-garden.png",
+      "sourceSHA256": "23cf1c21a813802049970cb80e2b7d26a31e14ca3dda994cd4aed828f367e9dd",
+      "sourceBytes": 1849731,
+      "image": "record-art/deploy/black-garden.webp",
+      "sha256": "1cdd23824172ddb539c9a3ce7b3b26bc172eef29d8f04ccd29b701fe547e4a77",
+      "bytes": 631006,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988496,
+        "psnrDb": 45.094646
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-black-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "1c5c9526344a63378db195eab0d3d890893f0032eddb991750d4f28a4ec30585"
+      }
+    },
+    {
+      "id": "black-circus",
+      "catId": "black",
+      "packageId": "circus",
+      "name": "까망이 × 캐러멜 팝콘",
+      "source": "record-art/combinations/black-circus.png",
+      "sourceSHA256": "5bbc818806f4c837114754932d1693f0d528a24a7146459c5a0615cf32ca521f",
+      "sourceBytes": 1856484,
+      "image": "record-art/deploy/black-circus.webp",
+      "sha256": "4da190320971a5d8a4e751842409b1031ef0e9c1358044dfd758b90708325b06",
+      "bytes": 635958,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988011,
+        "psnrDb": 45.008915
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-black-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "0c64be30e6962e9c723d71364dd27c156b4cbe282bb08b77591b068b74080db0"
+      }
+    },
+    {
+      "id": "black-pearl",
+      "catId": "black",
+      "packageId": "pearl",
+      "name": "까망이 × 흑임자 과자",
+      "source": "record-art/combinations/black-pearl.png",
+      "sourceSHA256": "9ce0d0dc1ab84f3131e076614250684e5e790911a2a5f6d3a30224e6e9b7903f",
+      "sourceBytes": 1845732,
+      "image": "record-art/deploy/black-pearl.webp",
+      "sha256": "ef3eebddd54eb5bf2257b1989761c55c64e23fa59186f98e77830b19ae26cfa4",
+      "bytes": 627130,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989184,
+        "psnrDb": 45.197272
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-black-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "6e46618c7099d1652db3765d11d1813aeb27c0ecf1a971902d96766f149359f7"
+      }
+    },
+    {
+      "id": "black-crown",
+      "catId": "black",
+      "packageId": "crown",
+      "name": "까망이 × 왕관 과자",
+      "source": "record-art/combinations/black-crown.png",
+      "sourceSHA256": "f64848fb6fd8098c9f7e61d1b3250a707ea9fa9fbd29535ea171a5549ee207b0",
+      "sourceBytes": 1830365,
+      "image": "record-art/deploy/black-crown.webp",
+      "sha256": "718fa50188911fd6fde497dd053ad6a30762d62a2bc36efa9482d9e22146cd7f",
+      "bytes": 630490,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988814,
+        "psnrDb": 45.164577
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-black-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "5543c6c2593fcedce06d8e7c0d11a1d0d54975c4aabe0631081863f35280d3a7"
+      }
+    },
+    {
+      "id": "tuxedo-potato",
+      "catId": "tuxedo",
+      "packageId": "potato",
+      "name": "턱시도 × 감자칩",
+      "source": "record-art/combinations/tuxedo-potato.png",
+      "sourceSHA256": "c621e164ea0b228c4e5143f12c8c3434852c17915597add01107d60505c096e9",
+      "sourceBytes": 1835899,
+      "image": "record-art/deploy/tuxedo-potato.webp",
+      "sha256": "d1b5c2d88fbb3320803dcba7b5f84eefa1254782db80fe2c73802061db363d1d",
+      "bytes": 632926,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989478,
+        "psnrDb": 45.161496
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-tuxedo-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "8b0f1815097309f8b11ad74f967e472ec17ecadf7861948c34160870935d2b6c"
+      }
+    },
+    {
+      "id": "tuxedo-cookie",
+      "catId": "tuxedo",
+      "packageId": "cookie",
+      "name": "턱시도 × 초코쿠키",
+      "source": "record-art/combinations/tuxedo-cookie.png",
+      "sourceSHA256": "8d957107510db4f7ea3ff4cc4290e08a678fcbbefd1708323e2f6bdb834ff642",
+      "sourceBytes": 1836346,
+      "image": "record-art/deploy/tuxedo-cookie.webp",
+      "sha256": "9fb7f9aeb2acf3c8bceedf2665acd9195ed33829bc19578ca2a9851c9c1b0c59",
+      "bytes": 630740,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989255,
+        "psnrDb": 45.119082
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-tuxedo-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "1830d89879068b718d107ded1fddcca253103529b88a4931bbc88dd71352d582"
+      }
+    },
+    {
+      "id": "tuxedo-puff",
+      "catId": "tuxedo",
+      "packageId": "puff",
+      "name": "턱시도 × 옥수수콘",
+      "source": "record-art/combinations/tuxedo-puff.png",
+      "sourceSHA256": "bf25c89c1ec56d43e9c542dd6bea79eb146b5172493092d0fd28ce680518ad69",
+      "sourceBytes": 1812465,
+      "image": "record-art/deploy/tuxedo-puff.webp",
+      "sha256": "822b3874b10eb3b68d62055b367a1a2776f883e38422c6b35c0e016384eb9503",
+      "bytes": 626812,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989915,
+        "psnrDb": 45.215499
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-tuxedo-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "78007dfee11497da0d19d259c920c8ee6f744d573a781cb2c934885a2b7cf209"
+      }
+    },
+    {
+      "id": "tuxedo-tide",
+      "catId": "tuxedo",
+      "packageId": "tide",
+      "name": "턱시도 × 김부각",
+      "source": "record-art/combinations/tuxedo-tide.png",
+      "sourceSHA256": "dfbe9b9a5ff8754d9bd4e1a2420e763fe5f8a6839c9809db200000417afffc36",
+      "sourceBytes": 1859376,
+      "image": "record-art/deploy/tuxedo-tide.webp",
+      "sha256": "157a8577a95a0cd3f25df874e466a015764b25da600642251e43db3c46efd539",
+      "bytes": 637888,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989732,
+        "psnrDb": 45.124633
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-tuxedo-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "3e77c1c36e27c4d7fadd7d82c8bf91de120f2e44d39236ddabd84d6ab7a725f5"
+      }
+    },
+    {
+      "id": "tuxedo-orchard",
+      "catId": "tuxedo",
+      "packageId": "orchard",
+      "name": "턱시도 × 복숭아 링",
+      "source": "record-art/combinations/tuxedo-orchard.png",
+      "sourceSHA256": "bc91be790b0e172f32226dcb7b8e81ef73c94d1a77cfcf4f08ef8006f2625af8",
+      "sourceBytes": 1935528,
+      "image": "record-art/deploy/tuxedo-orchard.webp",
+      "sha256": "a771c0cb08ab5d51fa1974fff36e8c5a94cff8b96fb0a6926e67b2b21216b2a5",
+      "bytes": 659704,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989216,
+        "psnrDb": 44.937548
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-tuxedo-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "305c78e14dab97d279b2dfec8f77b3be90b94bc8103eeca5d3f51ebb958ed10c"
+      }
+    },
+    {
+      "id": "tuxedo-comet",
+      "catId": "tuxedo",
+      "packageId": "comet",
+      "name": "턱시도 × 별 과자",
+      "source": "record-art/combinations/tuxedo-comet.png",
+      "sourceSHA256": "b89d7f90a2ca2e9d1cf5a13c52df16d101edd2c59c4cf77d0638f6a5437708d2",
+      "sourceBytes": 1850590,
+      "image": "record-art/deploy/tuxedo-comet.webp",
+      "sha256": "5e4b1387cc416dcf992ce682f1f5efb811ae0eea9714eb6022a57db048cd7ba5",
+      "bytes": 637028,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989281,
+        "psnrDb": 45.099505
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-tuxedo-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "865fc49fe89b781356eb228f959a996877668b19c39f7624d03e21fb7f2b1049"
+      }
+    },
+    {
+      "id": "tuxedo-lava",
+      "catId": "tuxedo",
+      "packageId": "lava",
+      "name": "턱시도 × 매운 삼각칩",
+      "source": "record-art/combinations/tuxedo-lava.png",
+      "sourceSHA256": "4670391fc8862fc0f9726bf1321c763a543f1a11d125a10828da4528742fc4b9",
+      "sourceBytes": 1842899,
+      "image": "record-art/deploy/tuxedo-lava.webp",
+      "sha256": "f7c094ae95f219218b3df6bb3f8f6f110688b7d286da0dd6c6592c6b7b40a790",
+      "bytes": 636834,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989516,
+        "psnrDb": 45.144069
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-tuxedo-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "f833636c2a4d200be332d01e4730742bd57f6b9dff94fc089daabb78eb598318"
+      }
+    },
+    {
+      "id": "tuxedo-garden",
+      "catId": "tuxedo",
+      "packageId": "garden",
+      "name": "턱시도 × 녹차웨하스",
+      "source": "record-art/combinations/tuxedo-garden.png",
+      "sourceSHA256": "a3f0079c37d9001cc39d0734bb0126a319548d643a86c36a0c9c8e9314ba30aa",
+      "sourceBytes": 1847200,
+      "image": "record-art/deploy/tuxedo-garden.webp",
+      "sha256": "2722471c9e0c7240a77c8ef84bc9220f4d4e0f86b828e89e003de0fcf4592ff7",
+      "bytes": 633140,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990138,
+        "psnrDb": 45.107389
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-tuxedo-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "fd5707610761dcc7b0ef87b8f821c465c3b48052dbcc08e575a0e1f29f44be17"
+      }
+    },
+    {
+      "id": "tuxedo-circus",
+      "catId": "tuxedo",
+      "packageId": "circus",
+      "name": "턱시도 × 캐러멜 팝콘",
+      "source": "record-art/combinations/tuxedo-circus.png",
+      "sourceSHA256": "d7c2f0a94ee2964c483d10ac8386f16ecc9e9dceaa5e94e5f5d8771d18351b7c",
+      "sourceBytes": 1864437,
+      "image": "record-art/deploy/tuxedo-circus.webp",
+      "sha256": "53b1e82e385d4d2bbe644bfcbbe79f49dcebce10ea723b1e77681e6ba0aa893b",
+      "bytes": 641546,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989381,
+        "psnrDb": 45.02299
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-tuxedo-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "28cbfa136adf9d6eabb830b92ea7055700d4c445470e15a50f643301f77e871d"
+      }
+    },
+    {
+      "id": "tuxedo-pearl",
+      "catId": "tuxedo",
+      "packageId": "pearl",
+      "name": "턱시도 × 흑임자 과자",
+      "source": "record-art/combinations/tuxedo-pearl.png",
+      "sourceSHA256": "56c0b590690647259beaa4e9c1a812948bc28f414dce01572509aff6ce1a30d5",
+      "sourceBytes": 1881479,
+      "image": "record-art/deploy/tuxedo-pearl.webp",
+      "sha256": "f18837a7be682ce34cfc0d672f764e9391305aa17e38369176d94c842c7ea608",
+      "bytes": 640342,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988991,
+        "psnrDb": 45.065827
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-tuxedo-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "3244571c33421ee279b818c07b48808a6d31795d0d073c824acc59d89f3433e6"
+      }
+    },
+    {
+      "id": "tuxedo-crown",
+      "catId": "tuxedo",
+      "packageId": "crown",
+      "name": "턱시도 × 왕관 과자",
+      "source": "record-art/combinations/tuxedo-crown.png",
+      "sourceSHA256": "4783e99b734f8a25796acb4555bcf0ed78c800fbff42c40b454db50a86214a8f",
+      "sourceBytes": 1874442,
+      "image": "record-art/deploy/tuxedo-crown.webp",
+      "sha256": "212535abff493921bf841f9605f2bfdd836fecc26638c1303db7a1faf29e26ff",
+      "bytes": 641738,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989173,
+        "psnrDb": 44.93964
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-tuxedo-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "6022ec2ed86509d8fac73c835eb0746480a206dee8f7f5e20ad93b58f5596155"
+      }
+    },
+    {
+      "id": "calico-potato",
+      "catId": "calico",
+      "packageId": "potato",
+      "name": "삼색이 × 감자칩",
+      "source": "record-art/combinations/calico-potato.png",
+      "sourceSHA256": "915d69a6a61e239ba1aeff2e4dc73d4d26906df33f4f56e35dc9ff40b85d3826",
+      "sourceBytes": 1825494,
+      "image": "record-art/deploy/calico-potato.webp",
+      "sha256": "798fc3e7779bf9b9c811555ae44c89c6b013e4ae09e51328fe71700add4b3f3a",
+      "bytes": 636422,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989676,
+        "psnrDb": 45.26399
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-calico-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "3ebd91fa750d797ea447f4b3fbabbfac8c7630ed70ff950105aa8ba21307afe3"
+      }
+    },
+    {
+      "id": "calico-cookie",
+      "catId": "calico",
+      "packageId": "cookie",
+      "name": "삼색이 × 초코쿠키",
+      "source": "record-art/combinations/calico-cookie.png",
+      "sourceSHA256": "a669ac0c30d0f0a7445418cb142a52daa0a167bf0bafcf0dccb928666d62e55f",
+      "sourceBytes": 1814577,
+      "image": "record-art/deploy/calico-cookie.webp",
+      "sha256": "c7a935efc09eac893056751e4eed63c524ab0fdb55639aa4d3ff3726e999ada2",
+      "bytes": 630848,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989419,
+        "psnrDb": 45.228735
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-calico-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "ece4fac1e4fc6d87fbcc0109d70a9e33db3e6a4b397836d025b395d5bad6e97b"
+      }
+    },
+    {
+      "id": "calico-puff",
+      "catId": "calico",
+      "packageId": "puff",
+      "name": "삼색이 × 옥수수콘",
+      "source": "record-art/combinations/calico-puff.png",
+      "sourceSHA256": "18386a05b7362446e548cfc2bfcdb6bd2a226a94d1e2cbcd358c22da83ac9543",
+      "sourceBytes": 1834640,
+      "image": "record-art/deploy/calico-puff.webp",
+      "sha256": "a9ecfc56915678f66837ebbc9a6f66b83563359adf0109688ead83eaba3ca92d",
+      "bytes": 636140,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989585,
+        "psnrDb": 45.234931
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-calico-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "40dfad44d5c2535ad8a383792af89e4333f3a1a19a42b3041d5a05e0c09aeb65"
+      }
+    },
+    {
+      "id": "calico-tide",
+      "catId": "calico",
+      "packageId": "tide",
+      "name": "삼색이 × 김부각",
+      "source": "record-art/combinations/calico-tide.png",
+      "sourceSHA256": "3693621a609b8f3e49beecb88794bebb1d23cf16773722c70dc7a2d931d20401",
+      "sourceBytes": 1862344,
+      "image": "record-art/deploy/calico-tide.webp",
+      "sha256": "8b4bb96ce460837b18d6f88ceb201a036c757c52a6397cc864725886a628e6c7",
+      "bytes": 637262,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989602,
+        "psnrDb": 45.091964
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-calico-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "35d587a3d439234ce5efd5841082fb2850435044ff3afa019d2867d9e6b0a42f"
+      }
+    },
+    {
+      "id": "calico-orchard",
+      "catId": "calico",
+      "packageId": "orchard",
+      "name": "삼색이 × 복숭아 링",
+      "source": "record-art/combinations/calico-orchard.png",
+      "sourceSHA256": "65f527e1e0802e4692669826aae6488666f24fa6fecfabd01a6835444082c9ae",
+      "sourceBytes": 1885182,
+      "image": "record-art/deploy/calico-orchard.webp",
+      "sha256": "2d1f338a6b5b1c39cc37e31c52602ef1162e1f608c0b5476e022aa584a48af9d",
+      "bytes": 643088,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989345,
+        "psnrDb": 45.046552
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-calico-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "4dbbba394eb7e5495bf96e41ebf04cf6ea872c4dcdff287272b7a2ee81ead025"
+      }
+    },
+    {
+      "id": "calico-comet",
+      "catId": "calico",
+      "packageId": "comet",
+      "name": "삼색이 × 별 과자",
+      "source": "record-art/combinations/calico-comet.png",
+      "sourceSHA256": "75bb14d33589bcd49d230daa5c4cf1e439ceffb920456e0ae5de204123bac4fb",
+      "sourceBytes": 1864942,
+      "image": "record-art/deploy/calico-comet.webp",
+      "sha256": "b3f6ea3c3ebcebf8cfedf411858405aa126cf980767e6e00fed8e1c6a98b8a6e",
+      "bytes": 644182,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989136,
+        "psnrDb": 45.018901
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-calico-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "ca092667a610d0e27f5becd5b1942c2c33553e935ee2b5e6a57bdb2750b16ad6"
+      }
+    },
+    {
+      "id": "calico-lava",
+      "catId": "calico",
+      "packageId": "lava",
+      "name": "삼색이 × 매운 삼각칩",
+      "source": "record-art/combinations/calico-lava.png",
+      "sourceSHA256": "39952c91ee38d1baa61327e0739528a8c52f629a668eca4319f35937270d5657",
+      "sourceBytes": 1892587,
+      "image": "record-art/deploy/calico-lava.webp",
+      "sha256": "11fd18f4821160feb8c39c4dd4be0abe404543e62fc15798d01e23aab0eeb5b9",
+      "bytes": 652388,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988094,
+        "psnrDb": 44.952841
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-calico-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "872f607554ae1cc32cdb24301d7e0bbba8179dd2bc94f83d97141cf240cfbe83"
+      }
+    },
+    {
+      "id": "calico-garden",
+      "catId": "calico",
+      "packageId": "garden",
+      "name": "삼색이 × 녹차웨하스",
+      "source": "record-art/combinations/calico-garden.png",
+      "sourceSHA256": "3148fcec59908a6f6ed71594cdd3b792135248fb386ca84fb874bb34b2c04b3d",
+      "sourceBytes": 1854377,
+      "image": "record-art/deploy/calico-garden.webp",
+      "sha256": "4bea45317cbcd6721dfea94d2f2b7134a8513dfc8a7bf98ebf97c3ff656e834a",
+      "bytes": 641654,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990214,
+        "psnrDb": 45.152469
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-calico-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "e9d0e108cbe719daf9d08d0f43dd0fa860c2d1fd094e1ff5f5db3a91d4a7b784"
+      }
+    },
+    {
+      "id": "calico-circus",
+      "catId": "calico",
+      "packageId": "circus",
+      "name": "삼색이 × 캐러멜 팝콘",
+      "source": "record-art/combinations/calico-circus.png",
+      "sourceSHA256": "312d2c05aa97204e9efb8d0db8d685f56fd3ce27bfca5c62cb9573bf5c33987c",
+      "sourceBytes": 1867271,
+      "image": "record-art/deploy/calico-circus.webp",
+      "sha256": "be79aeacc60b45f7f41ebad11ac003d62126d00354ca14b2f7d82bfbfbc95675",
+      "bytes": 646280,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989569,
+        "psnrDb": 45.096292
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-calico-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "a6421413c2d7edaebfb6ccfe8eabe5dd098ed15a4e229dee91da376e03368deb"
+      }
+    },
+    {
+      "id": "calico-pearl",
+      "catId": "calico",
+      "packageId": "pearl",
+      "name": "삼색이 × 흑임자 과자",
+      "source": "record-art/combinations/calico-pearl.png",
+      "sourceSHA256": "3b22e5b5aa5effcb96b6e6267a08f2457bd2b4657cabed441afab4e14c3bba30",
+      "sourceBytes": 1902499,
+      "image": "record-art/deploy/calico-pearl.webp",
+      "sha256": "700214f30b3b2b0bc7ec1bbc325fa0104895baabd3d2d00496f7dc8065cd8207",
+      "bytes": 633198,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989295,
+        "psnrDb": 45.070404
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-calico-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "b5b56fff110cb0bd82a99f596677a84738e9d0cd1bdd06fd288e29b7f370ca1d"
+      }
+    },
+    {
+      "id": "calico-crown",
+      "catId": "calico",
+      "packageId": "crown",
+      "name": "삼색이 × 왕관 과자",
+      "source": "record-art/combinations/calico-crown.png",
+      "sourceSHA256": "f8b1f19eab2c877829aeea2415501c2ef5b5dee14a26bba8afda7170e80b2a83",
+      "sourceBytes": 1858954,
+      "image": "record-art/deploy/calico-crown.webp",
+      "sha256": "8e599dbb69843b8583404f3460486ba4c2a5f917621c0d0660733a55c88774c9",
+      "bytes": 646388,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989428,
+        "psnrDb": 45.13554
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-calico-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "47d08785665a7694e17d35b5a70214e0e8bf5666d3eebffadc71f111cbef9be9"
+      }
+    },
+    {
+      "id": "white-potato",
+      "catId": "white",
+      "packageId": "potato",
+      "name": "흰둥이 × 감자칩",
+      "source": "record-art/combinations/white-potato.png",
+      "sourceSHA256": "c782a298ce1e120c640cd978b97b8eb47148efd5ddce2336ac46132075242158",
+      "sourceBytes": 1906450,
+      "image": "record-art/deploy/white-potato.webp",
+      "sha256": "beb2ad0502091d89c9e4dd56e78eeaf72085ccd91fa7470934cac5a6e9f681bd",
+      "bytes": 649300,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989334,
+        "psnrDb": 44.985984
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-white-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "edaea1e16a7cabd50e97c9d797ab11b0416532b39aa9b2a7bed4cadd1b9ad35a"
+      }
+    },
+    {
+      "id": "white-cookie",
+      "catId": "white",
+      "packageId": "cookie",
+      "name": "흰둥이 × 초코쿠키",
+      "source": "record-art/combinations/white-cookie.png",
+      "sourceSHA256": "2ac9e7a48eb0914996de5f09e2dba214532c99f9a873f11790c109ba38adcc9f",
+      "sourceBytes": 1870474,
+      "image": "record-art/deploy/white-cookie.webp",
+      "sha256": "642ea8aec7eae232b3ec05ef1ca796340df4767e1788466fbe7c620b5ea81d58",
+      "bytes": 634988,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990525,
+        "psnrDb": 45.003571
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-white-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "75dabf43fd3a79fef864d657172bf5829ee52fc4c7cad413cac0baa98a2472e7"
+      }
+    },
+    {
+      "id": "white-puff",
+      "catId": "white",
+      "packageId": "puff",
+      "name": "흰둥이 × 옥수수콘",
+      "source": "record-art/combinations/white-puff.png",
+      "sourceSHA256": "82fd68b59cfe2220f3ebe15211b6bca905ac99365c00b51ed61552baf8917a6d",
+      "sourceBytes": 1853266,
+      "image": "record-art/deploy/white-puff.webp",
+      "sha256": "c054cc229331de6db52777950ee91a3b257089fb0c54aa23d18e1a879b10087f",
+      "bytes": 631270,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989022,
+        "psnrDb": 45.039981
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-white-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "36f7a4ba29db206d77375be4c9c0a9d16b0390a7b569e17db4adae6092234d0f"
+      }
+    },
+    {
+      "id": "white-tide",
+      "catId": "white",
+      "packageId": "tide",
+      "name": "흰둥이 × 김부각",
+      "source": "record-art/combinations/white-tide.png",
+      "sourceSHA256": "8052f911916f04b7d04f9a3e4bc79c848158611ac0a235e93ef74ce0b754e2c8",
+      "sourceBytes": 1945746,
+      "image": "record-art/deploy/white-tide.webp",
+      "sha256": "be42628cc8aff60fbb3873ee7f062556ff459f9e9139d3e99441304c22fa8782",
+      "bytes": 646244,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989123,
+        "psnrDb": 44.782622
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-white-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "003029db9cda70e1bfc63ac2cd367f87822e14913db8e22295270d20278653b6"
+      }
+    },
+    {
+      "id": "white-orchard",
+      "catId": "white",
+      "packageId": "orchard",
+      "name": "흰둥이 × 복숭아 링",
+      "source": "record-art/combinations/white-orchard.png",
+      "sourceSHA256": "c6841c1d6eeebb448301a8eb423773f015d62834f5fd62271d47d1d917e26ff0",
+      "sourceBytes": 1902980,
+      "image": "record-art/deploy/white-orchard.webp",
+      "sha256": "855238b14a79634ec58b18194109d6438fdaf03cf2d1a49e9444a371fc937457",
+      "bytes": 643090,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989796,
+        "psnrDb": 44.953384
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-white-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "27b625a2924bb9eb5c9c452c849b1079cc1905f43397b10636a2bc39807d9130"
+      }
+    },
+    {
+      "id": "white-comet",
+      "catId": "white",
+      "packageId": "comet",
+      "name": "흰둥이 × 별 과자",
+      "source": "record-art/combinations/white-comet.png",
+      "sourceSHA256": "1432aac24ff9c859e78376d797d4c75d542d7e83f2cee18b264e89c2e71275f0",
+      "sourceBytes": 1893684,
+      "image": "record-art/deploy/white-comet.webp",
+      "sha256": "baf6dd960759f2084838a6f9bf720da3ab768475457611dffe42e34c5e713e77",
+      "bytes": 644206,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989496,
+        "psnrDb": 44.9294
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-white-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "952e9ea97c81b3733018ad3b8faffdf9caf5379c506e9efa3efb35700ab933c7"
+      }
+    },
+    {
+      "id": "white-lava",
+      "catId": "white",
+      "packageId": "lava",
+      "name": "흰둥이 × 매운 삼각칩",
+      "source": "record-art/combinations/white-lava.png",
+      "sourceSHA256": "6a7931235d75a3bb8bbf486b6ec9e3d8e940b6ad3c3ef74495e875be08138118",
+      "sourceBytes": 1912629,
+      "image": "record-art/deploy/white-lava.webp",
+      "sha256": "9ac78be621e50a627b8b40e752ed8ac1603d1833a1e38f1e2d5b76defcb7857e",
+      "bytes": 646660,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989416,
+        "psnrDb": 44.878912
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-white-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "abed2ae1270f261bd6fdc25c342742678aaaa9a3c4da4b86f60af1c610f44001"
+      }
+    },
+    {
+      "id": "white-garden",
+      "catId": "white",
+      "packageId": "garden",
+      "name": "흰둥이 × 녹차웨하스",
+      "source": "record-art/combinations/white-garden.png",
+      "sourceSHA256": "d5f1f3f15f7d1fb84b054d62507705de95849e66d6bf05d9e1be1136a4ded0db",
+      "sourceBytes": 1913439,
+      "image": "record-art/deploy/white-garden.webp",
+      "sha256": "bf5af8fa865810e0978c92ccbeba459148d3fda20e55b4103e9b77caa3251f3a",
+      "bytes": 646284,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989926,
+        "psnrDb": 44.901312
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-white-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "3523a87dec1d0044ae939069d5857d416fc71d880c8e7f8c68a831dd6081e3ea"
+      }
+    },
+    {
+      "id": "white-circus",
+      "catId": "white",
+      "packageId": "circus",
+      "name": "흰둥이 × 캐러멜 팝콘",
+      "source": "record-art/combinations/white-circus.png",
+      "sourceSHA256": "03a2fd2e0771eb2365070d4c8bb828b325d1fae60e956f167f4beb0e9abccbb9",
+      "sourceBytes": 1969458,
+      "image": "record-art/deploy/white-circus.webp",
+      "sha256": "652cf78893f3a06d25efd1f659d167af654cb61eb8d4263e9dfbb5b9cde493f3",
+      "bytes": 674430,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988864,
+        "psnrDb": 44.712239
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-white-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "127c34f44612f21c2e3d4bc17a00ff2863572666d619d26c7579a817db6453f3"
+      }
+    },
+    {
+      "id": "white-pearl",
+      "catId": "white",
+      "packageId": "pearl",
+      "name": "흰둥이 × 흑임자 과자",
+      "source": "record-art/combinations/white-pearl.png",
+      "sourceSHA256": "55ecde90c40e22519cffec3ca5eeada14bfd8998257ff0d4646ce1ea4c30f287",
+      "sourceBytes": 1953468,
+      "image": "record-art/deploy/white-pearl.webp",
+      "sha256": "144a0081d36f8e6b1e1652217e9b83b9bd74cf68c5d4af95eec5874dbae116e3",
+      "bytes": 654766,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989834,
+        "psnrDb": 44.772086
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-white-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "7635e5da685409f9e23da0bf7eeccccde21e826ccf524a5b93a7028cfde12485"
+      }
+    },
+    {
+      "id": "white-crown",
+      "catId": "white",
+      "packageId": "crown",
+      "name": "흰둥이 × 왕관 과자",
+      "source": "record-art/combinations/white-crown.png",
+      "sourceSHA256": "b1f978e06bf5ce1591a166cbdf27c48c9b2c9499160493db60c10d68c1a252ec",
+      "sourceBytes": 1968026,
+      "image": "record-art/deploy/white-crown.webp",
+      "sha256": "29f8c2254f7e2c4b6ae3cae6798d87bd4df23cc72933b306b206ff452188b343",
+      "bytes": 676574,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989426,
+        "psnrDb": 44.771042
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-white-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "c839d273ab122b5253867fd3d1ab9ee1d34a71676d38e3799ad3651c7d74ca07"
+      }
+    },
+    {
+      "id": "boss-potato",
+      "catId": "boss",
+      "packageId": "potato",
+      "name": "회장님 × 감자칩",
+      "source": "record-art/combinations/boss-potato.png",
+      "sourceSHA256": "635da40ee601eceff41e51f80516fbd9596b70192cc1b6ecf11294c26091889a",
+      "sourceBytes": 1963376,
+      "image": "record-art/deploy/boss-potato.webp",
+      "sha256": "dc4fdfe505c69e9310c743950c8e9969e01ef4fb74b118e211a46122bc1db97c",
+      "bytes": 635692,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990019,
+        "psnrDb": 44.601048
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-boss-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "a906fc3470c81351e7059d32f6adaa7548f81343cc61cfb500da7ec0f4b56501"
+      }
+    },
+    {
+      "id": "boss-cookie",
+      "catId": "boss",
+      "packageId": "cookie",
+      "name": "회장님 × 초코쿠키",
+      "source": "record-art/combinations/boss-cookie.png",
+      "sourceSHA256": "ebd2569d05feb5ae8f6f4e9796185e9c553b52f00a23b1f75bdf9a888bfc8eb0",
+      "sourceBytes": 1951054,
+      "image": "record-art/deploy/boss-cookie.webp",
+      "sha256": "20b613c7da305b9653649c84b9d1839d348f8d412ae5ce022382056f3944d626",
+      "bytes": 632800,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990251,
+        "psnrDb": 44.602981
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-boss-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "0d3df3946c08a47be64d822831a424f2f00c811317a34640c835329afa3f369e"
+      }
+    },
+    {
+      "id": "boss-puff",
+      "catId": "boss",
+      "packageId": "puff",
+      "name": "회장님 × 옥수수콘",
+      "source": "record-art/combinations/boss-puff.png",
+      "sourceSHA256": "a9968ac4a97417bbd39941df758a8fb280d2b767e1d4b721f2d2ee07b70a103a",
+      "sourceBytes": 1953417,
+      "image": "record-art/deploy/boss-puff.webp",
+      "sha256": "08298fc0353c1c38c64cf42796abd67cde2a6698d8f5950a1f9d3dc4ef983256",
+      "bytes": 635032,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990314,
+        "psnrDb": 44.612992
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-boss-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "a0c28f1c77915100fd034b1876e07ade17836ed4ef484c2605f868b69b82df74"
+      }
+    },
+    {
+      "id": "boss-tide",
+      "catId": "boss",
+      "packageId": "tide",
+      "name": "회장님 × 김부각",
+      "source": "record-art/combinations/boss-tide.png",
+      "sourceSHA256": "f052360be12ccd3d54d8f00ff8e3b0097e43161943b9fe9373ace721f98f3e99",
+      "sourceBytes": 2002486,
+      "image": "record-art/deploy/boss-tide.webp",
+      "sha256": "e2ded127e68d961528ba81d4ef5a08af831a059d84fa3ee86ddde69fdc5256df",
+      "bytes": 641766,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989752,
+        "psnrDb": 44.417778
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-boss-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "0cd51e4352869c48245526fe58df5fcd801bf1fadd1381cd6e48ba5be446c065"
+      }
+    },
+    {
+      "id": "boss-orchard",
+      "catId": "boss",
+      "packageId": "orchard",
+      "name": "회장님 × 복숭아 링",
+      "source": "record-art/combinations/boss-orchard.png",
+      "sourceSHA256": "ef3c01c336e95e8cbcb2caaa003c80a9c83d27330e43f95813e7cd26b2a59d41",
+      "sourceBytes": 2000863,
+      "image": "record-art/deploy/boss-orchard.webp",
+      "sha256": "3fbf9b3128237b377d585ed1cc18daa738646594d8ff6042435abb56b4a2669b",
+      "bytes": 642780,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990131,
+        "psnrDb": 44.505151
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-boss-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "cfe1ee2723ed8bad52367d8877e2e636bcc1a0670d2d8b3c43e2d9999f97ca2c"
+      }
+    },
+    {
+      "id": "boss-comet",
+      "catId": "boss",
+      "packageId": "comet",
+      "name": "회장님 × 별 과자",
+      "source": "record-art/combinations/boss-comet.png",
+      "sourceSHA256": "184a6b1b67d4fd3c285001daa56a30d60e281bc7b587a26b6b65208332859c18",
+      "sourceBytes": 1967973,
+      "image": "record-art/deploy/boss-comet.webp",
+      "sha256": "cae93f51e9efb418cc619e5d60a647f081be41403cd72bd670e095500f3c2dac",
+      "bytes": 643634,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989893,
+        "psnrDb": 44.556548
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-boss-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "de8bed69093f1535e99b1fadb9c1c9b6a4be8009a7dc1a54b65fa8bfbe9a74f2"
+      }
+    },
+    {
+      "id": "boss-lava",
+      "catId": "boss",
+      "packageId": "lava",
+      "name": "회장님 × 매운 삼각칩",
+      "source": "record-art/combinations/boss-lava.png",
+      "sourceSHA256": "4a58821a7381dd00465beeb196daa6f7826d50413c085fd7a46193722a6baeb8",
+      "sourceBytes": 1954174,
+      "image": "record-art/deploy/boss-lava.webp",
+      "sha256": "c997bf60e7698cfe80d0c77877a69a393e73ae2b6d26a94efe4d26e14020a55b",
+      "bytes": 638952,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990076,
+        "psnrDb": 44.624331
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-boss-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "71198858e9ec988625645df671e10d605a3d3aefb3cc52d3a781a72859575977"
+      }
+    },
+    {
+      "id": "boss-garden",
+      "catId": "boss",
+      "packageId": "garden",
+      "name": "회장님 × 녹차웨하스",
+      "source": "record-art/combinations/boss-garden.png",
+      "sourceSHA256": "330dc73ebdb99dc404e7441283be6f1125f0b6a01b6eba34c6c22a272aa004e4",
+      "sourceBytes": 1984713,
+      "image": "record-art/deploy/boss-garden.webp",
+      "sha256": "eb721371cc1a331ab63a9d20ac4635ee8a7a54a103586faffd2b05f19ed98138",
+      "bytes": 642278,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990379,
+        "psnrDb": 44.554143
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-boss-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "79fda1c365ebac71db1e794166f59daa35f73395602e519400c335225853a1b0"
+      }
+    },
+    {
+      "id": "boss-circus",
+      "catId": "boss",
+      "packageId": "circus",
+      "name": "회장님 × 캐러멜 팝콘",
+      "source": "record-art/combinations/boss-circus.png",
+      "sourceSHA256": "d876ec36bc461c9ec2d0ff036f8ba8eb19bc96ac0c62066f2ba80fa6c0e4f398",
+      "sourceBytes": 2004513,
+      "image": "record-art/deploy/boss-circus.webp",
+      "sha256": "838baa977e072b07b85fcde67406524dd498bc8b14c44f9c04e8c7cf273d2044",
+      "bytes": 649526,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989204,
+        "psnrDb": 44.431092
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-boss-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "98d231a04c562461bba8e8e80778b21cf1dbfa0a80b2ae434205392a9739c641"
+      }
+    },
+    {
+      "id": "boss-pearl",
+      "catId": "boss",
+      "packageId": "pearl",
+      "name": "회장님 × 흑임자 과자",
+      "source": "record-art/combinations/boss-pearl.png",
+      "sourceSHA256": "4323167fd93ddeeb5d27e0670a189793b852fce44e2de1b8b9ec1b93661587b7",
+      "sourceBytes": 1985175,
+      "image": "record-art/deploy/boss-pearl.webp",
+      "sha256": "dd50672ff8f0642b4f631fd5161ab941fdb97085ac1b7222645456f493b46174",
+      "bytes": 632810,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990012,
+        "psnrDb": 44.467965
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-boss-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "3e96ab869da97810318cd0ace099717b0160ddd3cc48379b04aba40d890870ac"
+      }
+    },
+    {
+      "id": "boss-crown",
+      "catId": "boss",
+      "packageId": "crown",
+      "name": "회장님 × 왕관 과자",
+      "source": "record-art/combinations/boss-crown.png",
+      "sourceSHA256": "65ad99bc6992e9d0e8e0115b8d823b6bb2236b1e837cd529807edf7a967b223e",
+      "sourceBytes": 1973298,
+      "image": "record-art/deploy/boss-crown.webp",
+      "sha256": "e8e4a1d56ca16f98f93cd75f9bbb7f47647991460ce00a0988f2c6ba90b1c9a3",
+      "bytes": 645914,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989895,
+        "psnrDb": 44.526438
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-boss-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "d09f3ebaac43d2c0e68de526133bc6a1bfce1058a91f000cc8e182d38d1137ee"
+      }
+    },
+    {
+      "id": "siamese-potato",
+      "catId": "siamese",
+      "packageId": "potato",
+      "name": "샴이 × 감자칩",
+      "source": "record-art/combinations/siamese-potato.png",
+      "sourceSHA256": "c9ee92cc60657287b2ed18b5e1212f1602ce1fe3abc921c01d3e30ec7d168850",
+      "sourceBytes": 1862167,
+      "image": "record-art/deploy/siamese-potato.webp",
+      "sha256": "945b5e52d57669b661cea23371c92de1127b56ed7b9bf327f10d59ab1ecaed42",
+      "bytes": 636994,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989052,
+        "psnrDb": 45.017026
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-siamese-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "ba43d740867ea1e9f69525f503e8b6cafe0874295c7b83a681675fb06cff8707"
+      }
+    },
+    {
+      "id": "siamese-cookie",
+      "catId": "siamese",
+      "packageId": "cookie",
+      "name": "샴이 × 초코쿠키",
+      "source": "record-art/combinations/siamese-cookie.png",
+      "sourceSHA256": "62c65d2ffc598642872ac94eaf5eadda64a24a9dd17372f5e978fb1a810fdebd",
+      "sourceBytes": 1871972,
+      "image": "record-art/deploy/siamese-cookie.webp",
+      "sha256": "ecd3631a5ada4cd1efbebe62b81509128ee885cee7085f6eab946e238c19f214",
+      "bytes": 639174,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989014,
+        "psnrDb": 44.99577
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-siamese-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "29909ea0948fc7f6e9fd0f5db97400b08ca19c9dedc5b1e7cd1df26dad55d381"
+      }
+    },
+    {
+      "id": "siamese-puff",
+      "catId": "siamese",
+      "packageId": "puff",
+      "name": "샴이 × 옥수수콘",
+      "source": "record-art/combinations/siamese-puff.png",
+      "sourceSHA256": "2c299ccb60efccdfb33e72d227123aa178426850a150fb9a7adbf976e3f53b12",
+      "sourceBytes": 1856517,
+      "image": "record-art/deploy/siamese-puff.webp",
+      "sha256": "654c1be365add34942803737996bc2ce394b40cdb6356c7a46a36caf0f182f17",
+      "bytes": 638078,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988886,
+        "psnrDb": 45.031664
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-siamese-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "510666af43d75ab952056b9cad30eb4e2b2c7210be156c62af3efee0f41ba618"
+      }
+    },
+    {
+      "id": "siamese-tide",
+      "catId": "siamese",
+      "packageId": "tide",
+      "name": "샴이 × 김부각",
+      "source": "record-art/combinations/siamese-tide.png",
+      "sourceSHA256": "6f6b832a2a663da576ad74c3b8e1052d883a8246f98a58f3326b386cc9c5cd8a",
+      "sourceBytes": 1872960,
+      "image": "record-art/deploy/siamese-tide.webp",
+      "sha256": "f32a47aee23eb5afac9fc4eb674728e4663388f324cf9facac39366572500111",
+      "bytes": 637988,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989613,
+        "psnrDb": 45.017988
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-siamese-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "1d480fd0c49aa45b97b92814ba458d7cd5e7ecdb2973437d434b2e3790fc179e"
+      }
+    },
+    {
+      "id": "siamese-orchard",
+      "catId": "siamese",
+      "packageId": "orchard",
+      "name": "샴이 × 복숭아 링",
+      "source": "record-art/combinations/siamese-orchard.png",
+      "sourceSHA256": "5d406a28855dace91c04907c481327e8588c7b515dcca8be77a49f11c44df439",
+      "sourceBytes": 1895921,
+      "image": "record-art/deploy/siamese-orchard.webp",
+      "sha256": "2896a759324af1df4c7f211de0961aeef3d79923601abafb5a5097af8177ab29",
+      "bytes": 641388,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989071,
+        "psnrDb": 44.90334
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-siamese-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "e5bf0e2eed2e5db9aec05b76b17bda546ea8c7f450863200bc157db9431fb304"
+      }
+    },
+    {
+      "id": "siamese-comet",
+      "catId": "siamese",
+      "packageId": "comet",
+      "name": "샴이 × 별 과자",
+      "source": "record-art/combinations/siamese-comet.png",
+      "sourceSHA256": "d5d7d470097cd7d8f392f87ff47e94dd44bf551c5295b17f55e0b4edc9904eed",
+      "sourceBytes": 1855834,
+      "image": "record-art/deploy/siamese-comet.webp",
+      "sha256": "7c74ee27cbd400fd76aaded70522e92e7e7153cc92522f821ce5a59ecd36c158",
+      "bytes": 635620,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988768,
+        "psnrDb": 44.999834
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-siamese-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "c5eecd10413df621881b245acfef844b28ed2777d00b26b5e384036c62b3fa7c"
+      }
+    },
+    {
+      "id": "siamese-lava",
+      "catId": "siamese",
+      "packageId": "lava",
+      "name": "샴이 × 매운 삼각칩",
+      "source": "record-art/combinations/siamese-lava.png",
+      "sourceSHA256": "b22b2dbd7dc78b334186d20d586aa440a8375f4be8640bdf27a27463c58fc8ff",
+      "sourceBytes": 1867340,
+      "image": "record-art/deploy/siamese-lava.webp",
+      "sha256": "8a79e651f8abd14e02686606778d647dd6364f986fcc922c0f55894ca9564a9c",
+      "bytes": 643832,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988308,
+        "psnrDb": 44.978163
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-siamese-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "c3490ebb52c3893ba4e162456a92e7ac06345243797b5a53e484b4cf1d964dc6"
+      }
+    },
+    {
+      "id": "siamese-garden",
+      "catId": "siamese",
+      "packageId": "garden",
+      "name": "샴이 × 녹차웨하스",
+      "source": "record-art/combinations/siamese-garden.png",
+      "sourceSHA256": "3cbf3e7270e4b6247603b21812c9bc906f5ce76272a76780311fa0205b155ed4",
+      "sourceBytes": 1923108,
+      "image": "record-art/deploy/siamese-garden.webp",
+      "sha256": "20f72550e4fbe09e6b058c47f4bf40895ce3129ba6707cf94b8674797612e34a",
+      "bytes": 648064,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988287,
+        "psnrDb": 44.77649
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-siamese-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "0eedfb1cffd7e25b05c91003bf8a7c9289533248d898f3e4c1eb4a1622d25746"
+      }
+    },
+    {
+      "id": "siamese-circus",
+      "catId": "siamese",
+      "packageId": "circus",
+      "name": "샴이 × 캐러멜 팝콘",
+      "source": "record-art/combinations/siamese-circus.png",
+      "sourceSHA256": "369ef5a5badac0bbba060ad15ad3b97d3916f1c587b3568397585709f90f5394",
+      "sourceBytes": 1871355,
+      "image": "record-art/deploy/siamese-circus.webp",
+      "sha256": "ddf07ed1ac00f46feca83e7f070d701514bfe50e9a9ed544254f4213f459e8ff",
+      "bytes": 641036,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989487,
+        "psnrDb": 45.008462
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-siamese-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "bb6cbaa66e0cf843de1d0d5246a58681f3887b2e553ee59a97686321bd831cbb"
+      }
+    },
+    {
+      "id": "siamese-pearl",
+      "catId": "siamese",
+      "packageId": "pearl",
+      "name": "샴이 × 흑임자 과자",
+      "source": "record-art/combinations/siamese-pearl.png",
+      "sourceSHA256": "10796dd3915140d6917a7af9f5be12beceb63b660893a0eeac9026ae6cd3022c",
+      "sourceBytes": 1880802,
+      "image": "record-art/deploy/siamese-pearl.webp",
+      "sha256": "7b4fad4d92224d5535f249822c6fb6ba2e3f2783f6aa6cd73ead035a1cd071ed",
+      "bytes": 638296,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988903,
+        "psnrDb": 44.977382
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-siamese-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "81228bd0a0f3600706cf8db573fd314988035783b3b2a18df5886ae1fd838ddb"
+      }
+    },
+    {
+      "id": "siamese-crown",
+      "catId": "siamese",
+      "packageId": "crown",
+      "name": "샴이 × 왕관 과자",
+      "source": "record-art/combinations/siamese-crown.png",
+      "sourceSHA256": "84f417971ec4b93f106e5241a6f07098737c17ea95a511360aea6496caaaa880",
+      "sourceBytes": 1873209,
+      "image": "record-art/deploy/siamese-crown.webp",
+      "sha256": "c38746e09e6fa65b9732a09681b5d513263877fc326e2b64751c25514c08400c",
+      "bytes": 643856,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988868,
+        "psnrDb": 44.971003
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-siamese-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "32d0968da24610ffe53026de40a13f5d5eb178796709d394b9b69536b75acaa9"
+      }
+    },
+    {
+      "id": "fluffy-potato",
+      "catId": "fluffy",
+      "packageId": "potato",
+      "name": "복실이 × 감자칩",
+      "source": "record-art/combinations/fluffy-potato.png",
+      "sourceSHA256": "1da8ec06d1e5706f87ebd089953cd7fedf2b20000fe039522da2942c16ddd402",
+      "sourceBytes": 1943725,
+      "image": "record-art/deploy/fluffy-potato.webp",
+      "sha256": "2685e296c4bc8f328242017d1d7bc6bc907f53ee3ca8e191a44f281dabd2949d",
+      "bytes": 643546,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989868,
+        "psnrDb": 44.721139
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-fluffy-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "e60ed32b6348fed8fd4dd230003086e87844b96b5971114a7fe8bb00f88f23cd"
+      }
+    },
+    {
+      "id": "fluffy-cookie",
+      "catId": "fluffy",
+      "packageId": "cookie",
+      "name": "복실이 × 초코쿠키",
+      "source": "record-art/combinations/fluffy-cookie.png",
+      "sourceSHA256": "9dad2289ec06233f56757e8807016a2b2cbbd1eba4712edbaed40991e354291d",
+      "sourceBytes": 1968045,
+      "image": "record-art/deploy/fluffy-cookie.webp",
+      "sha256": "f8de9c76206c396e901d800dcbf65386d1195cc2d4dcc31dc85c169cd42bbeb5",
+      "bytes": 648648,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989209,
+        "psnrDb": 44.555739
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-fluffy-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "6c8fc52a5aa05d7ebacb2b0d8f2dd455b5e45f8ca86c6ae43cb0655bd1a67ce6"
+      }
+    },
+    {
+      "id": "fluffy-puff",
+      "catId": "fluffy",
+      "packageId": "puff",
+      "name": "복실이 × 옥수수콘",
+      "source": "record-art/combinations/fluffy-puff.png",
+      "sourceSHA256": "a6b4f7a15f93d1ce91162aa0aabb7ffc9a5e0fc4f7e2237ff98a92d29f6abcc3",
+      "sourceBytes": 1938866,
+      "image": "record-art/deploy/fluffy-puff.webp",
+      "sha256": "35f7af9d36a9c7ce4a11d6b50a288bfd704092f7a667d81139ea91689eef0789",
+      "bytes": 648160,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989559,
+        "psnrDb": 44.72944
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-fluffy-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "5f6b0964a7f3522483849f30012ac885e04c00be6137cea6424808f11de2d04c"
+      }
+    },
+    {
+      "id": "fluffy-tide",
+      "catId": "fluffy",
+      "packageId": "tide",
+      "name": "복실이 × 김부각",
+      "source": "record-art/combinations/fluffy-tide.png",
+      "sourceSHA256": "fc3a0297b8fea4c32a89185b4bb8d6c6bcd0d26b7e563121b619d11c905aa24e",
+      "sourceBytes": 1983117,
+      "image": "record-art/deploy/fluffy-tide.webp",
+      "sha256": "2033bb46cfbc730009fbeb6f3fb7360dffcc46a6fa55ef19f2bbc27f09c467fd",
+      "bytes": 652432,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989909,
+        "psnrDb": 44.608986
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-fluffy-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "0b5d7704ab4423716bda7bd60c62324cb7ac86e960934f979d2fb43a375d58b6"
+      }
+    },
+    {
+      "id": "fluffy-orchard",
+      "catId": "fluffy",
+      "packageId": "orchard",
+      "name": "복실이 × 복숭아 링",
+      "source": "record-art/combinations/fluffy-orchard.png",
+      "sourceSHA256": "ea444370181722eca1a0426672422197ae16fa8b60ea1a62ad068ba2732e34cc",
+      "sourceBytes": 1972298,
+      "image": "record-art/deploy/fluffy-orchard.webp",
+      "sha256": "3a9eedcdbf0a7dfca886a2c357a8cf1017ed10d1f104c2588e2debabfd6c5c1d",
+      "bytes": 648800,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.99001,
+        "psnrDb": 44.664262
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-fluffy-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "96972f2abf4125cb3b5ed0c1414e123715784c8948f905ed2002d1322b484317"
+      }
+    },
+    {
+      "id": "fluffy-comet",
+      "catId": "fluffy",
+      "packageId": "comet",
+      "name": "복실이 × 별 과자",
+      "source": "record-art/combinations/fluffy-comet.png",
+      "sourceSHA256": "677fa11a95349c09d353b207731e91c59d1cf37c8bdbb47229767f828c571d71",
+      "sourceBytes": 1954455,
+      "image": "record-art/deploy/fluffy-comet.webp",
+      "sha256": "34e9b7b5cdbd2cee2f3470b7213e5b85e0a98cd14e72cf5701925c44d5d5550c",
+      "bytes": 652250,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989917,
+        "psnrDb": 44.714697
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-fluffy-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "9870aadb32fb42b103cdf7065961c7295ae3394af61ca774d00ce6b946ae85db"
+      }
+    },
+    {
+      "id": "fluffy-lava",
+      "catId": "fluffy",
+      "packageId": "lava",
+      "name": "복실이 × 매운 삼각칩",
+      "source": "record-art/combinations/fluffy-lava.png",
+      "sourceSHA256": "24ea4b1089a2be6e91608af1516ae8b8b37a431ef2cbe277515b0743b9644ec8",
+      "sourceBytes": 1986769,
+      "image": "record-art/deploy/fluffy-lava.webp",
+      "sha256": "82736ed03b84d95822de222bf9dd90864581ba359c9290e6795122a6cfc3d32d",
+      "bytes": 654662,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989524,
+        "psnrDb": 44.583549
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-fluffy-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "4e9a0dba3868663a0be966a20330816ee4fb44ee253d2393e03792e62a9cfbb5"
+      }
+    },
+    {
+      "id": "fluffy-garden",
+      "catId": "fluffy",
+      "packageId": "garden",
+      "name": "복실이 × 녹차웨하스",
+      "source": "record-art/combinations/fluffy-garden.png",
+      "sourceSHA256": "4fe38b45c4af3af4b9c6bdda86a249f2649641b351b308c34877f99605163d47",
+      "sourceBytes": 1992623,
+      "image": "record-art/deploy/fluffy-garden.webp",
+      "sha256": "a7f4d82c037b816655075089cc01bc78767ddb716f1be2baa84e42ec44c43e12",
+      "bytes": 658544,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990219,
+        "psnrDb": 44.591598
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-fluffy-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "e8b2a72d09be4cafda1fac892ede8af9fbf2f69808c047b0681741a082314bf9"
+      }
+    },
+    {
+      "id": "fluffy-circus",
+      "catId": "fluffy",
+      "packageId": "circus",
+      "name": "복실이 × 캐러멜 팝콘",
+      "source": "record-art/combinations/fluffy-circus.png",
+      "sourceSHA256": "aa95d1554195781a33d3981af80659640063aa9b78ab0f1f44301ac1d2367534",
+      "sourceBytes": 1968631,
+      "image": "record-art/deploy/fluffy-circus.webp",
+      "sha256": "e7944f28944b97cd9a72484414a0eb60a6b3f6eec4229265968c1a2725f69c19",
+      "bytes": 657124,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989973,
+        "psnrDb": 44.634056
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-fluffy-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "4c9cdbf0018bfb772c4609af6678e55aa4ce50e9a7dd6f88e131150d260abbdb"
+      }
+    },
+    {
+      "id": "fluffy-pearl",
+      "catId": "fluffy",
+      "packageId": "pearl",
+      "name": "복실이 × 흑임자 과자",
+      "source": "record-art/combinations/fluffy-pearl.png",
+      "sourceSHA256": "694f98fa604a822d19fbf03f51689b451174319db6036e078b463497d3d84716",
+      "sourceBytes": 1973380,
+      "image": "record-art/deploy/fluffy-pearl.webp",
+      "sha256": "d7f7c4b9db48fc910cb66cf04e276c67970f02574eef54d62c23153bbdc3fb82",
+      "bytes": 644652,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989853,
+        "psnrDb": 44.661911
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-fluffy-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "25b287018e7b43fd0d46b3353e1171cbfe8ed4d24d3491c0a749e724a77bff49"
+      }
+    },
+    {
+      "id": "fluffy-crown",
+      "catId": "fluffy",
+      "packageId": "crown",
+      "name": "복실이 × 왕관 과자",
+      "source": "record-art/combinations/fluffy-crown.png",
+      "sourceSHA256": "ceef7a13892921097b66b0c9a244183ae68e32800f376675651ef8f914896134",
+      "sourceBytes": 1966966,
+      "image": "record-art/deploy/fluffy-crown.webp",
+      "sha256": "4882b7a3ce8a940b532370e1860196353f249c7a85cff6155c90c62a33f88494",
+      "bytes": 654502,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.98979,
+        "psnrDb": 44.619436
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-fluffy-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "db29b9f844a0cd5f1d35bb6b912c92e0481402823d1e01815618e1b58f4f6c9b"
+      }
+    },
+    {
+      "id": "spots-potato",
+      "catId": "spots",
+      "packageId": "potato",
+      "name": "점박이 × 감자칩",
+      "source": "record-art/combinations/spots-potato.png",
+      "sourceSHA256": "7f573c139fa87b2502a37b04e7dda027884917ca698cc48f212ffb4d20966adf",
+      "sourceBytes": 1895124,
+      "image": "record-art/deploy/spots-potato.webp",
+      "sha256": "e8f654b61cf6887b302ece4100d9f83d1a00a2f2165af6bf066bb27d3ee3005a",
+      "bytes": 651012,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.98935,
+        "psnrDb": 45.002581
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-spots-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "450d4145a92da53a9c85581961c6c2bb473fd7b8a0bc7a0c498794b2e442e7a2"
+      }
+    },
+    {
+      "id": "spots-cookie",
+      "catId": "spots",
+      "packageId": "cookie",
+      "name": "점박이 × 초코쿠키",
+      "source": "record-art/combinations/spots-cookie.png",
+      "sourceSHA256": "5a3caa56052dfad46ba758acf343c230088781c9a15a07a8beadad4966069a82",
+      "sourceBytes": 1855453,
+      "image": "record-art/deploy/spots-cookie.webp",
+      "sha256": "f96ef532042039d7de6f7bf37115bf8c7468fd2572092b1848d5cab8cfaf27dc",
+      "bytes": 633536,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989414,
+        "psnrDb": 45.021854
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-spots-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "f0569c779e9061c4a432470f30e7428afec15aec0103bdaf8861690e0c5c95b7"
+      }
+    },
+    {
+      "id": "spots-puff",
+      "catId": "spots",
+      "packageId": "puff",
+      "name": "점박이 × 옥수수콘",
+      "source": "record-art/combinations/spots-puff.png",
+      "sourceSHA256": "5224f5055e74d28abcb7e2fd3e2b3d40ca8d5e5dc56309eb2c86e3701fe1c01a",
+      "sourceBytes": 1852850,
+      "image": "record-art/deploy/spots-puff.webp",
+      "sha256": "58555a93b7fbf31e7a020315ce6d63901c7cca0ba26feb0f68cb578866958a9f",
+      "bytes": 630384,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988648,
+        "psnrDb": 44.956882
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-spots-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "5e7ad5b0a2f8c71c3ef1ea0ec87472ead88a4505f536736391ffc3703cc2a2a5"
+      }
+    },
+    {
+      "id": "spots-tide",
+      "catId": "spots",
+      "packageId": "tide",
+      "name": "점박이 × 김부각",
+      "source": "record-art/combinations/spots-tide.png",
+      "sourceSHA256": "134f1462e8ad33355cffe7d3820ef9b692950be1c95e4f9426432be5af7c7832",
+      "sourceBytes": 1885369,
+      "image": "record-art/deploy/spots-tide.webp",
+      "sha256": "514f12ea63b702e97d3ea8780989cbe21dfdbcb280af805bf21cba1d21d9a4f9",
+      "bytes": 640832,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989428,
+        "psnrDb": 44.972978
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-spots-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "a130dda31577d11e4364ce9ea8ef9fc0abe1e167c6526a9d2b52b2cdc66fc775"
+      }
+    },
+    {
+      "id": "spots-orchard",
+      "catId": "spots",
+      "packageId": "orchard",
+      "name": "점박이 × 복숭아 링",
+      "source": "record-art/combinations/spots-orchard.png",
+      "sourceSHA256": "c42223db13e559b25abf5e81cc36b910c80ff89c9562636879e7730e5c9675d7",
+      "sourceBytes": 1893249,
+      "image": "record-art/deploy/spots-orchard.webp",
+      "sha256": "4e2017f55645c33a3e814db7599cc851af83cb97687fdd6444f6aa2c6526007a",
+      "bytes": 643966,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989451,
+        "psnrDb": 44.950555
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-spots-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "b0c0a0266629b1628aa685581a966cd1f45dc507f72f5fdd712b9574b15477dd"
+      }
+    },
+    {
+      "id": "spots-comet",
+      "catId": "spots",
+      "packageId": "comet",
+      "name": "점박이 × 별 과자",
+      "source": "record-art/combinations/spots-comet.png",
+      "sourceSHA256": "aad1a718f524ce07ef615c26d9047941ec264b37eeb75fdacd1395a54eb5c588",
+      "sourceBytes": 1873906,
+      "image": "record-art/deploy/spots-comet.webp",
+      "sha256": "02cbd3436ab9a29a09128cc2ea0d5acba63dae42a6c628e7d5f582f4e7c4d847",
+      "bytes": 638100,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988623,
+        "psnrDb": 44.961754
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-spots-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "aeb51f94e10de81465dadafc0637aab4fcc0fea205c4cc6a03e39b94ef08d990"
+      }
+    },
+    {
+      "id": "spots-lava",
+      "catId": "spots",
+      "packageId": "lava",
+      "name": "점박이 × 매운 삼각칩",
+      "source": "record-art/combinations/spots-lava.png",
+      "sourceSHA256": "822bee78b0f0e8bf181ea2f0d17b1d0c3f73fb9aa085e58acabb733bae1bec18",
+      "sourceBytes": 1865123,
+      "image": "record-art/deploy/spots-lava.webp",
+      "sha256": "640b19f005f227228597e960215464c5d094b2ff56c42c5643dc45aa57ff2441",
+      "bytes": 639788,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989247,
+        "psnrDb": 45.025348
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-spots-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "2d3dc9eb12f3fc762e7f0eebed26de5e82f767311f0e3d5fc26db7e452eccef3"
+      }
+    },
+    {
+      "id": "spots-garden",
+      "catId": "spots",
+      "packageId": "garden",
+      "name": "점박이 × 녹차웨하스",
+      "source": "record-art/combinations/spots-garden.png",
+      "sourceSHA256": "141e6b849120cd44f885a7ac48724f8dd0a0d7d30111259d34f7661d3e537ede",
+      "sourceBytes": 1877986,
+      "image": "record-art/deploy/spots-garden.webp",
+      "sha256": "bbaabf41fa69c111d380af10d5f196ba7456eff1748ab1ae5ba67ae5afcb2202",
+      "bytes": 644786,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989243,
+        "psnrDb": 45.029215
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-spots-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "64e391840baee3872c83b34fd415e35df56b5cc0a367c32b78ef5a60682bb5ea"
+      }
+    },
+    {
+      "id": "spots-circus",
+      "catId": "spots",
+      "packageId": "circus",
+      "name": "점박이 × 캐러멜 팝콘",
+      "source": "record-art/combinations/spots-circus.png",
+      "sourceSHA256": "5fe4185e65af08826f3a4b924e70cb00bd2e714facf43757ec15d9fe09dc38e1",
+      "sourceBytes": 1881057,
+      "image": "record-art/deploy/spots-circus.webp",
+      "sha256": "803c06ce8cdaad5491c4048fad5f9fef90dfa787cf9e33a9556df0c5616019cd",
+      "bytes": 647676,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988637,
+        "psnrDb": 45.024411
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-spots-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "7fba341aa379062de5f81b2d0502d746fc71361eabe4a94e824faeb351a12ba6"
+      }
+    },
+    {
+      "id": "spots-pearl",
+      "catId": "spots",
+      "packageId": "pearl",
+      "name": "점박이 × 흑임자 과자",
+      "source": "record-art/combinations/spots-pearl.png",
+      "sourceSHA256": "5b1cdf3e50887833173ad9176739591858d07a93f4116f064a0efd7652db8d1d",
+      "sourceBytes": 1883578,
+      "image": "record-art/deploy/spots-pearl.webp",
+      "sha256": "7966bae67536cbfe40695bf8505be242a1b5a0cf0330e3713cd86d646b6a041f",
+      "bytes": 642382,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989354,
+        "psnrDb": 45.058063
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-spots-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "ad554fac92354b6d6c2409916a9ea4bba4f3eb826ce46d58cd09ecb7670dccfa"
+      }
+    },
+    {
+      "id": "spots-crown",
+      "catId": "spots",
+      "packageId": "crown",
+      "name": "점박이 × 왕관 과자",
+      "source": "record-art/combinations/spots-crown.png",
+      "sourceSHA256": "bc5f0a207cdf362e55f0e57484fab550ad18d2714f6f975a476b5c5f419f8ff5",
+      "sourceBytes": 1860602,
+      "image": "record-art/deploy/spots-crown.webp",
+      "sha256": "d70f45ee09a705ec0fcff3969716757a74eb8c4902ec8fe133c602e73d4b5c81",
+      "bytes": 639286,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989867,
+        "psnrDb": 45.010132
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-spots-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "a55b40f8e2cdf299c52afb67d61f8164918ead7504641c23519b107f2cc0f295"
+      }
+    },
+    {
+      "id": "grandpa-potato",
+      "catId": "grandpa",
+      "packageId": "potato",
+      "name": "할배냥 × 감자칩",
+      "source": "record-art/combinations/grandpa-potato.png",
+      "sourceSHA256": "4bcd63ed8d565f0c02e27cd8cf706c53aa3b878abafd06197f73a8a67ba12a8e",
+      "sourceBytes": 1969437,
+      "image": "record-art/deploy/grandpa-potato.webp",
+      "sha256": "f0b7c824b15c93d4c8dba75713ee6fc05a2fc8ad787be5d675bda3830f88877c",
+      "bytes": 649446,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990296,
+        "psnrDb": 44.624319
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-grandpa-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "4dbe6ebabaa353b8192d7ff52b96006c3c811ac3a4c36822fd659ff616b37f58"
+      }
+    },
+    {
+      "id": "grandpa-cookie",
+      "catId": "grandpa",
+      "packageId": "cookie",
+      "name": "할배냥 × 초코쿠키",
+      "source": "record-art/combinations/grandpa-cookie.png",
+      "sourceSHA256": "66325a682d0c247799ad5755814267566d8e4c5f33e7be5396fd5302603fcc5b",
+      "sourceBytes": 1975499,
+      "image": "record-art/deploy/grandpa-cookie.webp",
+      "sha256": "bd41510d7529be1cc7c7f1c62eb4e183ca321b557b6e369e2903a4c39d310d7a",
+      "bytes": 652734,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989846,
+        "psnrDb": 44.551269
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-grandpa-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "9b56d92d2d93456262479a47058c1a8d74877f1244e8f9d27eed4da4f578829b"
+      }
+    },
+    {
+      "id": "grandpa-puff",
+      "catId": "grandpa",
+      "packageId": "puff",
+      "name": "할배냥 × 옥수수콘",
+      "source": "record-art/combinations/grandpa-puff.png",
+      "sourceSHA256": "1a0bb0a1afaa4f9907f232a4f6664891e9512b5bca178a37e75b2e68f77c9156",
+      "sourceBytes": 1960889,
+      "image": "record-art/deploy/grandpa-puff.webp",
+      "sha256": "1b255805b1815d94d7c5f15fe91409497e912738f8af193e775f5d79a4be942b",
+      "bytes": 651074,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989808,
+        "psnrDb": 44.644876
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-grandpa-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "bcba5d89019481917527f309a5ed02fb8582c4dd720ad5d4125e8c76ea175d2a"
+      }
+    },
+    {
+      "id": "grandpa-tide",
+      "catId": "grandpa",
+      "packageId": "tide",
+      "name": "할배냥 × 김부각",
+      "source": "record-art/combinations/grandpa-tide.png",
+      "sourceSHA256": "71302eed0a52e4ffd115d51f66f7c44ff12513b90c016a3505b262ba45cfd5e2",
+      "sourceBytes": 1977675,
+      "image": "record-art/deploy/grandpa-tide.webp",
+      "sha256": "67f2089290c87a48ff19bc10335c6d4abb836305933aa5955f6d852474d894b3",
+      "bytes": 653858,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990022,
+        "psnrDb": 44.624374
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-grandpa-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "be83f94e751cdb6dd6eb5a8b4943c635da83a0f49ba35532a6c94c3cc2d7213f"
+      }
+    },
+    {
+      "id": "grandpa-orchard",
+      "catId": "grandpa",
+      "packageId": "orchard",
+      "name": "할배냥 × 복숭아 링",
+      "source": "record-art/combinations/grandpa-orchard.png",
+      "sourceSHA256": "b49d1ffb0936b362089f35aa8bff80468880cbd4d036bd2aede2d214036d1651",
+      "sourceBytes": 2001088,
+      "image": "record-art/deploy/grandpa-orchard.webp",
+      "sha256": "27cb5c4401b04df12d95e9944502eb2219f1df80f004c4b3346952984b398905",
+      "bytes": 658882,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990077,
+        "psnrDb": 44.544981
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-grandpa-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "6fd1f7b3033feff3c17d65c873de7365751bd964c80c989f9a27c024619f6d97"
+      }
+    },
+    {
+      "id": "grandpa-comet",
+      "catId": "grandpa",
+      "packageId": "comet",
+      "name": "할배냥 × 별 과자",
+      "source": "record-art/combinations/grandpa-comet.png",
+      "sourceSHA256": "2ac3e5ae5bf869e3be147634cf65c57c0e11cba0912bcb71d192c40a214255ce",
+      "sourceBytes": 1956997,
+      "image": "record-art/deploy/grandpa-comet.webp",
+      "sha256": "306860112fcb16e12260fb1ca8a70828862f68f57c1add814145fd12371d3a4a",
+      "bytes": 645922,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989283,
+        "psnrDb": 44.697903
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, six packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-grandpa-1.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "9d15a1ec53bf9a7425b9cd9858772dd4fe80754a17143e659b673a239f171dbd"
+      }
+    },
+    {
+      "id": "grandpa-lava",
+      "catId": "grandpa",
+      "packageId": "lava",
+      "name": "할배냥 × 매운 삼각칩",
+      "source": "record-art/combinations/grandpa-lava.png",
+      "sourceSHA256": "f9f117f6cb7797aaba31d05fd6d7241e53df3cdde8bd2db69a806aff6562c88b",
+      "sourceBytes": 2003911,
+      "image": "record-art/deploy/grandpa-lava.webp",
+      "sha256": "08e6880c897e5ddf867eb87061ff99f9ed97b0428d5a0afe2d687efe4ebfd4f4",
+      "bytes": 660280,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.988491,
+        "psnrDb": 44.570277
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-grandpa-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "34d654e6133714bd1e45695ec8c03dfd8c01b806704a9762a13440b9f8bd32e6"
+      }
+    },
+    {
+      "id": "grandpa-garden",
+      "catId": "grandpa",
+      "packageId": "garden",
+      "name": "할배냥 × 녹차웨하스",
+      "source": "record-art/combinations/grandpa-garden.png",
+      "sourceSHA256": "a3f035aee004cd2491b6b3a2610aaf54dc9e0ffe1f47d9f9b4b781cee540ce0a",
+      "sourceBytes": 1969706,
+      "image": "record-art/deploy/grandpa-garden.webp",
+      "sha256": "b10e20c035db10e701bbc7c0ec8c95960aa72cfb2ce3fbf370290fd4216a7e11",
+      "bytes": 652576,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990322,
+        "psnrDb": 44.646172
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-grandpa-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "ff8572db6676fef6cc1f282bf67a101ad5bf2048a9396e83b80661a62a604633"
+      }
+    },
+    {
+      "id": "grandpa-circus",
+      "catId": "grandpa",
+      "packageId": "circus",
+      "name": "할배냥 × 캐러멜 팝콘",
+      "source": "record-art/combinations/grandpa-circus.png",
+      "sourceSHA256": "1cd56561678b5dbc4c170d07c9dffe23a03cb81f8ed51238bb58461485f9dd95",
+      "sourceBytes": 1961474,
+      "image": "record-art/deploy/grandpa-circus.webp",
+      "sha256": "2b97a9e9768ac7ff3d1af75de06f1d4a42f7fd189c4e4a3bea96ef97effa4633",
+      "bytes": 657538,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990286,
+        "psnrDb": 44.690491
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-grandpa-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "c735a80575562f8102c31123475e6f23ebfaa6e0aa3b01b384800435340ea430"
+      }
+    },
+    {
+      "id": "grandpa-pearl",
+      "catId": "grandpa",
+      "packageId": "pearl",
+      "name": "할배냥 × 흑임자 과자",
+      "source": "record-art/combinations/grandpa-pearl.png",
+      "sourceSHA256": "90fc0343b4872eebc6d3625abd8adc0442935ff7af0446170bc30fa4109d771b",
+      "sourceBytes": 2001412,
+      "image": "record-art/deploy/grandpa-pearl.webp",
+      "sha256": "e55bd2f741275d20a5b5f4980e8416d58011c4d9ff6af0442731e6c9bc88e060",
+      "bytes": 652266,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.989909,
+        "psnrDb": 44.505647
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-grandpa-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "e652e04076e53e6c49b44fcb78d8f990377f28d4b5e72f18391f8c95ade15c97"
+      }
+    },
+    {
+      "id": "grandpa-crown",
+      "catId": "grandpa",
+      "packageId": "crown",
+      "name": "할배냥 × 왕관 과자",
+      "source": "record-art/combinations/grandpa-crown.png",
+      "sourceSHA256": "4bb8151c3f58de0cfa7d7aa37e17b82c4c38ed41d759a97d29485adf1b04d77d",
+      "sourceBytes": 1980491,
+      "image": "record-art/deploy/grandpa-crown.webp",
+      "sha256": "92b7c186766e786ff943391307b47ea8f29589a019595f4a0f931b67fcad0c90",
+      "bytes": 657378,
+      "width": 1189,
+      "height": 760,
+      "metrics": {
+        "ssim": 0.990134,
+        "psnrDb": 44.552628
+      },
+      "encoding": {
+        "nearLossless": 40,
+        "compressionEffort": 75,
+        "method": 4
+      },
+      "review": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "method": "Direct model vision: original/deploy actual-card detail pairs, last five packets per cat; quantitative RGB and exact footer/frame checks separately recorded.",
+        "checks": {
+          "face": "pass",
+          "packagingText": "pass",
+          "smallPatterns": "pass",
+          "artifacting": "pass"
+        },
+        "evidence": [
+          "qa/share-art/compression/detail-grandpa-2.jpg",
+          "qa/share-art/compression/quality-results.json"
+        ],
+        "cardSHA256": "de63b3586c36e3f621d80e6aa5b6625c97e659e3d488cd2bf48e10e21526b685"
+      }
+    }
+  ],
+  "integrationEvidence": "qa/share-art/end-to-end/integration.json"
+}

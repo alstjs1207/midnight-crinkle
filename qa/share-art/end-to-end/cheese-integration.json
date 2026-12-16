@@ -1,0 +1,250 @@
+{
+  "startedAt": "2026-12-10T17:54:32.352Z",
+  "scope": "cheese",
+  "expectedCombinations": 11,
+  "cases": [
+    {
+      "catId": "cheese",
+      "stage": 1,
+      "packet": "potato",
+      "points": 0,
+      "best": 999,
+      "churu": 0,
+      "filename": "한밤에-몰래-뜯냥-치즈-0봉지.png",
+      "sha256": "9b102a1171c9242c0473a1e2f90baa7dcb684a92a265b111b145c92d87d6d518",
+      "scenePath": "record-art/deploy/cheese-potato.webp",
+      "passed": true
+    },
+    {
+      "catId": "cheese",
+      "stage": 10,
+      "packet": "potato",
+      "points": 9,
+      "best": 999,
+      "churu": 3,
+      "filename": "한밤에-몰래-뜯냥-치즈-9봉지.png",
+      "sha256": "1b70dfe68474f66ea315d79562faee6de0a0468a270223d4e3f60fdc5eb7527d",
+      "scenePath": "record-art/deploy/cheese-potato.webp",
+      "passed": true
+    },
+    {
+      "catId": "cheese",
+      "stage": 11,
+      "packet": "cookie",
+      "points": 10,
+      "best": 999,
+      "churu": 3,
+      "filename": "한밤에-몰래-뜯냥-치즈-10봉지.png",
+      "sha256": "b4eabd2b01b5e7f295a56ed35d00caba98d6519b4b52b82c1ee7f4650444a463",
+      "scenePath": "record-art/deploy/cheese-cookie.webp",
+      "passed": true
+    },
+    {
+      "catId": "cheese",
+      "stage": 20,
+      "packet": "cookie",
+      "points": 19,
+      "best": 999,
+      "churu": 6,
+      "filename": "한밤에-몰래-뜯냥-치즈-19봉지.png",
+      "sha256": "69518328ff7b93fc2cd44b9564a437b7fc4ac4aab6fc89e284d3b900b1b31df3",
+      "scenePath": "record-art/deploy/cheese-cookie.webp",
+      "passed": true
+    },
+    {
+      "catId": "cheese",
+      "stage": 21,
+      "packet": "puff",
+      "points": 20,
+      "best": 999,
+      "churu": 6,
+      "filename": "한밤에-몰래-뜯냥-치즈-20봉지.png",
+      "sha256": "22a91e0679f81dde1a8ca42563b315b6fbb391deed73a1f1f66ae61983fad0be",
+      "scenePath": "record-art/deploy/cheese-puff.webp",
+      "passed": true
+    },
+    {
+      "catId": "cheese",
+      "stage": 29,
+      "packet": "puff",
+      "points": 28,
+      "best": 999,
+      "churu": 12,
+      "filename": "한밤에-몰래-뜯냥-치즈-28봉지.png",
+      "sha256": "c9186346ac9cc6be23c602ffa0ca7076f8caaae969e2a08d01a1ad8b60de6727",
+      "scenePath": "record-art/deploy/cheese-puff.webp",
+      "passed": true
+    },
+    {
+      "catId": "cheese",
+      "stage": 30,
+      "packet": "tide",
+      "points": 29,
+      "best": 999,
+      "churu": 12,
+      "filename": "한밤에-몰래-뜯냥-치즈-29봉지.png",
+      "sha256": "cc6c36b722862f93806e2a99cd90c6f1e8ee5d9c94a29b7d633b3e3e67d815b3",
+      "scenePath": "record-art/deploy/cheese-tide.webp",
+      "passed": true
+    },
+    {
+      "catId": "cheese",
+      "stage": 39,
+      "packet": "tide",
+      "points": 38,
+      "best": 999,
+      "churu": 15,
+      "filename": "한밤에-몰래-뜯냥-치즈-38봉지.png",
+      "sha256": "e689b9930ae3a17500775e2ccffae3e17b273b98bb01224dc0be49db1a0a9486",
+      "scenePath": "record-art/deploy/cheese-tide.webp",
+      "passed": true
+    },
+    {
+      "catId": "cheese",
+      "stage": 40,
+      "packet": "orchard",
+      "points": 39,
+      "best": 999,
+      "churu": 15,
+      "filename": "한밤에-몰래-뜯냥-치즈-39봉지.png",
+      "sha256": "8ec2e7a9e19a9f85ac54bc550a3721e646115a4cfce932103c6b0c5a8d1bcb97",
+      "scenePath": "record-art/deploy/cheese-orchard.webp",
+      "passed": true
+    },
+    {
+      "catId": "cheese",
+      "stage": 50,
+      "packet": "comet",
+      "points": 49,
+      "best": 999,
+      "churu": 21,
+      "filename": "한밤에-몰래-뜯냥-치즈-49봉지.png",
+      "sha256": "848e889ba6ee4cf6fce0e1507bfe51785e9e85e545f2ef4a6c457619c9b13ce8",
+      "scenePath": "record-art/deploy/cheese-comet.webp",
+      "passed": true
+    },
+    {
+      "catId": "cheese",
+      "stage": 60,
+      "packet": "lava",
+      "points": 59,
+      "best": 999,
+      "churu": 24,
+      "filename": "한밤에-몰래-뜯냥-치즈-59봉지.png",
+      "sha256": "25e8e49459648f2e82a10d4358e02e230666900ca2d35ac3ad637f70a93416ab",
+      "scenePath": "record-art/deploy/cheese-lava.webp",
+      "passed": true
+    },
+    {
+      "catId": "cheese",
+      "stage": 70,
+      "packet": "garden",
+      "points": 69,
+      "best": 999,
+      "churu": 27,
+      "filename": "한밤에-몰래-뜯냥-치즈-69봉지.png",
+      "sha256": "ca5687570a4ed6cb85530fef7d339e3c505afef8b12f2134cafcecbda8a971d9",
+      "scenePath": "record-art/deploy/cheese-garden.webp",
+      "passed": true
+    },
+    {
+      "catId": "cheese",
+      "stage": 80,
+      "packet": "circus",
+      "points": 79,
+      "best": 999,
+      "churu": 33,
+      "filename": "한밤에-몰래-뜯냥-치즈-79봉지.png",
+      "sha256": "1c9904949e85b181a1a235222efe381a17223db6ce8f9d2efef67ebbabf4582b",
+      "scenePath": "record-art/deploy/cheese-circus.webp",
+      "passed": true
+    },
+    {
+      "catId": "cheese",
+      "stage": 90,
+      "packet": "pearl",
+      "points": 89,
+      "best": 999,
+      "churu": 36,
+      "filename": "한밤에-몰래-뜯냥-치즈-89봉지.png",
+      "sha256": "dc4948dc6d4dce62e30c03b768a65730ae74277c2f214acb1913b56b3295abb0",
+      "scenePath": "record-art/deploy/cheese-pearl.webp",
+      "passed": true
+    },
+    {
+      "catId": "cheese",
+      "stage": 99,
+      "packet": "pearl",
+      "points": 98,
+      "best": 999,
+      "churu": 42,
+      "filename": "한밤에-몰래-뜯냥-치즈-98봉지.png",
+      "sha256": "e7c1a39242a1bf25c9b71b1fb52d5bb302610d12efc495d3723b7aec69dbb148",
+      "scenePath": "record-art/deploy/cheese-pearl.webp",
+      "passed": true
+    },
+    {
+      "catId": "cheese",
+      "stage": 100,
+      "packet": "crown",
+      "points": 99,
+      "best": 999,
+      "churu": 42,
+      "filename": "한밤에-몰래-뜯냥-치즈-99봉지.png",
+      "sha256": "6d9e3286f4fc6a8e091475bd340d6f6e74b5dfd7b6209609120dc1710f272801",
+      "scenePath": "record-art/deploy/cheese-crown.webp",
+      "passed": true
+    },
+    {
+      "catId": "cheese",
+      "stage": 109,
+      "packet": "crown",
+      "points": 108,
+      "best": 999,
+      "churu": 45,
+      "filename": "한밤에-몰래-뜯냥-치즈-108봉지.png",
+      "sha256": "5843b0cc547a2055a3d00640969d1902c5f8fcab0977dad514169b97ed953bc4",
+      "scenePath": "record-art/deploy/cheese-crown.webp",
+      "passed": true
+    },
+    {
+      "catId": "cheese",
+      "stage": 110,
+      "packet": "tide",
+      "points": 109,
+      "best": 999,
+      "churu": 45,
+      "filename": "한밤에-몰래-뜯냥-치즈-109봉지.png",
+      "sha256": "566129f1c81ea56ecde8648c871e97693fef364371317bd5990cb8f879f24d8c",
+      "scenePath": "record-art/deploy/cheese-tide.webp",
+      "passed": true
+    }
+  ],
+  "fallback": [
+    {
+      "catId": "cheese",
+      "packet": "crown",
+      "passed": true
+    }
+  ],
+  "nativeShare": "mocked navigator.share; real PNG File arguments",
+  "clipboard": "mocked writeText; user clipboard untouched",
+  "renderedCombinations": 11,
+  "race": {
+    "passed": true,
+    "filename": "한밤에-몰래-뜯냥-치즈-109봉지.png",
+    "sha256": "566129f1c81ea56ecde8648c871e97693fef364371317bd5990cb8f879f24d8c"
+  },
+  "clipboardPassed": true,
+  "download": {
+    "filename": "한밤에-몰래-뜯냥-치즈-109봉지.png",
+    "sha256": "566129f1c81ea56ecde8648c871e97693fef364371317bd5990cb8f879f24d8c",
+    "bytes": 2271547
+  },
+  "commonArtFailure": {
+    "passed": true,
+    "bytes": 193357
+  },
+  "passed": true,
+  "finishedAt": "2026-12-10T17:54:33.439Z"
+}

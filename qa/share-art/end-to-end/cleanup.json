@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-11",
+  "originalProject": "/Users/msyu/study/cat",
+  "existingSiteCheckout": "/Users/msyu/study/sites/midnight-crinkle-play",
+  "newWorktreeOrCloneCreated": false,
+  "preservedSiteBranch": "main",
+  "preservedSiteCommit": "91284754059cfad534b76b4229aefa82378c96b3",
+  "remotePreservationEvidence": "sites-deployment.json: source helper verified remote HEAD, native save version 25 accepted the same commit and published successfully",
+  "removed": [
+    "/private/tmp/midnight-share110-split-upload-01a260b3.mjs",
+    "/private/tmp/midnight-share110-01a260b3-5df429ac-batched.tar",
+    "scripts/__pycache__/verify-share-art-build.cpython-314.pyc"
+  ],
+  "retained": "Original project, existing Site checkout, source PNGs, approved WebPs, .ait and QA evidence"
+}

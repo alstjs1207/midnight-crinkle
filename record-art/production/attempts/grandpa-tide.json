@@ -1,0 +1,35 @@
+{
+  "id": "grandpa-tide",
+  "maxAttempts": 2,
+  "attempts": [
+    {
+      "number": 1,
+      "status": "generated",
+      "startedAt": "2026-12-10T17:59:33.187Z",
+      "prompt": "Use case: precise-object-edit. Asset type: production upper illustration panel of the Korean pixel-art cat game share card.\nImage 1 is the locked approved target-cat potato panel. Image 2 is the target PACKET atlas. Change ONLY the packet and the matching snack in the mouth/on the cushion. Preserve the cat identity and all room pixels as closely as possible.\nTarget cat 할배냥 / grandpa: An elderly GRAY striped long-haired tabby cat with heavy drooping white EYEBROWS, a long WHITE MOUSTACHE and beard, half-closed YELLOW eyes, slightly drooping ears, grumpy sleepy old face and fluffy gray tail. A feline face, no human features.\nMaintain the SAME cozy polished pixel illustration, navy moonlit window, turquoise crescent moon, warm amber lamp/books left, framed mountain picture/plants right, wooden floor and teal round cushion, gold top/side pixel border and exact fixed title '한밤에 몰래 뜯냥'. ONE LANDSCAPE panel 1568×1003, aspect 1.563, matching the reference scene. Not a tall card and not a collage. End immediately above the runtime nameplate; no nameplate or statistics panel.\nONE cat centered slightly right, naturally sitting on the cushion hugging ONE OPEN packet in front of its torso. Keep the packet roughly the same size/position and its front print visible. One front paw rests on the packet rim near the matching snack at the mouth; the other front paw hugs the packet side. TWO front paws and TWO hind paws TOTAL. Two hind paws can show on either side of the packet; one tail curling to right. All limbs attach naturally to shoulders/hips hidden behind packet. No spare paw, duplicate leg, detached hand, extra arm, twisted anatomy, floating packet, or second cat. Do not duplicate the reference cat behind the target cat. Adapt its fur, build, face, eye expression and accessories to the target identity, rather than recoloring the orange kitten.\nPacket tide (김부각): 청록 봉지, 검은 김과 쌀튀김 알갱이. Actual edible snack: 검은 김 위에 밝은 쌀튀김이 붙은 직사각 부각. The snack near mouth and on cushion MUST match this type. Packet atlas has two frames: sealed left, OPEN right. Ignore all colored strips or transparent pixels OUTSIDE the bag; they are not part of the scene. Match the printed front motif faithfully. Keep only text already present on that packet; do NOT invent text on picture-only packets.\nNo cat name, difficulty label/badge, score, stage, best record, churu count, watermark, new slogan, extra UI, or example numbers. Preserve the existing fixed game title. Do not add decorative props or extra bags. Match crisp stepped pixel edges, navy/teal palette and warm lamp lighting. Output ONE finished production illustration.",
+      "references": [
+        "/Users/msyu/study/cat/record-art/combinations/grandpa-potato.png",
+        "/Users/msyu/study/cat/bags/tide.webp"
+      ],
+      "finishedAt": "2026-12-10T18:01:02.108Z",
+      "source": "/Users/msyu/.codex/generated_images/01a260b3-bc1c-7fc0-858f-d4d9cb98dd4f/exec-5786c1eb-3871-4b2d-81f6-1683e5bcf155.png",
+      "image": "record-art/combinations/grandpa-tide.png",
+      "bytes": 1977675,
+      "width": 1568,
+      "height": 1003,
+      "sha256": "71302eed0a52e4ffd115d51f66f7c44ff12513b90c016a3505b262ba45cfd5e2",
+      "review": {
+        "status": "ok",
+        "reviewedAt": "2026-12-10T18:02:09.166Z",
+        "method": "Direct visual inspection of generated image against cat and packet references",
+        "note": ""
+      }
+    }
+  ],
+  "review": {
+    "status": "ok",
+    "reviewedAt": "2026-12-10T18:02:09.166Z",
+    "method": "Direct visual inspection of generated image against cat and packet references",
+    "note": ""
+  }
+}

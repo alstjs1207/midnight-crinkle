@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Content Audit Sheet</title>
+<style>
+body { margin: 0; background: #f6f6f3; color: #222; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; }
+header { position: sticky; top: 0; z-index: 2; display: flex; gap: 12px; align-items: center; padding: 14px 18px; background: rgba(255,255,255,.94); border-bottom: 1px solid #ddd; }
+h1 { font-size: 18px; margin: 0; white-space: nowrap; }
+input { width: min(560px, 60vw); font-size: 15px; padding: 9px 11px; border: 1px solid #bbb; border-radius: 6px; }
+main { padding: 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+article { background: #fff; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+article.hide { display: none; }
+article.missing { outline: 3px solid #d94b3d; }
+img, .no-image { width: 100%; aspect-ratio: 1; object-fit: cover; display: grid; place-items: center; background: #eee; color: #8a2f26; font-weight: 700; }
+.meta { padding: 11px 12px 13px; }
+.top { color: #666; font-size: 12px; }
+h2 { font-size: 17px; line-height: 1.25; margin: 6px 0 8px; }
+p { font-size: 13px; line-height: 1.45; margin: 5px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Image Content Audit <span id="count">11</span></h1>
+  <input id="q" placeholder="ID, title, metadata search" autocomplete="off">
+</header>
+<main><article class="" data-text="cheese-potato 치즈 × 감자칩 id=cheese-potato | title=치즈 × 감자칩 | catId=cheese | packageId=potato | bytes=641872 | review.status=verified">
+      <img src="../../../../record-art/deploy/cheese-potato.webp" alt="cheese-potato">
+      <div class="meta">
+        <div class="top"><strong>cheese-potato</strong></div>
+        <h2>치즈 × 감자칩</h2>
+        <p>id=cheese-potato | title=치즈 × 감자칩 | catId=cheese | packageId=potato | bytes=641872 | review.status=verified</p>
+      </div>
+    </article>
+<article class="" data-text="cheese-cookie 치즈 × 초코쿠키 id=cheese-cookie | title=치즈 × 초코쿠키 | catId=cheese | packageId=cookie | bytes=623036 | review.status=verified">
+      <img src="../../../../record-art/deploy/cheese-cookie.webp" alt="cheese-cookie">
+      <div class="meta">
+        <div class="top"><strong>cheese-cookie</strong></div>
+        <h2>치즈 × 초코쿠키</h2>
+        <p>id=cheese-cookie | title=치즈 × 초코쿠키 | catId=cheese | packageId=cookie | bytes=623036 | review.status=verified</p>
+      </div>
+    </article>
+<article class="" data-text="cheese-puff 치즈 × 옥수수콘 id=cheese-puff | title=치즈 × 옥수수콘 | catId=cheese | packageId=puff | bytes=633818 | review.status=verified">
+      <img src="../../../../record-art/deploy/cheese-puff.webp" alt="cheese-puff">
+      <div class="meta">
+        <div class="top"><strong>cheese-puff</strong></div>
+        <h2>치즈 × 옥수수콘</h2>
+        <p>id=cheese-puff | title=치즈 × 옥수수콘 | catId=cheese | packageId=puff | bytes=633818 | review.status=verified</p>
+      </div>
+    </article>
+<article class="" data-text="cheese-tide 치즈 × 김부각 id=cheese-tide | title=치즈 × 김부각 | catId=cheese | packageId=tide | bytes=633832 | review.status=verified">
+      <img src="../../../../record-art/deploy/cheese-tide.webp" alt="cheese-tide">
+      <div class="meta">
+        <div class="top"><strong>cheese-tide</strong></div>
+        <h2>치즈 × 김부각</h2>
+        <p>id=cheese-tide | title=치즈 × 김부각 | catId=cheese | packageId=tide | bytes=633832 | review.status=verified</p>
+      </div>
+    </article>
+<article class="" data-text="cheese-orchard 치즈 × 복숭아 링 id=cheese-orchard | title=치즈 × 복숭아 링 | catId=cheese | packageId=orchard | bytes=644298 | review.status=verified">
+      <img src="../../../../record-art/deploy/cheese-orchard.webp" alt="cheese-orchard">
+      <div class="meta">
+        <div class="top"><strong>cheese-orchard</strong></div>
+        <h2>치즈 × 복숭아 링</h2>
+        <p>id=cheese-orchard | title=치즈 × 복숭아 링 | catId=cheese | packageId=orchard | bytes=644298 | review.status=verified</p>
+      </div>
+    </article>
+<article class="" data-text="cheese-comet 치즈 × 별 과자 id=cheese-comet | title=치즈 × 별 과자 | catId=cheese | packageId=comet | bytes=629952 | review.status=verified">
+      <img src="../../../../record-art/deploy/cheese-comet.webp" alt="cheese-comet">
+      <div class="meta">
+        <div class="top"><strong>cheese-comet</strong></div>
+        <h2>치즈 × 별 과자</h2>
+        <p>id=cheese-comet | title=치즈 × 별 과자 | catId=cheese | packageId=comet | bytes=629952 | review.status=verified</p>
+      </div>
+    </article>
+<article class="" data-text="cheese-lava 치즈 × 매운 삼각칩 id=cheese-lava | title=치즈 × 매운 삼각칩 | catId=cheese | packageId=lava | bytes=643632 | review.status=verified">
+      <img src="../../../../record-art/deploy/cheese-lava.webp" alt="cheese-lava">
+      <div class="meta">
+        <div class="top"><strong>cheese-lava</strong></div>
+        <h2>치즈 × 매운 삼각칩</h2>
+        <p>id=cheese-lava | title=치즈 × 매운 삼각칩 | catId=cheese | packageId=lava | bytes=643632 | review.status=verified</p>
+      </div>
+    </article>
+<article class="" data-text="cheese-garden 치즈 × 녹차웨하스 id=cheese-garden | title=치즈 × 녹차웨하스 | catId=cheese | packageId=garden | bytes=644192 | review.status=verified">
+      <img src="../../../../record-art/deploy/cheese-garden.webp" alt="cheese-garden">
+      <div class="meta">
+        <div class="top"><strong>cheese-garden</strong></div>
+        <h2>치즈 × 녹차웨하스</h2>
+        <p>id=cheese-garden | title=치즈 × 녹차웨하스 | catId=cheese | packageId=garden | bytes=644192 | review.status=verified</p>
+      </div>
+    </article>
+<article class="" data-text="cheese-circus 치즈 × 캐러멜 팝콘 id=cheese-circus | title=치즈 × 캐러멜 팝콘 | catId=cheese | packageId=circus | bytes=642582 | review.status=verified">
+      <img src="../../../../record-art/deploy/cheese-circus.webp" alt="cheese-circus">
+      <div class="meta">
+        <div class="top"><strong>cheese-circus</strong></div>
+        <h2>치즈 × 캐러멜 팝콘</h2>
+        <p>id=cheese-circus | title=치즈 × 캐러멜 팝콘 | catId=cheese | packageId=circus | bytes=642582 | review.status=verified</p>
+      </div>
+    </article>
+<article class="" data-text="cheese-pearl 치즈 × 흑임자 과자 id=cheese-pearl | title=치즈 × 흑임자 과자 | catId=cheese | packageId=pearl | bytes=618892 | review.status=verified">
+      <img src="../../../../record-art/deploy/cheese-pearl.webp" alt="cheese-pearl">
+      <div class="meta">
+        <div class="top"><strong>cheese-pearl</strong></div>
+        <h2>치즈 × 흑임자 과자</h2>
+        <p>id=cheese-pearl | title=치즈 × 흑임자 과자 | catId=cheese | packageId=pearl | bytes=618892 | review.status=verified</p>
+      </div>
+    </article>
+<article class="" data-text="cheese-crown 치즈 × 왕관 과자 id=cheese-crown | title=치즈 × 왕관 과자 | catId=cheese | packageId=crown | bytes=638904 | review.status=verified">
+      <img src="../../../../record-art/deploy/cheese-crown.webp" alt="cheese-crown">
+      <div class="meta">
+        <div class="top"><strong>cheese-crown</strong></div>
+        <h2>치즈 × 왕관 과자</h2>
+        <p>id=cheese-crown | title=치즈 × 왕관 과자 | catId=cheese | packageId=crown | bytes=638904 | review.status=verified</p>
+      </div>
+    </article></main>
+<script>
+const q = document.querySelector("#q");
+const cards = [...document.querySelectorAll("article")];
+const count = document.querySelector("#count");
+q.addEventListener("input", () => {
+  const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let visible = 0;
+  for (const card of cards) {
+    const show = terms.every((term) => card.dataset.text.toLowerCase().includes(term));
+    card.classList.toggle("hide", !show);
+    if (show) visible += 1;
+  }
+  count.textContent = visible;
+});
+</script>
+</body>
+</html>

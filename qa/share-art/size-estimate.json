@@ -1,0 +1,124 @@
+{
+  "count": 11,
+  "currentDist": 12785864,
+  "currentAit": 12051009,
+  "totals": {
+    "png": 19983027,
+    "losslessWebp": 16134380,
+    "q90Webp": 2537152,
+    "resizedQ90Webp": 1780978
+  },
+  "projected110": {
+    "png": {
+      "images": 199830270,
+      "totalWithCurrentDist": 212616134
+    },
+    "losslessWebp": {
+      "images": 161343800,
+      "totalWithCurrentDist": 174129664
+    },
+    "q90Webp": {
+      "images": 25371520,
+      "totalWithCurrentDist": 38157384
+    },
+    "resizedQ90Webp": {
+      "images": 17809780,
+      "totalWithCurrentDist": 30595644
+    }
+  },
+  "decodedRGBABytesPerOriginal": 6290816,
+  "decodedRGBABytesFor110": 691989760,
+  "rows": [
+    {
+      "id": "cheese-circus",
+      "png": 1828047,
+      "losslessWebp": 1481328,
+      "q90Webp": 232382,
+      "resizedQ90Webp": 162366
+    },
+    {
+      "id": "cheese-comet",
+      "png": 1800644,
+      "losslessWebp": 1459480,
+      "q90Webp": 228878,
+      "resizedQ90Webp": 162020
+    },
+    {
+      "id": "cheese-cookie",
+      "png": 1777160,
+      "losslessWebp": 1424368,
+      "q90Webp": 225406,
+      "resizedQ90Webp": 158356
+    },
+    {
+      "id": "cheese-crown",
+      "png": 1822231,
+      "losslessWebp": 1476658,
+      "q90Webp": 235010,
+      "resizedQ90Webp": 164174
+    },
+    {
+      "id": "cheese-garden",
+      "png": 1843609,
+      "losslessWebp": 1491862,
+      "q90Webp": 234526,
+      "resizedQ90Webp": 165368
+    },
+    {
+      "id": "cheese-lava",
+      "png": 1835276,
+      "losslessWebp": 1492664,
+      "q90Webp": 234180,
+      "resizedQ90Webp": 164334
+    },
+    {
+      "id": "cheese-orchard",
+      "png": 1854648,
+      "losslessWebp": 1497830,
+      "q90Webp": 232644,
+      "resizedQ90Webp": 163582
+    },
+    {
+      "id": "cheese-pearl",
+      "png": 1787020,
+      "losslessWebp": 1419650,
+      "q90Webp": 231066,
+      "resizedQ90Webp": 161130
+    },
+    {
+      "id": "cheese-potato",
+      "png": 1824948,
+      "losslessWebp": 1490840,
+      "q90Webp": 231414,
+      "resizedQ90Webp": 161576
+    },
+    {
+      "id": "cheese-puff",
+      "png": 1792528,
+      "losslessWebp": 1446892,
+      "q90Webp": 221288,
+      "resizedQ90Webp": 155802
+    },
+    {
+      "id": "cheese-tide",
+      "png": 1816916,
+      "losslessWebp": 1452808,
+      "q90Webp": 230358,
+      "resizedQ90Webp": 162270
+    }
+  ],
+  "date": "2026-12-11",
+  "units": "bytes; MB = 1,000,000 bytes",
+  "assumption": "110-image estimate extrapolates the measured 11 cheese combinations by 10; other cats are not yet generated.",
+  "encoding": {
+    "lossless": "WebP lossless=true, method=6, original 1568x1003",
+    "q90": "WebP quality=90, method=6, original 1568x1003",
+    "resizedQ90": "nearest-neighbor resize to 1189x760, WebP quality=90, method=6"
+  },
+  "notes": [
+    "No production assets or build lists changed.",
+    "Current dist excludes new combination images and all QA/full-share-card preview outputs.",
+    "Decoded RGBA estimates are theoretical pixel storage, not a measured device memory profile.",
+    "Lossy encodings require final visual review before adoption."
+  ]
+}

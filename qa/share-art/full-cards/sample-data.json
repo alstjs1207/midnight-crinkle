@@ -1,0 +1,182 @@
+{
+  "note": "Arbitrary records rendered by drawRecordCard with art.scene. One canonical frame, scene/statistics divider and masked nameplate; game asset auto-selection not connected.",
+  "cards": [
+    {
+      "packageId": "potato",
+      "name": "감자칩",
+      "data": {
+        "catId": "cheese",
+        "name": "치즈",
+        "temperament": "normal",
+        "selected": 0,
+        "points": 7,
+        "stage": 8,
+        "best": 14,
+        "churu": 3
+      },
+      "width": 1189,
+      "height": 1323
+    },
+    {
+      "packageId": "cookie",
+      "name": "초코쿠키",
+      "data": {
+        "catId": "cheese",
+        "name": "치즈",
+        "temperament": "normal",
+        "selected": 0,
+        "points": 14,
+        "stage": 15,
+        "best": 21,
+        "churu": 6
+      },
+      "width": 1189,
+      "height": 1323
+    },
+    {
+      "packageId": "puff",
+      "name": "옥수수콘",
+      "data": {
+        "catId": "cheese",
+        "name": "치즈",
+        "temperament": "normal",
+        "selected": 0,
+        "points": 24,
+        "stage": 25,
+        "best": 31,
+        "churu": 9
+      },
+      "width": 1189,
+      "height": 1323
+    },
+    {
+      "packageId": "tide",
+      "name": "김부각",
+      "data": {
+        "catId": "cheese",
+        "name": "치즈",
+        "temperament": "normal",
+        "selected": 0,
+        "points": 34,
+        "stage": 35,
+        "best": 41,
+        "churu": 12
+      },
+      "width": 1189,
+      "height": 1323
+    },
+    {
+      "packageId": "orchard",
+      "name": "복숭아 링",
+      "data": {
+        "catId": "cheese",
+        "name": "치즈",
+        "temperament": "normal",
+        "selected": 0,
+        "points": 44,
+        "stage": 45,
+        "best": 51,
+        "churu": 18
+      },
+      "width": 1189,
+      "height": 1323
+    },
+    {
+      "packageId": "comet",
+      "name": "별 과자",
+      "data": {
+        "catId": "cheese",
+        "name": "치즈",
+        "temperament": "normal",
+        "selected": 0,
+        "points": 54,
+        "stage": 55,
+        "best": 61,
+        "churu": 21
+      },
+      "width": 1189,
+      "height": 1323
+    },
+    {
+      "packageId": "lava",
+      "name": "매운 삼각칩",
+      "data": {
+        "catId": "cheese",
+        "name": "치즈",
+        "temperament": "normal",
+        "selected": 0,
+        "points": 64,
+        "stage": 65,
+        "best": 71,
+        "churu": 27
+      },
+      "width": 1189,
+      "height": 1323
+    },
+    {
+      "packageId": "garden",
+      "name": "녹차웨하스",
+      "data": {
+        "catId": "cheese",
+        "name": "치즈",
+        "temperament": "normal",
+        "selected": 0,
+        "points": 74,
+        "stage": 75,
+        "best": 81,
+        "churu": 30
+      },
+      "width": 1189,
+      "height": 1323
+    },
+    {
+      "packageId": "circus",
+      "name": "캐러멜 팝콘",
+      "data": {
+        "catId": "cheese",
+        "name": "치즈",
+        "temperament": "normal",
+        "selected": 0,
+        "points": 84,
+        "stage": 85,
+        "best": 91,
+        "churu": 36
+      },
+      "width": 1189,
+      "height": 1323
+    },
+    {
+      "packageId": "pearl",
+      "name": "흑임자 과자",
+      "data": {
+        "catId": "cheese",
+        "name": "치즈",
+        "temperament": "normal",
+        "selected": 0,
+        "points": 94,
+        "stage": 95,
+        "best": 101,
+        "churu": 39
+      },
+      "width": 1189,
+      "height": 1323
+    },
+    {
+      "packageId": "crown",
+      "name": "왕관 과자",
+      "data": {
+        "catId": "cheese",
+        "name": "치즈",
+        "temperament": "normal",
+        "selected": 0,
+        "points": 104,
+        "stage": 105,
+        "best": 111,
+        "churu": 42
+      },
+      "width": 1189,
+      "height": 1323
+    }
+  ],
+  "compositorVersion": "scene-frame1"
+}

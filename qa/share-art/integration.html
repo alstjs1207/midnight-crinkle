@@ -1,0 +1,107 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/"><title>공유 카드 통합 검증</title>
+<style>@font-face{font-family:Galmuri11;font-weight:700;src:url('/fonts/Galmuri11-Bold.woff2')}body{background:#09172c;color:#ffefc1;font:16px system-ui;padding:24px}a,button{color:#09172c;background:#ffcf58;padding:12px;display:inline-block;margin:12px}pre{white-space:pre-wrap}</style>
+<h1>공유 카드 통합 검증</h1><button id="run">검증 시작</button><a id="save" href="#">이미지 준비</a><p id="share-status"></p><pre id="log">대기 중</pre>
+<script type="module">
+import {CATS,PACKAGES,Game,packageForStage} from '/game-core.mjs';
+import {drawRecordCard,loadRecordArtwork,recordArtworkPath} from '/record-card.mjs?v=record-scenes2';
+import {prepareRecord,shareRecord} from '/record.js?v=share1101';
+const params=new URLSearchParams(location.search),filter=params.get('cat');
+const cats=filter?CATS.filter(cat=>cat.id===filter):CATS;
+const load=src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error(src));img.src=src;});
+const assert=(value,note)=>{if(!value)throw Error(note);};
+const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(x=>x.toString(16).padStart(2,'0')).join('');
+const originalImage=window.Image;
+function interceptImages(intercept){
+ const descriptor=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+ window.Image=function(){
+  const img=new originalImage();
+  Object.defineProperty(img,'src',{get(){return descriptor.get.call(img);},set(value){intercept(img,value,()=>descriptor.set.call(img,value));}});
+  return img;
+ };
+ return ()=>{window.Image=originalImage;};
+}
+function gameFor(cat,stage){const game=new Game();game.select(CATS.findIndex(x=>x.id===cat.id));game.level=stage-1;game.points=stage-1;game.churu=Math.floor(game.points/7)*3;game.end('caught');return game;}
+function recordData(game,best){return {catId:game.cat.id,name:game.cat.name,temperament:game.cat.temperament,selected:game.selected,points:game.points,stage:game.level+1,best,churu:game.churu};}
+async function savedFile(){const a=document.querySelector('#save');assert(a.href.startsWith('blob:'),'Expected downloadable blob');const blob=await(await fetch(a.href)).blob();const bytes=await blob.arrayBuffer();const view=new DataView(bytes);assert(view.getUint32(16)===1189&&view.getUint32(20)===1323,'PNG dimensions');return {blob,bytes,sha256:await digest(bytes),filename:a.download,url:a.href};}
+async function canvasPixels(c){return digest(c.getContext('2d').getImageData(0,0,c.width,c.height).data);}
+async function savedPixels(){const file=await savedFile();const img=await load(file.url),c=document.createElement('canvas');c.width=1189;c.height=1323;c.getContext('2d').drawImage(img,0,0);return canvasPixels(c);}
+window.runIntegration=async()=>{
+ document.querySelector('#run').disabled=true;window.integrationError=null;
+ const report={startedAt:new Date().toISOString(),scope:filter||'all',expectedCombinations:cats.length*11,cases:[],fallback:[],nativeShare:'mocked navigator.share; real PNG File arguments',clipboard:'mocked writeText; user clipboard untouched'};
+ const restore=[];let capturedShare,clipboardText;
+ const override=(key,value)=>{const prior=Object.getOwnPropertyDescriptor(navigator,key);Object.defineProperty(navigator,key,{value,configurable:true});restore.push(()=>{if(prior)Object.defineProperty(navigator,key,prior);else delete navigator[key];});};
+ try{
+  const manifest=await(await fetch('/record-art/production/deployment-manifest.json',{cache:'no-store'})).json();
+  const expected=manifest.items.filter(item=>cats.some(cat=>cat.id===item.catId));
+  assert(expected.length===cats.length*11&&expected.every(item=>item.review.status==='verified'),'All requested combinations must be compressed and visually verified');
+  override('share',async value=>{capturedShare=value;});override('canShare',()=>true);
+  const [atlas,bags]=await Promise.all([load('/cats/fever.webp'),Promise.all(PACKAGES.map(async([,id])=>[id,await load('/bags/'+id+'.webp')])).then(Object.fromEntries)]);
+  await document.fonts.load('bold 54px Galmuri11');
+  const stages=[1,10,11,20,21,29,30,39,40,50,60,70,80,90,99,100,109,110];
+  const combinations=new Set();
+  for(const cat of cats)for(const stage of stages){
+   const game=gameFor(cat,stage),best=Math.max(999,game.points),data=recordData(game,best),packet=packageForStage(stage)[1];
+   const art=await loadRecordArtwork(data);
+   assert(art.scene&&art.scene.naturalWidth===1189&&art.scene.naturalHeight===760,'Scene failed to decode '+cat.id+'-'+packet);
+   assert(art.scenePath===recordArtworkPath(data),'Wrong selected path');
+   await prepareRecord(game,atlas,bags[packet],'caught',best);
+   const file=await savedFile();await shareRecord();
+   assert(capturedShare.files?.[0] instanceof File,'Real share File missing');
+   assert(capturedShare.files[0].name===file.filename,'Share/save filename mismatch');
+   assert(await digest(await capturedShare.files[0].arrayBuffer())===file.sha256,'Share/save PNG differs');
+   const text=capturedShare.text;
+   for(const token of [cat.name,game.temperament.name,`도달 ${stage}단계`,`이번 ${game.points}봉지`,`내 최고 ${best}봉지`,`츄르 ${game.churu}개`])assert(text.includes(token),'Wrong share text '+token);
+   combinations.add(cat.id+'-'+packet);report.cases.push({catId:cat.id,stage,packet,points:game.points,best,churu:game.churu,filename:file.filename,sha256:file.sha256,scenePath:art.scenePath,passed:true});
+   document.querySelector('#log').textContent=`진행: ${report.cases.length}/${cats.length*stages.length} · ${cat.name} ${stage}단계`;
+  }
+  assert(combinations.size===cats.length*11,'Incomplete rendered combination coverage');report.renderedCombinations=combinations.size;
+  // Force actual scene load failures; retain the real common art and gameplay atlases.
+  const undo=interceptImages((img,src,proceed)=>{if(src.includes('record-art/deploy/'))queueMicrotask(()=>img.onerror?.(new Event('error')));else proceed();});
+  try{
+   for(const cat of cats){
+    const game=gameFor(cat,100),data=recordData(game,999),base=await loadRecordArtwork();
+    await prepareRecord(game,atlas,bags.crown,'caught',999);
+    const actual=await savedPixels();
+    const correct=drawRecordCard(document.createElement('canvas'),data,atlas,bags.crown,{...base,scene:null});
+    const wrong=drawRecordCard(document.createElement('canvas'),data,atlas,bags.potato,{...base,scene:null});
+    assert(actual===await canvasPixels(correct),'Fallback does not use actual character/packet '+cat.id);
+    assert(actual!==await canvasPixels(wrong),'Fallback substituted potato '+cat.id);
+    report.fallback.push({catId:cat.id,packet:'crown',passed:true});
+   }
+  }finally{undo();}
+  // Reverse two real image completions, then ensure old PNG and text cannot win.
+  const oldCat=cats[0],newCat=cats.at(-1),oldGame=gameFor(oldCat,50),newGame=gameFor(newCat,110);
+  let releaseOld,oldLoaded;
+  const loaded=new Promise(resolve=>{oldLoaded=resolve;});
+  const delayedPath=recordArtworkPath(recordData(oldGame,999));
+  const undoDelay=interceptImages((img,src,proceed)=>{if(src===delayedPath){const done=img.onload;img.onload=()=>{releaseOld=()=>done.call(img);oldLoaded();};}proceed();});
+  try{
+   const old=prepareRecord(oldGame,atlas,bags.comet,'caught',999);
+   await loaded;
+   await prepareRecord(newGame,atlas,bags.tide,'caught',999);
+   const latest=await savedFile();releaseOld();await old;
+   const after=await savedFile();assert(after.url===latest.url&&after.filename===latest.filename&&after.sha256===latest.sha256,'Old result replaced the latest PNG');
+   await shareRecord();assert(capturedShare.text.includes(newCat.name)&&capturedShare.text.includes('도달 110단계'),'Old share text survived');
+   report.race={passed:true,filename:after.filename,sha256:after.sha256};
+   override('share',undefined);override('clipboard',{writeText:async text=>{clipboardText=text;}});
+   await shareRecord();assert(clipboardText.includes(newCat.name)&&clipboardText.includes('도달 110단계'),'Clipboard fallback text');
+   report.clipboardPassed=true;report.download={filename:after.filename,sha256:after.sha256,bytes:after.bytes.byteLength};
+  }finally{undoDelay();}
+  // Common background failure must still produce a valid PNG using a generated frame.
+  const undoAll=interceptImages((img,src,proceed)=>{if(src.startsWith('record-art/'))queueMicrotask(()=>img.onerror?.(new Event('error')));else proceed();});
+  try{
+   const fresh=await import('/record-card.mjs?qa-common-failure='+Date.now());
+   const game=gameFor(cats[0],100),data=recordData(game,999),art=await fresh.loadRecordArtwork(data);
+   assert(!art.template&&!art.cheese&&!art.scene,'Common art failure was not injected');
+   const c=fresh.drawRecordCard(document.createElement('canvas'),data,atlas,bags.crown,art);
+   const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));assert(blob&&blob.size>1000,'Common failure prevented PNG output');
+   report.commonArtFailure={passed:true,bytes:blob.size};
+  }finally{undoAll();}
+  report.passed=true;report.finishedAt=new Date().toISOString();window.integration=report;
+  document.querySelector('#log').textContent=JSON.stringify(report,null,2);
+ }catch(error){window.integrationError=String(error);document.querySelector('#log').textContent=String(error);throw error;}
+ finally{restore.reverse().forEach(fn=>fn());document.querySelector('#run').disabled=false;}
+};
+document.querySelector('#run').onclick=()=>window.runIntegration();
+if(params.has('run'))window.runIntegration();
+</script></html>

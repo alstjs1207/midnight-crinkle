@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-11",
+  "project_id": "appgprj_6b114ded62388191b8bd8a7b82fed5e6",
+  "audiencePreserved": "custom",
+  "versionNumber": 25,
+  "versionId": "appgprj_6b114ded62388191b8bd8a7b82fed5e6~appgver_8f73ea6b19708191ade3dbbc8c9ec07b",
+  "sourceCommit": "91284754059cfad534b76b4229aefa82378c96b3",
+  "archive": {
+    "archive_format": "tar",
+    "sediment_file_id": "file_0000000072888206abf9e542616d2c5f",
+    "content_hash": "sha256:56758172f179a443baa2bdc29ae4b9f0102ee561610e27ee0d880f77386023c9",
+    "size_bytes": 83558400,
+    "file_count": 185
+  },
+  "deployment": {
+    "id": "appgdep_6b1af2a2346c81919c61b2742312099d",
+    "status": "succeeded",
+    "url": "https://midnight-crinkle-play.yu-lotti.chatgpt.site",
+    "updatedAt": "2026-12-10T18:43:02.004269+00:00"
+  },
+  "splitUpload": {
+    "project_id": "appgprj_6b114ded62388191b8bd8a7b82fed5e6",
+    "branch": "main",
+    "originalFinalCommit": "ab5186e1e28f3e22b5482c92e9a024f973479afa",
+    "partialCommit": "ae8871f8b0066c4b771cda9864b1b229433f5d5e",
+    "finalCommit": "91284754059cfad534b76b4229aefa82378c96b3",
+    "partialFileCount": 55,
+    "allFileCount": 110,
+    "sourceTreeUnchanged": true
+  },
+  "localArchiveVerification": {
+    "format": "gzip-compressed tar",
+    "transferBytes": 82764398,
+    "transferSHA256": "82aa93a268c45f1334a344ec708931c12a4c06ad86c03d8b15a139a1a8f75079",
+    "logicalFiles": 185,
+    "allSourceMemberHashesMatch": true,
+    "savedFileCountMatches": true,
+    "method": "Logical file SHA-256 against checked source; native Sites reports its stored archive content hash separately."
+  }
+}

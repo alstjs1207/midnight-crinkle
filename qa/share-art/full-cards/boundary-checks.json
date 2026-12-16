@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-11",
+  "cards": [
+    {
+      "packageId": "potato",
+      "checks": {
+        "leftFrame": true,
+        "rightFrame": true,
+        "continuousDivider": true,
+        "correctScene": true,
+        "size": true
+      }
+    },
+    {
+      "packageId": "cookie",
+      "checks": {
+        "leftFrame": true,
+        "rightFrame": true,
+        "continuousDivider": true,
+        "correctScene": true,
+        "size": true
+      }
+    },
+    {
+      "packageId": "puff",
+      "checks": {
+        "leftFrame": true,
+        "rightFrame": true,
+        "continuousDivider": true,
+        "correctScene": true,
+        "size": true
+      }
+    },
+    {
+      "packageId": "tide",
+      "checks": {
+        "leftFrame": true,
+        "rightFrame": true,
+        "continuousDivider": true,
+        "correctScene": true,
+        "size": true
+      }
+    },
+    {
+      "packageId": "orchard",
+      "checks": {
+        "leftFrame": true,
+        "rightFrame": true,
+        "continuousDivider": true,
+        "correctScene": true,
+        "size": true
+      }
+    },
+    {
+      "packageId": "comet",
+      "checks": {
+        "leftFrame": true,
+        "rightFrame": true,
+        "continuousDivider": true,
+        "correctScene": true,
+        "size": true
+      }
+    },
+    {
+      "packageId": "lava",
+      "checks": {
+        "leftFrame": true,
+        "rightFrame": true,
+        "continuousDivider": true,
+        "correctScene": true,
+        "size": true
+      }
+    },
+    {
+      "packageId": "garden",
+      "checks": {
+        "leftFrame": true,
+        "rightFrame": true,
+        "continuousDivider": true,
+        "correctScene": true,
+        "size": true
+      }
+    },
+    {
+      "packageId": "circus",
+      "checks": {
+        "leftFrame": true,
+        "rightFrame": true,
+        "continuousDivider": true,
+        "correctScene": true,
+        "size": true
+      }
+    },
+    {
+      "packageId": "pearl",
+      "checks": {
+        "leftFrame": true,
+        "rightFrame": true,
+        "continuousDivider": true,
+        "correctScene": true,
+        "size": true
+      }
+    },
+    {
+      "packageId": "crown",
+      "checks": {
+        "leftFrame": true,
+        "rightFrame": true,
+        "continuousDivider": true,
+        "correctScene": true,
+        "size": true
+      }
+    }
+  ],
+  "checked": 11,
+  "legacyOutputsUnchanged": 3,
+  "oldRendererRejected": true,
+  "passed": true
+}

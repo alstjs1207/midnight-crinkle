@@ -1,0 +1,51 @@
+{
+  "ready": true,
+  "source": "deploy-webp",
+  "count": 11,
+  "resources": [
+    {
+      "url": "http://127.0.0.1:8876/record-art/deploy/cheese-potato.webp",
+      "bytes": 641872
+    },
+    {
+      "url": "http://127.0.0.1:8876/record-art/deploy/cheese-cookie.webp",
+      "bytes": 623036
+    },
+    {
+      "url": "http://127.0.0.1:8876/record-art/deploy/cheese-puff.webp",
+      "bytes": 633818
+    },
+    {
+      "url": "http://127.0.0.1:8876/record-art/deploy/cheese-tide.webp",
+      "bytes": 633832
+    },
+    {
+      "url": "http://127.0.0.1:8876/record-art/deploy/cheese-orchard.webp",
+      "bytes": 644298
+    },
+    {
+      "url": "http://127.0.0.1:8876/record-art/deploy/cheese-comet.webp",
+      "bytes": 629952
+    },
+    {
+      "url": "http://127.0.0.1:8876/record-art/deploy/cheese-lava.webp",
+      "bytes": 643632
+    },
+    {
+      "url": "http://127.0.0.1:8876/record-art/deploy/cheese-garden.webp",
+      "bytes": 644192
+    },
+    {
+      "url": "http://127.0.0.1:8876/record-art/deploy/cheese-circus.webp",
+      "bytes": 642582
+    },
+    {
+      "url": "http://127.0.0.1:8876/record-art/deploy/cheese-pearl.webp",
+      "bytes": 618892
+    },
+    {
+      "url": "http://127.0.0.1:8876/record-art/deploy/cheese-crown.webp",
+      "bytes": 638904
+    }
+  ]
+}

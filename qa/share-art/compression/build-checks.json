@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-11",
+  "passed": true,
+  "webBytes": 83407067,
+  "aitBytes": 82704601,
+  "unpackedBytes": 83408086,
+  "limitBytes": 100000000,
+  "reviewedWebpCount": 110,
+  "reviewedWebpBytes": 70613560,
+  "maxImageBytes": 676574,
+  "sourcePngBytes": 208650158,
+  "sourcePngHashesUnchanged": true,
+  "aitHashesMatchDeployAssets": true,
+  "webHashesMatchDeployAssets": true,
+  "sourceCombinationPngsExcluded": true,
+  "qaPreviewsExcluded": true,
+  "bundleSHA256": "4cf00913b7587a23157614ca15a50b90d10b68250de06fcd65ce99a6cc87cc54"
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="/">
+<title>치즈 11종 · 실제 공유 카드 렌더러 샘플</title>
+<style>
+@font-face{font-family:Galmuri11;src:url('fonts/Galmuri11.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:Galmuri11;src:url('fonts/Galmuri11-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:block}
+body{margin:0;background:#08172d;color:#ffefc1;font:16px system-ui}main{max-width:1600px;margin:auto;padding:24px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}article{min-width:0}canvas{width:100%;height:auto;display:block}h1{font-size:24px}h2{font-size:18px}p{line-height:1.6}a{color:#9fe9d5}
+</style>
+<main><h1>치즈 11종 · 게임 종료 후 공유 카드 샘플</h1><p>실제 drawRecordCard 렌더러와 게임의 단계별 봉지 선택 규칙을 사용합니다. 이름·난이도·점수·도달 단계·최고 기록·츄르를 임의 데이터로 합성했습니다. 새 그림의 게임 내 자동 선택과 배포 반영 전 미리보기입니다.</p><p id="status">이미지와 글꼴 준비 중…</p><section id="cards"></section></main>
+<script type="module">
+import {drawRecordCard,loadRecordArtwork} from '../../record-card.mjs?v=record-scenes2';
+import {CATS,packageForStage} from '../../game-core.mjs';
+const load=src=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(Error(src));image.src=src;});
+const stages=[8,15,25,35,45,55,65,75,85,95,105];
+const names=['감자칩','초코쿠키','옥수수콘','김부각','복숭아 링','별 과자','매운 삼각칩','녹차웨하스','캐러멜 팝콘','흑임자 과자','왕관 과자'];
+const useDeploy=new URLSearchParams(location.search).get('art')==='deploy';
+window.shareArtSource=useDeploy?'deploy-webp':'original-png';
+try{
+ const [art]=await Promise.all([loadRecordArtwork(),document.fonts.load('bold 54px Galmuri11')]);
+ await document.fonts.ready;
+ if(!document.fonts.check('bold 54px Galmuri11'))throw Error('Font not ready');
+ window.renderedShareCards=[];
+ for(const [index,stage] of stages.entries()){
+  const packageId=packageForStage(stage)[1];
+  const illustration=await load(useDeploy?`../../record-art/deploy/cheese-${packageId}.webp`:`../../record-art/combinations/cheese-${packageId}.png`);
+  const data={catId:'cheese',name:CATS[0].name,temperament:CATS[0].temperament,selected:0,points:stage-1,stage,best:Math.max(12,stage+6),churu:Math.floor((stage-1)/7)*3};
+  const article=document.createElement('article');
+  const heading=document.createElement('h2');heading.textContent=`${index+1}. ${names[index]} · ${data.points}봉지 / ${stage}단계`;
+  const card=drawRecordCard(document.createElement('canvas'),data,null,null,{...art,scene:illustration});
+  card.id=`share-${packageId}`;card.setAttribute('aria-label',`${names[index]} 공유 이미지 · 임의 기록`);
+  const link=document.createElement('a');link.textContent='PNG 저장';link.download=`cheese-${packageId}-share.png`;link.href=card.toDataURL('image/png');
+  article.append(heading,card,link);document.querySelector('#cards').append(article);
+  window.renderedShareCards.push({packageId,name:names[index],data,width:card.width,height:card.height,dataURL:link.href});
+ }
+ document.querySelector('#status').textContent=`11장 렌더링 완료 · ${window.shareArtSource} · 모든 기록은 미리보기용 임의 데이터`;
+ window.shareCardsReady=true;
+}catch(error){document.querySelector('#status').textContent=String(error);window.shareCardsError=String(error);throw error;}
+</script>
+</html>

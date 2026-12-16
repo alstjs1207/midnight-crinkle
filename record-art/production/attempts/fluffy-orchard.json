@@ -1,0 +1,35 @@
+{
+  "id": "fluffy-orchard",
+  "maxAttempts": 2,
+  "attempts": [
+    {
+      "number": 1,
+      "status": "generated",
+      "startedAt": "2026-12-10T18:04:32.862Z",
+      "prompt": "Use case: precise-object-edit. Asset type: production upper illustration panel of the Korean pixel-art cat game share card.\nImage 1 is the locked approved target-cat potato panel. Image 2 is the target PACKET atlas. Change ONLY the packet and the matching snack in the mouth/on the cushion. Preserve the cat identity and all room pixels as closely as possible.\nTarget cat 복실이 / fluffy: A large fluffy BROWN/BLACK tabby Maine Coon, tall tufted ears, huge CREAM chest ruff, long brown striped fur and very bushy tail, amber-green eyes, dignified face. Do not replace with a short-haired orange tabby.\nMaintain the SAME cozy polished pixel illustration, navy moonlit window, turquoise crescent moon, warm amber lamp/books left, framed mountain picture/plants right, wooden floor and teal round cushion, gold top/side pixel border and exact fixed title '한밤에 몰래 뜯냥'. ONE LANDSCAPE panel 1568×1003, aspect 1.563, matching the reference scene. Not a tall card and not a collage. End immediately above the runtime nameplate; no nameplate or statistics panel.\nONE cat centered slightly right, naturally sitting on the cushion hugging ONE OPEN packet in front of its torso. Keep the packet roughly the same size/position and its front print visible. One front paw rests on the packet rim near the matching snack at the mouth; the other front paw hugs the packet side. TWO front paws and TWO hind paws TOTAL. Two hind paws can show on either side of the packet; one tail curling to right. All limbs attach naturally to shoulders/hips hidden behind packet. No spare paw, duplicate leg, detached hand, extra arm, twisted anatomy, floating packet, or second cat. Do not duplicate the reference cat behind the target cat. Adapt its fur, build, face, eye expression and accessories to the target identity, rather than recoloring the orange kitten.\nPacket orchard (복숭아 링): 분홍 체크 봉지, 과수원·복숭아 단면·분홍 링. Actual edible snack: 분홍·노랑 복숭아 링. The snack near mouth and on cushion MUST match this type. Packet atlas has two frames: sealed left, OPEN right. Ignore all colored strips or transparent pixels OUTSIDE the bag; they are not part of the scene. Match the printed front motif faithfully. Keep only text already present on that packet; do NOT invent text on picture-only packets.\nNo cat name, difficulty label/badge, score, stage, best record, churu count, watermark, new slogan, extra UI, or example numbers. Preserve the existing fixed game title. Do not add decorative props or extra bags. Match crisp stepped pixel edges, navy/teal palette and warm lamp lighting. Output ONE finished production illustration.",
+      "references": [
+        "/Users/msyu/study/cat/record-art/combinations/fluffy-potato.png",
+        "/Users/msyu/study/cat/bags/orchard.webp"
+      ],
+      "finishedAt": "2026-12-10T18:05:04.889Z",
+      "source": "/Users/msyu/.codex/generated_images/01a260b3-bc1c-7fc0-858f-d4d9cb98dd4f/exec-76ce301e-365a-4e52-9be5-2cfd7896ce0a.png",
+      "image": "record-art/combinations/fluffy-orchard.png",
+      "bytes": 1972298,
+      "width": 1568,
+      "height": 1003,
+      "sha256": "ea444370181722eca1a0426672422197ae16fa8b60ea1a62ad068ba2732e34cc",
+      "review": {
+        "status": "ok",
+        "reviewedAt": "2026-12-10T18:10:21.036Z",
+        "method": "Direct visual inspection of generated image against cat and packet references",
+        "note": "Direct vision: orchard overview and anatomy sheet; correct cat, peach bag and rings, two forepaws/two hind paws and one tail, no serious defect."
+      }
+    }
+  ],
+  "review": {
+    "status": "ok",
+    "reviewedAt": "2026-12-10T18:10:21.036Z",
+    "method": "Direct visual inspection of generated image against cat and packet references",
+    "note": "Direct vision: orchard overview and anatomy sheet; correct cat, peach bag and rings, two forepaws/two hind paws and one tail, no serious defect."
+  }
+}

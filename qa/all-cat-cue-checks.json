@@ -1,0 +1,76 @@
+{
+  "results": [
+    {
+      "id": "black",
+      "tutorial": true,
+      "initialCue": "ear",
+      "ended": "caught"
+    },
+    {
+      "id": "siamese",
+      "tutorial": true,
+      "initialCue": "ear",
+      "ended": "caught"
+    },
+    {
+      "id": "boss",
+      "tutorial": true,
+      "initialCue": "ear",
+      "ended": "caught"
+    },
+    {
+      "id": "fluffy",
+      "tutorial": true,
+      "initialCue": "ear",
+      "ended": "caught"
+    },
+    {
+      "id": "grandpa",
+      "tutorial": true,
+      "initialCue": "ear",
+      "ended": "caught"
+    }
+  ],
+  "loaded": [
+    {
+      "file": "cheese-cues.webp?v=paw2",
+      "bytes": 126024
+    },
+    {
+      "file": "black-cues.webp",
+      "bytes": 98842
+    },
+    {
+      "file": "tuxedo-cues.webp",
+      "bytes": 110980
+    },
+    {
+      "file": "white-cues.webp",
+      "bytes": 127606
+    },
+    {
+      "file": "calico-cues.webp",
+      "bytes": 121694
+    },
+    {
+      "file": "boss-cues.webp",
+      "bytes": 100850
+    },
+    {
+      "file": "fluffy-cues.webp",
+      "bytes": 137208
+    },
+    {
+      "file": "siamese-cues.webp",
+      "bytes": 99252
+    },
+    {
+      "file": "spots-cues.webp",
+      "bytes": 131902
+    },
+    {
+      "file": "grandpa-cues.webp",
+      "bytes": 126886
+    }
+  ]
+}

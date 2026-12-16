@@ -1,9 +1,9 @@
 import {HIDE_DISTANCE} from './cheese-cues.mjs?v=8';
 import {spriteNames,clips} from './sprites/manifest.js';
-import {prepareRecord,shareRecord,saveBest} from './record.js?v=card2';
+import {prepareRecord,shareRecord,saveBest} from './record.js?v=share1101';
 import {seamMotion} from './foil.js';
 import {soundEvent,soundFrame,endingSound} from './soundtrack.js?v=audio2';
-import {Game,CATS,usesCuePatterns,TEMPERAMENTS,ENDING_DURATION,PACKAGES,packageForStage} from './game-core.mjs?v=result2';
+import {Game,CATS,usesCuePatterns,TEMPERAMENTS,ENDING_DURATION,PACKAGES,packageForStage} from './game-core.mjs?v=allcats1';
 const $=s=>document.querySelector(s), canvas=$('#scene'),ctx=canvas.getContext('2d');
 const sprites={},thumbs=[];
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));

@@ -6,7 +6,8 @@ export const TEMPERAMENTS = {
  alert:{name:'예민한 고양이',hint:'귀가 빨리 돌아와요. 쫑긋하면 잠깐 멈춰요.',alert:1.24,settle:.9},
  sensitive:{name:'민감한 고양이',hint:'눈을 뜨면 바로 떼세요. 다시 잠들 때까지 기다려요.',alert:1.5,settle:.78}
 };
-export function usesCuePatterns(cat){return cat.temperament==='normal'||cat.temperament==='alert';}
+// Every character reads the same gestures; temperament still scales noise.
+export function usesCuePatterns(cat){return Boolean(cat);}
 export const CATS = [
  {id:'cheese',temperament:'normal',name:'치즈',color:'#ee922c',type:'orange',tag:'간식은 내가 접수한다냥',desc:'봉지를 뺏어 눈 감고 오독오독.',ending:['이 봉지는 이제 내 거다냥!','눈 감고… 오독오독. 행복하다냥.'],warnings:['귀 레이더, 가동…','냄새가 수상하다냥?','꼬리가 씰룩! 손 떼라냥!']},
  {id:'black',temperament:'sensitive',name:'까망이',color:'#3f485c',type:'black',tag:'어둠 속 간식 도둑',desc:'눈만 번쩍! 앞발로 봉지를 슬쩍.',ending:['어둠 속에서… 눈이 번쩍!','앞발만 쓱. 아무도 못 봤다냥.'],warnings:['어둠 속 귀가 쫑긋…','누가 바스락거렸냥?','눈이 번쩍! 그대로 멈춰!']},

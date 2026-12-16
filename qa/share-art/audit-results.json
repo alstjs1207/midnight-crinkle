@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-11",
+  "method": "Direct model vision review, no delegated codex exec audit. PNG decode/dimensions/hashes checked locally.",
+  "checked": 11,
+  "ok": 11,
+  "review": 0,
+  "bad": 0,
+  "pending": 99,
+  "results": [
+    {
+      "id": "cheese-potato",
+      "verdict": "ok",
+      "checks": {
+        "catIdentity": "pass",
+        "packageIdentity": "pass",
+        "snackIdentity": "pass",
+        "pawContact": "pass",
+        "faceAndAnatomy": "pass",
+        "compositionAndStyle": "pass",
+        "noVariableText": "pass",
+        "fileIntegrity": "pass"
+      },
+      "reasons": [
+        "노랑 감자칩 포장·원형 감자칩·발바닥 문양 일치."
+      ],
+      "width": 1568,
+      "height": 1003,
+      "sha256": "70265cb27d8bf2e51700f4a2fe1ec5a6484178f6a17ae2412ea3ed8dedcd9a4e"
+    },
+    {
+      "id": "cheese-cookie",
+      "verdict": "ok",
+      "checks": {
+        "catIdentity": "pass",
+        "packageIdentity": "pass",
+        "snackIdentity": "pass",
+        "pawContact": "pass",
+        "faceAndAnatomy": "pass",
+        "compositionAndStyle": "pass",
+        "noVariableText": "pass",
+        "fileIntegrity": "pass"
+      },
+      "reasons": [
+        "빨강 초코쿠키 포장·초콜릿 청크 쿠키 일치."
+      ],
+      "width": 1568,
+      "height": 1003,
+      "sha256": "9eb6d71552c38ae9a8e6fe1dcea786442c279864198bc35b17bcf1b8c9dd8c31"
+    },
+    {
+      "id": "cheese-puff",
+      "verdict": "ok",
+      "checks": {
+        "catIdentity": "pass",
+        "packageIdentity": "pass",
+        "snackIdentity": "pass",
+        "pawContact": "pass",
+        "faceAndAnatomy": "pass",
+        "compositionAndStyle": "pass",
+        "noVariableText": "pass",
+        "fileIntegrity": "pass"
+      },
+      "reasons": [
+        "보라 옥수수콘 포장·굽은 콘과 밝은 크림 문양 일치."
+      ],
+      "width": 1568,
+      "height": 1003,
+      "sha256": "1799348bbe3a825650455e42f58cbaa6764e7d3a1b1dbd5def6f3ca3c43d5ad3"
+    },
+    {
+      "id": "cheese-tide",
+      "verdict": "ok",
+      "checks": {
+        "catIdentity": "pass",
+        "packageIdentity": "pass",
+        "snackIdentity": "pass",
+        "pawContact": "pass",
+        "faceAndAnatomy": "pass",
+        "compositionAndStyle": "pass",
+        "noVariableText": "pass",
+        "fileIntegrity": "pass"
+      },
+      "reasons": [
+        "청록 김부각 포장·김/쌀튀김 질감 일치."
+      ],
+      "width": 1568,
+      "height": 1003,
+      "sha256": "dc8bbf1940e8b18c25f30590aecc34e38a596eeb4451f1ef6d8dbbd2069868e4"
+    },
+    {
+      "id": "cheese-orchard",
+      "verdict": "ok",
+      "checks": {
+        "catIdentity": "pass",
+        "packageIdentity": "pass",
+        "snackIdentity": "pass",
+        "pawContact": "pass",
+        "faceAndAnatomy": "pass",
+        "compositionAndStyle": "pass",
+        "noVariableText": "pass",
+        "fileIntegrity": "pass"
+      },
+      "reasons": [
+        "분홍 체크·복숭아 과수원/단면·구멍 있는 링 일치."
+      ],
+      "width": 1568,
+      "height": 1003,
+      "sha256": "dbb309842fd466adeb53e4f357ccb4b977da8b191c5a61940f6ca8d2a04d5d3c"
+    },
+    {
+      "id": "cheese-comet",
+      "verdict": "ok",
+      "checks": {
+        "catIdentity": "pass",
+        "packageIdentity": "pass",
+        "snackIdentity": "pass",
+        "pawContact": "pass",
+        "faceAndAnatomy": "pass",
+        "compositionAndStyle": "pass",
+        "noVariableText": "pass",
+        "fileIntegrity": "pass"
+      },
+      "reasons": [
+        "남색 우주/혜성 별 문양과 별 모양 과자 일치."
+      ],
+      "width": 1568,
+      "height": 1003,
+      "sha256": "adfd4d7791d3c9e8cc5ce9c1b8b0899fb7cc3a9f91c2f35a5e32433797a3b10d"
+    },
+    {
+      "id": "cheese-lava",
+      "verdict": "ok",
+      "checks": {
+        "catIdentity": "pass",
+        "packageIdentity": "pass",
+        "snackIdentity": "pass",
+        "pawContact": "pass",
+        "faceAndAnatomy": "pass",
+        "compositionAndStyle": "pass",
+        "noVariableText": "pass",
+        "fileIntegrity": "pass"
+      },
+      "reasons": [
+        "빨강/검정 화산과 붉은 삼각칩 일치."
+      ],
+      "width": 1568,
+      "height": 1003,
+      "sha256": "0f59ca90f5231b7ec3be9e15627fb5ec8e69bcc1c9115fa9fa39e34cd5e1db73"
+    },
+    {
+      "id": "cheese-garden",
+      "verdict": "ok",
+      "checks": {
+        "catIdentity": "pass",
+        "packageIdentity": "pass",
+        "snackIdentity": "pass",
+        "pawContact": "pass",
+        "faceAndAnatomy": "pass",
+        "compositionAndStyle": "pass",
+        "noVariableText": "pass",
+        "fileIntegrity": "pass"
+      },
+      "reasons": [
+        "연두 체크·녹차웨하스 글씨·초록 크림층 일치."
+      ],
+      "width": 1568,
+      "height": 1003,
+      "sha256": "965f33528281a019c507e2bfec4c152814f55aad5d66d6154ce5d6745c0c2b56"
+    },
+    {
+      "id": "cheese-circus",
+      "verdict": "ok",
+      "checks": {
+        "catIdentity": "pass",
+        "packageIdentity": "pass",
+        "snackIdentity": "pass",
+        "pawContact": "pass",
+        "faceAndAnatomy": "pass",
+        "compositionAndStyle": "pass",
+        "noVariableText": "pass",
+        "fileIntegrity": "pass"
+      },
+      "reasons": [
+        "빨강 커튼·청록 패널·줄무늬 팝콘 컵과 캐러멜 팝콘 일치."
+      ],
+      "width": 1568,
+      "height": 1003,
+      "sha256": "ccf65aa5f9b0e27e278e0d1664d8ceb9a5e8f5b31cfe7955b76d8738e9f0fff2"
+    },
+    {
+      "id": "cheese-pearl",
+      "verdict": "ok",
+      "checks": {
+        "catIdentity": "pass",
+        "packageIdentity": "pass",
+        "snackIdentity": "pass",
+        "pawContact": "pass",
+        "faceAndAnatomy": "pass",
+        "compositionAndStyle": "pass",
+        "noVariableText": "pass",
+        "fileIntegrity": "pass"
+      },
+      "reasons": [
+        "보라 초승달/인물/구름 문양과 깨가 박힌 짙은 둥근 과자 일치."
+      ],
+      "width": 1568,
+      "height": 1003,
+      "sha256": "629ea2131fdd5632e93b73518a635830a07573941f5bdd547eb4801e9a8de00e"
+    },
+    {
+      "id": "cheese-crown",
+      "verdict": "ok",
+      "checks": {
+        "catIdentity": "pass",
+        "packageIdentity": "pass",
+        "snackIdentity": "pass",
+        "pawContact": "pass",
+        "faceAndAnatomy": "pass",
+        "compositionAndStyle": "pass",
+        "noVariableText": "pass",
+        "fileIntegrity": "pass"
+      },
+      "reasons": [
+        "남색/금색 왕관·월계수·리본 포장과 금색 왕관 모양 과자 일치."
+      ],
+      "width": 1568,
+      "height": 1003,
+      "sha256": "f481ea05d5b245082e4361ef3e1b0f7eb6f2b967322b4ceb92ac0a2aba71ec4b"
+    }
+  ],
+  "historicalScope": "Cheese-first audit, before the remaining 99 combinations",
+  "supersededBy": "production/coverage-and-duplicates.json"
+}

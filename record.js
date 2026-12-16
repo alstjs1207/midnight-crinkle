@@ -1,5 +1,5 @@
 // Prepare the PNG before the share tap so the native share sheet keeps its user activation.
-import {drawRecordCard,loadRecordArtwork} from './record-card.mjs';
+import {drawRecordCard,loadRecordArtwork} from './record-card.mjs?v=record-scenes2';
 let record;
 const sessionBests=new Map();
 export function saveBest(catId,score){
@@ -33,7 +33,7 @@ export async function prepareRecord(game,atlas,bagAtlas,outcome,best){
   status.textContent='이미지 다운로드를 시작했어요. 저장한 파일을 확인해 주세요.';
  };
  try{
-  const [art]=await Promise.all([loadRecordArtwork(),document.fonts.load('bold 54px Galmuri11')]);
+  const [art]=await Promise.all([loadRecordArtwork(data),document.fonts.load('bold 54px Galmuri11').catch(()=>[])]);
   if(record!==current)return;
   const card=drawRecordCard(document.createElement('canvas'),data,atlas,bagAtlas,art);
   const blob=await new Promise(resolve=>card.toBlob(resolve,'image/png'));
@@ -61,9 +61,11 @@ export async function shareRecord(){
    await navigator.share(payload);
   }else if(navigator.clipboard){
    await navigator.clipboard.writeText(current.text);
+   if(record!==current)return;
    status.textContent='공유할 기록을 복사했어요.';
   }else status.textContent=current.text;
  }catch(error){
+  if(record!==current)return;
   if(error.name!=='AbortError')status.textContent='공유할 수 없어요. 이미지 저장을 이용하세요.';
  }
 }
