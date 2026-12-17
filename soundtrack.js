@@ -18,7 +18,7 @@ function stopWrapper(){
  stop(wrapper);wrapper=undefined;
 }
 function play(name, level = .55, rate = 1, loop = false) {
- if (!enabled || !focused || document.hidden || !ready || context.state !== 'running' || !samples.has(name)) return;
+ if (state==='ad' || !enabled || !focused || document.hidden || !ready || context.state !== 'running' || !samples.has(name)) return;
  const node = context.createBufferSource();
  node.buffer = samples.get(name);
  node.playbackRate.value = rate;
@@ -41,7 +41,7 @@ function silence() {
  music = wrapper = undefined;
 }
 function syncMusic() {
- if (state === 'paused' || document.hidden || !focused || !enabled) {stop(music);music=undefined;return;}
+ if (state === 'paused' || state === 'ad' || document.hidden || !focused || !enabled) {stop(music);music=undefined;return;}
  if (!music) music = play('midnight-caper', .23, 1, true);
 }
 function resumeAudio(){
@@ -115,14 +115,15 @@ export function soundEvent(event,game){
    for(const node of active)if(node!==music)stop(node);
   }
   stopWrapper();lastBeat='';nextBreath=game.clock+2;
+  if(state==='ad')silence();
   if(state==='paused'){silence();play('pause');}
   if(state==='play'){
-   if(previous!=='settling')play(previous==='paused'?'resume':'start');
+   if(previous!=='settling')play(previous==='paused'||previous==='reviving'?'resume':'start');
    lastSecond=Math.ceil(game.left);
   }
   if(state==='fever')play(previous==='paused'?'resume':'fever-in',.75,1);
   if(state==='settling')play('purr',.5);
-  if(state==='result')play(game.lastReason==='caught'?'fail':game.points?'success':'timeout');
+  if(state==='result'&&previous!=='ad')play(game.lastReason==='caught'?'fail':game.points?'success':'timeout');
   syncMusic();
  }else if(event.type==='churu'){play('slice',.63,1+Math.min(12,game.combo)*.025);if(event.hits.length>1)play('cascade',.55);}
  else if(event.type==='launch')play('launch',.34,1+game.flight.wave%3*.12);

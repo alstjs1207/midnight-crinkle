@@ -1,0 +1,53 @@
+{
+  "createdAt": "2026-12-16T23:35:30.397813+09:00",
+  "baselineCommit": "b001c3c3dbd5ab0a501d011b7d74833213ddf7c4",
+  "automaticTests": {
+    "passed": 81,
+    "failed": 0
+  },
+  "openSpecStrict": {
+    "passed": 3,
+    "failed": 0
+  },
+  "adMode": {
+    "toss": "Official test group wired to @apps-in-toss/web-framework 3.12.0; SDK callbacks tested; actual native ad playback not tested",
+    "browser": "Localhost-only 5 second simulator, visibly marked as not a real ad",
+    "productionAdsEnabled": false
+  },
+  "sourceSHA256": {
+    "game-core.mjs": "e7889540e362401c48929343f76461188f10c3b6cf58a36911775a632e6c5dca",
+    "game.js": "c1f707f40eb7f7bf267ce5e4dea25dc1759955576ee9b659eceebe4340500d10",
+    "rewarded-ad.mjs": "9da42caa418066cd72303cf95b906ca9f786607b371a3d2ed31ca239e01dd6ee",
+    "test-ad.mjs": "4f784943a3cc55f03a1dbb33597275ce56377173cbe22def68ad9d05c8d3c788",
+    "toss-ads-entry.mjs": "3200e4e224147c9bcc71685acae3a7a4535b4220470c96f8bc2a99f5adf2a8f5",
+    "record.js": "983bec19c98935a4460afe0b3b0654d1873b91850d01d8b91289f2dbefd512e1",
+    "record-card.mjs": "24d321ef1690090e0d06ac0de73a219c126c848e4ecaf7ddf899ba2ba3110e97",
+    "soundtrack.js": "945dca84ccb71fa0db57a5b5ad7d73222cb5f0665e54bd76d5e8ac88fd41158b",
+    "index.html": "4a24f695f8ac52d62e1ed5507fe6a32bcda20e030a494929f70284ab3541dabb",
+    "style.css": "cd9fed4fc8d0e516c1e63e5d9777d200a2f9b444a1d9414e489727e4871cd59e",
+    "scripts/build-web.mjs": "01ea7da1f9bdce4c062a59805fb8e5e6d924a21aa2c8d07b502385d39b12943e",
+    "scripts/build-ad-bridge.mjs": "eab37d9d7636c5551db53bc419eb7a1013b943a15323bbd33dfeec9cc0e170e6"
+  },
+  "build": {
+    "date": "2026-12-16",
+    "passed": true,
+    "webBytes": 83482202,
+    "aitBytes": 82729898,
+    "unpackedBytes": 83483414,
+    "limitBytes": 100000000,
+    "reviewedWebpCount": 110,
+    "reviewedWebpBytes": 70613560,
+    "maxImageBytes": 676574,
+    "sourcePngBytes": 208650158,
+    "sourcePngHashesUnchanged": true,
+    "aitHashesMatchDeployAssets": true,
+    "webHashesMatchDeployAssets": true,
+    "sourceCombinationPngsExcluded": true,
+    "qaPreviewsExcluded": true,
+    "bundleSHA256": "30c57efd6d64e665dfa01b7c0dabe948873cc644bcdf48f2aec71ad99848be4e"
+  },
+  "runtimeBundles": {
+    "game.js": "19561803a3779605b16714824c5ef92b7907976ecd49fbd4972104393fecad9f",
+    "toss-ads.js": "5386a4b1d9e01a221cabfec3ed7ed986a97d4d2cbc4ec53d6559362d12ba5a6a"
+  }
+}

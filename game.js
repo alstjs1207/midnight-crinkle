@@ -1,9 +1,11 @@
+import {ReviveFlow} from './rewarded-ad.mjs';
+import {createRewardedAds} from './test-ad.mjs';
 import {HIDE_DISTANCE} from './cheese-cues.mjs?v=8';
 import {spriteNames,clips} from './sprites/manifest.js';
-import {prepareRecord,shareRecord,saveBest,discardRecord} from './record.js?v=webmedia1';
+import {prepareRecord,shareRecord,saveBest,discardRecord} from './record.js?v=revive1';
 import {seamMotion} from './foil.js';
-import {soundEvent,soundFrame,endingSound} from './soundtrack.js?v=audio3';
-import {Game,CATS,usesCuePatterns,TEMPERAMENTS,ENDING_DURATION,PACKAGES,packageForStage} from './game-core.mjs?v=allcats1';
+import {soundEvent,soundFrame,endingSound} from './soundtrack.js?v=revive1';
+import {Game,CATS,usesCuePatterns,TEMPERAMENTS,ENDING_DURATION,PACKAGES,packageForStage} from './game-core.mjs?v=revive1';
 const $=s=>document.querySelector(s), canvas=$('#scene'),ctx=canvas.getContext('2d');
 const sprites={},thumbs=[];
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
@@ -11,14 +13,19 @@ const mix=(a,b,t)=>a+(b-a)*t;
 const smooth=t=>{t=clamp(t);return t*t*(3-2*t)};
 const ramp=(t,a,b)=>smooth((t-a)/(b-a));
 let last=0,viewTime=0,pointerId=null,spaceHeld=false,noticeText='',particles=[],flash=0;
-let nextBagHeld=false,bonusUntil=0,roundBest=0;
+let nextBagHeld=false,bonusUntil=0,roundBest=0,reviveFlow;
 const game=new Game({onEvent:event});
 // Read-only inspection surface for QA. All gameplay input still goes through the UI.
 window.catGame={snapshot:()=>game.snapshot(),characters:CATS.map(({id,name})=>({id,name}))};
 function event(e){
+ if(e.type==='state'&&e.state==='reviving'&&(document.hidden||!document.hasFocus())){
+  game.pause();
+  return;
+ }
  soundEvent(e,game);
  if(e.type==='state'&&e.state==='result')roundBest=saveBest(game.cat.id,game.points);
- if(e.type==='state'){if(e.state!=='result')discardRecord();pointerId=null;spaceHeld=false;nextBagHeld=false;syncUI();}
+ if(e.type==='state'){if(e.state!=='ad')reviveFlow?.cancel();if(e.state!=='result')discardRecord();pointerId=null;spaceHeld=false;nextBagHeld=false;syncUI();}
+ if(e.type==='state'&&e.state==='play'&&!game.reviveUsed)reviveFlow?.prepare();
  if(e.type==='perfect')bonusUntil=game.clock+.75;
  if(e.type==='select')refreshSelection();
  if(e.type==='churu'&&game.combo===e.hits.length)firstTreatTime=game.clock;
@@ -37,7 +44,7 @@ function syncUI(){
  document.body.classList.remove('demo-fever');
  swipeOrigin=null;trails=[];
  const state=game.state;document.body.dataset.state=state;viewTime=0;noticeText='';
- for(const id of ['#title','#hud','#cat-tag','#notice','#picker','#tutorial','#result-card','#scene-caption','#action','#home','#demo'])setHidden(id,true);
+ for(const id of ['#title','#hud','#cat-tag','#notice','#picker','#tutorial','#result-card','#revive-countdown','#scene-caption','#action','#home','#demo'])setHidden(id,true);
  $('#game').classList.remove('urgent','critical');
  const action=$('#action'),home=$('#home');home.textContent='고양이 선택';
  const hints={home:'고양이가 잠들었다. 간식 작전, 개시!',select:'고양이의 성격이 오늘 밤의 난이도예요.',tutorial:'한 번에 다 뜯으려다간… 들킨다냥!',play:'잠들면 봉지를 꾹 · 눈을 뜨면 손 떼기',paused:'잠깐 쉬어 가도 간식은 도망가지 않는다냥.',ending:'',preview:'',result:'다음 간식 작전도 함께할 거냥?'};
@@ -50,6 +57,8 @@ function syncUI(){
    $('#hint').textContent=game.cat.name+'의 잠버릇을 보고 손을 바꿔요.';
   }else $('#tutorial ol').innerHTML=originalLesson;
   setHidden('#tutorial',false);setHidden('#cat-tag',false);setHidden('#action',false);setHidden('#home',false);action.textContent='▶ 작전 개시!';}
+ if(state==='reviving'){setHidden('#hud',false);setHidden('#revive-countdown',false);$('#revive-number').textContent=String(Math.ceil(game.countdownLeft));updateHUD();}
+ if(state==='ad'){setHidden('#notice',false);$('#notice').textContent='광고 시청 중…';}
  if(state==='play'){if(game.cues)$('#hint').textContent='';setHidden('#hud',false);setHidden('#cat-tag',false);}
  if(state==='fever'||state==='settling'){
   setHidden('#hud',false);setHidden('#notice',false);
@@ -73,12 +82,13 @@ function syncUI(){
  }
  if(state==='result'){
   if(game.cues?.mistake)$('#result-desc').textContent=game.cues.mistake;
-  $('#result-desc').textContent+=' · 츄르 '+game.churu+'개';
+  $('#result-desc').textContent+=' · 츄르 '+game.churu+'개'+(game.reviveUsed?' · 부활 사용':'');
   $('#result-level').textContent=game.cat.name+' · '+game.temperament.name+' · 내 최고 '+roundBest+'봉지';
   prepareRecord(game,feverCats,packageSprite(packageForStage(game.level+1)).img,$('#result-kicker').textContent,roundBest);
  }
  if(state==='home'){$('#title .eyebrow').textContent='MIDNIGHT SNACK CLUB';$('#title h1').innerHTML='한밤에<br><em>몰래 뜯냥</em>';$('#title .edition').textContent='잠든 고양이 몰래 과자 봉지 뜯기';}
  $('#cat-tag').textContent=`${game.cat.name} · ${game.temperament.name}`;$('#cat-label').textContent='';
+ refreshRevive();
  canvas.setAttribute('aria-label',`${game.cat.name}, ${state==='fever'?'날아오는 츄르를 드래그로 자르기':state==='play'?(game.cues?'고양이의 동작에 맞춰 톡톡, 꾹, 멈추기 또는 옆으로 밀기':'봉지 어디든 길게 눌러 뜯기'):'고양이와 과자 봉지'}`);
 }
 $('#action').onclick=()=>{
@@ -86,6 +96,21 @@ $('#action').onclick=()=>{
 };
 $('#home').onclick=()=>{game.release(false);game.change(['select','demo','lessonPassed'].includes(game.state)?'home':'select');};
 $('#demo').onclick=()=>game.practice();
+function refreshRevive(){
+ const offer=$('#revive-offer'),button=$('#revive');
+ const ads=reviveFlow?.ads;
+ offer.hidden=!game.canRevive||!ads||ads.mode==='unavailable'||ads.available===false;
+ button.disabled=offer.hidden||reviveFlow.busy||reviveFlow.isPreparing;
+ button.textContent=reviveFlow&&!reviveFlow.ads.ready&&!reviveFlow.isPreparing?'광고 다시 준비':
+  (reviveFlow?.ads.mode==='local-test'?'테스트 광고 보고 이어하기':'광고 보고 이어하기');
+ $('#revive-terms').textContent='한 판에 1회 · 점수·단계 유지 · '+(game.lastReason==='timeout'?'20초 추가':'남은 시간 '+Math.ceil(game.left)+'초 유지');
+ $('#revive-status').textContent=reviveFlow?.message||(!reviveFlow||reviveFlow.isPreparing?'광고 준비 중…':'');
+}
+$('#revive').onclick=()=>{if(!reviveFlow)return;if(!reviveFlow.ads.ready){reviveFlow.prepare();return;}reviveFlow.request();};
+async function setupAds(){
+ const ads=await createRewardedAds();reviveFlow=new ReviveFlow(game,ads,{onChange:refreshRevive});
+ refreshRevive();await reviveFlow.prepare();
+}
 $('#share').onclick=shareRecord;
 $('#pause').onclick=()=>game.pause();$('#preview').onclick=()=>game.preview();
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.remove('boop');void b.offsetWidth;b.classList.add('boop');});
@@ -567,8 +592,9 @@ const sleepTalk = {
  siamese:'한 번만 더 바스락…', fluffy:'목털이 간질간질하다냥…', spots:'이따만한 과자… 내 거…', grandpa:'딱 한 조각만… 쿨쿨…'
 };
 function updateHUD(){
- const g=game;if(g.state!=='play')return;
+ const g=game;if(!['play','reviving'].includes(g.state))return;
  $('#timer').textContent=String(Math.ceil(g.left)).padStart(2,'0');$('#timer').style.color=g.left<=5?'#ff9f8b':'';$('#score').textContent=String(g.points).padStart(2,'0');$('#cat-label').textContent=`STAGE ${String(g.level+1).padStart(2,'0')}`;
+ if(g.state==='reviving')return;
  $('#game').classList.toggle('urgent',g.left<=5);
  $('#game').classList.toggle('critical',g.left<=2);
  let message='',tone='';
@@ -787,13 +813,14 @@ function render(dt){
   text(g.cat.tag,180,525,10,'#ffe1a3');
  }else{
   if(g.state==='play'&&g.cues&&!g.complete&&!g.warning&&!g.cues.sleepLeft)drawCatCue(g.cues);else idleCat();
-  const isPlay=g.state==='play';const p=isPlay?g.visualTear:0;
+  const isPlay=g.state==='play'||g.state==='reviving';const p=isPlay?g.visualTear:0;
   let bagY=playBag.y,alpha=1,scale=1;
   if(g.complete){const done=1.05-g.complete,exit=ramp(done,.48,.96);bagY-=exit*32;alpha=1-exit;scale=1+Math.sin(ramp(done,0,.3)*Math.PI)*.035;}
-  bag(playBag.x+(g.cues?.slide||0),bagY,{progress:p,tension:isPlay?g.tension:0,time:g.clock,open:g.complete>0,alpha,scale,hands:isPlay});
+  bag(playBag.x+(g.cues?.slide||0),bagY,{progress:p,tension:isPlay?g.tension:0,time:g.clock,open:g.complete>0,alpha,scale,hands:isPlay&&g.state==='play'});
   if(g.state==='play'&&!g.holding&&g.complete===0&&!g.warning){const pulse=(Math.sin(g.clock*3)+1)/2;ctx.globalAlpha=.4+pulse*.4;ctx.setLineDash([3,3]);line([[108,347],[252,347]],'#fff0b9',1);ctx.setLineDash([]);ctx.globalAlpha=1;}
  }
  renderParticles(dt);if(flash>0){ctx.fillStyle=`rgba(255,219,155,${flash*.3})`;ctx.fillRect(0,0,360,640);flash=Math.max(0,flash-dt);}
+ if(g.state==='reviving')$('#revive-number').textContent=String(Math.max(1,Math.ceil(g.countdownLeft)));
  updateHUD();
 }
 function drawThumbs(){
@@ -831,3 +858,4 @@ async function boot(){
  }catch(error){$('#loading').textContent='간식 준비 실패… 새로고침해 주세요.';console.error(error);}
 }
 boot();
+setupAds().catch(()=>{refreshRevive();});

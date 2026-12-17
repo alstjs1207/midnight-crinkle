@@ -1,5 +1,5 @@
 // Prepare the PNG before the share tap so the native share sheet keeps its user activation.
-import {drawRecordCard,loadRecordArtwork} from './record-card.mjs?v=record-scenes2';
+import {drawRecordCard,loadRecordArtwork} from './record-card.mjs?v=revive1';
 let record;
 const sessionBests=new Map();
 export function saveBest(catId,score){
@@ -21,10 +21,10 @@ export async function prepareRecord(game,atlas,bagAtlas,outcome,best){
  const save=document.querySelector('#save'),status=document.querySelector('#share-status');
  discardRecord();
  const stage=game.level+1;
- const filename=`한밤에-몰래-뜯냥-${game.cat.name}-${game.points}봉지.png`;
- const text=`한밤에 몰래 뜯냥 · ${game.cat.name} (${game.temperament.name}) · 도달 ${stage}단계 · 이번 ${game.points}봉지 · 내 최고 ${best}봉지 · 츄르 ${game.churu}개`;
+ const filename=`한밤에-몰래-뜯냥-${game.cat.name}-${game.points}봉지${game.reviveUsed?'-부활':''}.png`;
+ const text=`한밤에 몰래 뜯냥 · ${game.cat.name} (${game.temperament.name}) · 도달 ${stage}단계 · 이번 ${game.points}봉지 · 내 최고 ${best}봉지 · 츄르 ${game.churu}개${game.reviveUsed?' · 부활 사용':''}`;
  const data={catId:game.cat.id,name:game.cat.name,temperament:game.cat.temperament,selected:game.selected,
-  points:game.points,stage,best,churu:game.churu};
+  points:game.points,stage,best,churu:game.churu,revived:Boolean(game.reviveUsed)};
  const current={text,preparing:true,sharing:false};
  const copy=document.querySelector('#share-copy'),open=document.querySelector('#open-record');
  if(copy){copy.hidden=true;copy.value='';}

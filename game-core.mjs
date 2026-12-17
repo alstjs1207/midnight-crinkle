@@ -22,6 +22,8 @@ export const CATS = [
 ];
 export const ROUND_SECONDS=155;
 export const FEVER_INTERVAL=7;
+export const REVIVE_SECONDS=20;
+export const REVIVE_COUNTDOWN=3;
 // New prints use the yellow wrapper's seam, pivot and two-frame atlas layout.
 export const PACKAGES=[
  ['yellow','potato'], ['yellow','cookie'], ['yellow','puff'],
@@ -44,8 +46,8 @@ export class Game {
    danger:index<5?2.65-.06*index:Math.max(1.2,2.15-.028*(index-5))};
  }
  get feverBonus(){return Math.min(5,Math.floor(this.combo/2));}
- resetRound(){this.cues=null;this.rewarded=false;this.sensitivity=.88+this.random()*.24;this.feverLeft=0;this.combo=0;this.churu=0;this.lastSwipe=-Infinity;this.resumeState="play";this.left=ROUND_SECONDS;this.points=0;this.level=0;this.tear=0;this.visualTear=0;this.danger=0;this.holding=false;this.tension=0;this.tensionVelocity=0;this.complete=0;this.warning=null;this.warnTime=0;this.warnStage=0;this.lastReason='';}
- change(state){this.holding=false;this.state=state;this.stateTime=0;this.onEvent({type:'state',state});}
+ resetRound(){this.reviveUsed=false;this.reviveToken=null;this.countdownLeft=0;this.cues=null;this.rewarded=false;this.sensitivity=.88+this.random()*.24;this.feverLeft=0;this.combo=0;this.churu=0;this.lastSwipe=-Infinity;this.resumeState="play";this.left=ROUND_SECONDS;this.points=0;this.level=0;this.tear=0;this.visualTear=0;this.danger=0;this.holding=false;this.tension=0;this.tensionVelocity=0;this.complete=0;this.warning=null;this.warnTime=0;this.warnStage=0;this.lastReason='';}
+ change(state){if(state!=='ad')this.reviveToken=null;this.holding=false;this.state=state;this.stateTime=0;this.onEvent({type:'state',state});}
  select(index){if(!Number.isInteger(index)||!CATS[index])return;this.selected=index;this.onEvent({type:'select',index});}
  start(){this.resetRound();if(usesCuePatterns(this.cat))this.cues=new CheeseCues(this.random);this.change('play');}
  practice(){this.select(0);this.resetRound();this.cues=new CheeseCues(this.random,true);this.change('demo');}
@@ -72,7 +74,7 @@ export class Game {
   this.onEvent({type:'release'});
  }
  pause(){
-  if(!['play','fever','settling'].includes(this.state))return;
+  if(!['play','fever','settling','reviving'].includes(this.state))return;
   if(this.cues){this.cues.armed=false;this.cues.lastPawTapAt=null;this.cues.downTime=0;}
   this.resumeState=this.state;this.pausedTime=this.stateTime;this.change('paused');
  }
@@ -89,6 +91,25 @@ export class Game {
   return target?this.swipe({x:target.x-28,y:target.y},{x:target.x+28,y:target.y}):false;
  }
  resume(){if(this.state==='paused'){this.change(this.resumeState);this.stateTime=this.pausedTime;}}
+ get canRevive(){return this.state==='result'&&!this.reviveUsed&&['caught','timeout'].includes(this.lastReason);}
+ beginRevive(){
+  if(!this.canRevive)return null;
+  const token={};this.reviveToken=token;this.change('ad');return token;
+ }
+ cancelRevive(token){
+  if(this.state!=='ad'||!token||this.reviveToken!==token)return false;
+  this.reviveToken=null;this.change('result');return true;
+ }
+ completeRevive(token){
+  if(this.state!=='ad'||!token||this.reviveToken!==token||this.reviveUsed)return false;
+  this.reviveToken=null;this.reviveUsed=true;
+  if(this.lastReason==='timeout')this.left=REVIVE_SECONDS;
+  this.danger=0;this.warning=null;this.warnStage=0;this.warnTime=0;
+  this.holding=false;this.tension=0;this.tensionVelocity=0;
+  // Keep score, bag progress and any already-scored completion/fever pending.
+  this.cues=new CheeseCues(this.random);this.cues.newBag(this.level+1);
+  this.countdownLeft=REVIVE_COUNTDOWN;this.change('reviving');return true;
+ }
  end(reason){this.lastReason=reason;this.onEvent({type:reason});this.change('result');}
  preview(){this.previewReturn=this.state==='result'?'result':'select';this.change('preview');}
  warn(stage){
@@ -101,8 +122,13 @@ export class Game {
  }
  update(dt){
   // Pausing freezes every simulation value, including the ending and bag springs.
-  if(this.state==='paused'||!Number.isFinite(dt)||dt<=0)return;
+  if(this.state==='paused'||this.state==='ad'||!Number.isFinite(dt)||dt<=0)return;
   dt=Math.min(dt,.05);this.clock+=dt;this.stateTime+=dt;
+  if(this.state==='reviving'){
+   this.countdownLeft=Math.max(0,REVIVE_COUNTDOWN-this.stateTime);
+   if(this.countdownLeft<1e-8){this.countdownLeft=0;this.lastReason='';this.change('play');}
+   return;
+  }
   if(this.state==='lessonPassed'){
    if(this.stateTime>=.4)this.nextLesson();
    return;
@@ -161,5 +187,5 @@ export class Game {
   this.tension+=this.tensionVelocity*dt;
   this.visualTear+=(this.tear-this.visualTear)*(1-Math.exp(-dt*14));
  }
- snapshot(){return {cue:this.cues?{...this.cues,random:undefined}:null,targets:this.state==='fever'?this.flight.packets.filter(p=>!p.cut).map(({x,y})=>({x,y})):[],feverLeft:this.feverLeft,churu:this.churu,combo:this.combo,state:this.state,selected:this.selected,cat:this.cat.id,temperament:this.cat.temperament,left:this.left,points:this.points,level:this.level,tear:this.tear,visualTear:this.visualTear,danger:this.danger,holding:this.holding,tension:this.tension,complete:this.complete,warning:this.warning,warnStage:this.warnStage,stateTime:this.stateTime,lastReason:this.lastReason};}
+ snapshot(){return {reviveUsed:this.reviveUsed,canRevive:this.canRevive,countdownLeft:this.countdownLeft,cue:this.cues?{...this.cues,random:undefined}:null,targets:this.state==='fever'?this.flight.packets.filter(p=>!p.cut).map(({x,y})=>({x,y})):[],feverLeft:this.feverLeft,churu:this.churu,combo:this.combo,state:this.state,selected:this.selected,cat:this.cat.id,temperament:this.cat.temperament,left:this.left,points:this.points,level:this.level,tear:this.tear,visualTear:this.visualTear,danger:this.danger,holding:this.holding,tension:this.tension,complete:this.complete,warning:this.warning,warnStage:this.warnStage,stateTime:this.stateTime,lastReason:this.lastReason};}
 }

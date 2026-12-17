@@ -1,0 +1,130 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "overlap": false,
+    "overflow": false,
+    "controls": [
+      {
+        "selector": "#revive",
+        "hit": true
+      },
+      {
+        "selector": "#share",
+        "hit": true
+      },
+      {
+        "selector": "#save",
+        "hit": true
+      },
+      {
+        "selector": "#share-copy",
+        "hit": true
+      },
+      {
+        "selector": "#action",
+        "hit": true
+      },
+      {
+        "selector": "#home",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "overlap": false,
+    "overflow": false,
+    "controls": [
+      {
+        "selector": "#revive",
+        "hit": true
+      },
+      {
+        "selector": "#share",
+        "hit": true
+      },
+      {
+        "selector": "#save",
+        "hit": true
+      },
+      {
+        "selector": "#share-copy",
+        "hit": true
+      },
+      {
+        "selector": "#action",
+        "hit": true
+      },
+      {
+        "selector": "#home",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "overlap": false,
+    "overflow": false,
+    "controls": [
+      {
+        "selector": "#revive",
+        "hit": true
+      },
+      {
+        "selector": "#share",
+        "hit": true
+      },
+      {
+        "selector": "#save",
+        "hit": true
+      },
+      {
+        "selector": "#share-copy",
+        "hit": true
+      },
+      {
+        "selector": "#action",
+        "hit": true
+      },
+      {
+        "selector": "#home",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "overlap": false,
+    "overflow": false,
+    "controls": [
+      {
+        "selector": "#revive",
+        "hit": true
+      },
+      {
+        "selector": "#share",
+        "hit": true
+      },
+      {
+        "selector": "#save",
+        "hit": true
+      },
+      {
+        "selector": "#share-copy",
+        "hit": true
+      },
+      {
+        "selector": "#action",
+        "hit": true
+      },
+      {
+        "selector": "#home",
+        "hit": true
+      }
+    ]
+  }
+]

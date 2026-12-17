@@ -150,7 +150,7 @@ export function drawRecordCard(card,data,atlas,bagAtlas,art){
  const footer=[
   {text:'도달 '+data.stage+'단계',color:'#fff0b0'},
   {text:'  |  ',color:'#ffcf58'},
-  {text:'내 최고 '+data.best+'봉지 · 츄르 '+data.churu+'개',color:'#9fe9d5'},
+  {text:'내 최고 '+data.best+'봉지 · 츄르 '+data.churu+'개'+(data.revived?' · 부활 사용':''),color:'#9fe9d5'},
  ];
  font(39);
  const total=footer.reduce((width,part)=>width+c.measureText(part.text).width,0);

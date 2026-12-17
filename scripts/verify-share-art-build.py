@@ -1,6 +1,7 @@
 """Verify the finished web directory and AIT archive against reviewed source hashes."""
 import hashlib
 import json
+from datetime import datetime
 from pathlib import Path
 import zipfile
 
@@ -41,7 +42,7 @@ with zipfile.ZipFile(bundle) as archive:
 web_bytes = sum(p.stat().st_size for p in web_files)
 assert web_bytes <= 100_000_000
 report = {
-    'date': '2026-12-11', 'passed': True,
+    'date': datetime.now().astimezone().date().isoformat(), 'passed': True,
     'webBytes': web_bytes, 'aitBytes': bundle.stat().st_size,
     'unpackedBytes': unpacked_bytes, 'limitBytes': 100_000_000,
     'reviewedWebpCount': len(items), 'reviewedWebpBytes': sum(x['bytes'] for x in items),

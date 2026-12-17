@@ -174,3 +174,12 @@ test('interruption stops old nodes and the running transition restores one music
  h.window.dispatchEvent(new Event('pagehide'));assert.equal(h.loops('midnight-caper').length,0);
  h.window.dispatchEvent(new Event('pageshow'));assert.equal(h.loops('midnight-caper').length,1);
 });
+
+test('advertising silences all game audio and resuming does not play a new-game jingle',async t=>{
+ const h=await audioHarness(t);h.game.start();h.game.hold();h.game.end('caught');const fails=h.plays('fail');
+ const token=h.game.beginRevive();assert.equal(h.loops('midnight-caper').length,0);assert.equal(h.loops('foil').length,0);
+ h.document.dispatchEvent(new Event('pointerdown'));h.audio.soundFrame(h.game);assert.equal(h.loops('midnight-caper').length,0);
+ h.game.cancelRevive(token);assert.equal(h.plays('fail'),fails);assert.equal(h.loops('midnight-caper').length,1);
+ h.game.completeRevive(h.game.beginRevive());advance(h.game,3.01);
+ assert.equal(h.game.state,'play');assert.equal(h.plays('start'),1);assert.equal(h.plays('resume'),1);assert.equal(h.loops('midnight-caper').length,1);
+});

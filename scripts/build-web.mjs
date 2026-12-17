@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import {buildAdBridge} from './build-ad-bridge.mjs';
 import { spriteNames } from '../sprites/manifest.js';
 import { CATS, PACKAGES, usesCuePatterns } from '../game-core.mjs';
 
@@ -49,10 +50,12 @@ await build({
   entryPoints: ['game.js'],
   outfile: join(out, 'game.js'),
   bundle: true,
+  external: ['./toss-ads.js'],
   format: 'esm',
   target: ['es2020'],
   minify: true,
 });
+await buildAdBridge(join(out,'toss-ads.js'));
 async function directoryBytes(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
   const sizes = await Promise.all(entries.map(item => item.isDirectory() ? directoryBytes(join(dir, item.name)) : stat(join(dir, item.name)).then(info => info.size)));

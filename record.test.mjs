@@ -80,3 +80,10 @@ test('a File constructor error does not prevent PNG downloading',async t=>{
  assert.match(h.elements.get('#save').href,/^blob:/);
  assert.equal(h.elements.get('#save').attrs['aria-disabled'],undefined);
 });
+
+test('revived records identify the extra chance in shared text and filename',async t=>{
+ const h=await harness(t);h.game.reviveUsed=true;
+ await h.record.prepareRecord(h.game,{},{} ,'caught',0);
+ let payload;h.navigator.share=async value=>{payload=value;};await h.record.shareRecord();
+ assert.match(payload.text,/부활 사용/);assert.match(h.elements.get('#save').download,/-부활\.png$/);
+});
