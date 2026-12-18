@@ -1,11 +1,15 @@
-import {ReviveFlow} from './rewarded-ad.mjs';
-import {createRewardedAds} from './test-ad.mjs';
-import {HIDE_DISTANCE} from './cheese-cues.mjs?v=8';
+import {HIDE_DISTANCE} from './cheese-cues.mjs?v=3';
 import {spriteNames,clips} from './sprites/manifest.js';
-import {prepareRecord,shareRecord,saveBest,discardRecord} from './record.js?v=revive1';
+import {prepareRecord,shareRecord,saveBest,discardRecord} from './record.js?v=3';
 import {seamMotion} from './foil.js';
-import {soundEvent,soundFrame,endingSound} from './soundtrack.js?v=revive1';
-import {Game,CATS,usesCuePatterns,TEMPERAMENTS,ENDING_DURATION,PACKAGES,packageForStage} from './game-core.mjs?v=revive1';
+import {soundEvent,soundFrame,endingSound} from './soundtrack.js?v=3';
+import {Game,CATS,usesCuePatterns,TEMPERAMENTS,ENDING_DURATION,PACKAGES,packageForStage,ROUND_SECONDS,FEVER_SECONDS,COMBO_SECONDS} from './game-core.mjs?v=3';
+const temperamentHints={
+ gentle:'신호가 느리고 금세 다시 잠들어요.',
+ normal:'잠들기와 기지개 사이에 귀를 세워요.',
+ alert:'신호를 보고 손을 바꿀 시간이 조금 짧아요.',
+ sensitive:'실눈을 뜨면 바로 손을 떼고 다시 잠들 때까지 기다려요.',
+};
 const $=s=>document.querySelector(s), canvas=$('#scene'),ctx=canvas.getContext('2d');
 const sprites={},thumbs=[];
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
@@ -13,58 +17,90 @@ const mix=(a,b,t)=>a+(b-a)*t;
 const smooth=t=>{t=clamp(t);return t*t*(3-2*t)};
 const ramp=(t,a,b)=>smooth((t-a)/(b-a));
 let last=0,viewTime=0,pointerId=null,spaceHeld=false,noticeText='',particles=[],flash=0;
-let nextBagHeld=false,bonusUntil=0,roundBest=0,reviveFlow;
-const game=new Game({onEvent:event});
+let roundBest=0, feedback=null;
+const scorePops=$('#score-pops');
+const game=new Game({version:3,onEvent:event});
 // Read-only inspection surface for QA. All gameplay input still goes through the UI.
 window.catGame={snapshot:()=>game.snapshot(),characters:CATS.map(({id,name})=>({id,name}))};
 function event(e){
- if(e.type==='state'&&e.state==='reviving'&&(document.hidden||!document.hasFocus())){
-  game.pause();
-  return;
- }
  soundEvent(e,game);
- if(e.type==='state'&&e.state==='result')roundBest=saveBest(game.cat.id,game.points);
- if(e.type==='state'){if(e.state!=='ad')reviveFlow?.cancel();if(e.state!=='result')discardRecord();pointerId=null;spaceHeld=false;nextBagHeld=false;syncUI();}
- if(e.type==='state'&&e.state==='play'&&!game.reviveUsed)reviveFlow?.prepare();
- if(e.type==='perfect')bonusUntil=game.clock+.75;
+ if(e.type==='state'){
+  if(e.state==='result')roundBest=saveBest(game.cat.id,game.score,3);
+  else discardRecord();
+  if(e.state!=='paused'){
+   feedback=null;
+   scorePops.replaceChildren();
+  }
+  pointerId=null;
+  spaceHeld=false;
+  syncUI();
+ }
+ if(e.type==='score')showScorePop(e.amount);
  if(e.type==='select')refreshSelection();
  if(e.type==='churu'&&game.combo===e.hits.length)firstTreatTime=game.clock;
- 
- if(e.type==='warning' && e.stage===2)flash=.14;
- if(e.type==='snack'){emit(180,348,'crumb',14);flash=.12;}
+ if(e.type==='snack'){
+  emit(180,348,'crumb',14);
+  flash=.12;
+  if(game.bagCombo>0)animate('#combo-number','hit');
+ }
+ if(e.type==='combo'){
+  const text=game.points===3?'4봉지째부터 콤보 시작냥!':'콤보 시작냥!';
+  feedback={text,tone:'success',until:game.clock+1.2};
+ }
+ if(e.type==='hide')feedback={text:'휴, 안 들켰다! 콤보 유지',tone:'success',until:game.clock+1};
+ if(e.type==='miss'){
+  feedback={text:'들켰다냥!',tone:'miss',until:game.clock+game.recoveryLeft};
+  animate('#lives span:nth-child('+(game.lives+1)+')','lost');
+ }
+}
+function animate(selector,className){
+ const element=$(selector);
+ element.classList.remove(className);
+ void element.offsetWidth;
+ element.classList.add(className);
+}
+function showScorePop(amount){
+ const pop=document.createElement('span');
+ const contact=pointerId!==null?lastContact:null;
+ pop.className=amount===2?'double':'';
+ pop.textContent='+'+amount;
+ pop.style.left=clamp(contact?contact.x/3.6:50,12,85)+'%';
+ pop.style.top=clamp(contact?(contact.y-18)/6.4:53,45,73)+'%';
+ if(scorePops.childElementCount>=6)scorePops.firstElementChild.remove();
+ scorePops.append(pop);
+ pop.addEventListener('animationend',()=>pop.remove(),{once:true});
+ // Reduced motion disables the animation, so also expire static labels.
+ setTimeout(()=>pop.remove(),520);
 }
 function setHidden(sel,v){$(sel).hidden=v;}
 let swipeOrigin=null, lastContact=null, hideOrigin=null, hideVersion=-1;
 let trails=[];
 let firstTreatTime=0;
-const originalLesson=$('#tutorial ol').innerHTML;
 function syncUI(){
  if(game.state==='home')seenCoach.clear();
  coach.hidden=true;
  document.body.classList.remove('demo-fever');
  swipeOrigin=null;trails=[];
  const state=game.state;document.body.dataset.state=state;viewTime=0;noticeText='';
- for(const id of ['#title','#hud','#cat-tag','#notice','#picker','#tutorial','#result-card','#revive-countdown','#scene-caption','#action','#home','#demo'])setHidden(id,true);
- $('#game').classList.remove('urgent','critical');
+ for(const id of ['#title','#hud','#combo-meter','#miss-flash','#hide-arrow','#cat-tag','#notice','#picker','#tutorial','#result-card','#scene-caption','#action','#home','#demo'])setHidden(id,true);
+ $('#game').classList.remove('urgent');
  const action=$('#action'),home=$('#home');home.textContent='고양이 선택';
- const hints={home:'고양이가 잠들었다. 간식 작전, 개시!',select:'고양이의 성격이 오늘 밤의 난이도예요.',tutorial:'한 번에 다 뜯으려다간… 들킨다냥!',play:'잠들면 봉지를 꾹 · 눈을 뜨면 손 떼기',paused:'잠깐 쉬어 가도 간식은 도망가지 않는다냥.',ending:'',preview:'',result:'다음 간식 작전도 함께할 거냥?'};
+ const hints={home:'고양이가 잠들었다. 간식 작전, 개시!',select:'고양이의 성격이 오늘 밤의 난이도예요.',paused:'잠깐 쉬어 가도 간식은 도망가지 않는다냥.'};
  $('#hint').textContent=hints[state]||'';
  if(state==='home'){resetHomePackages();setHidden('#demo',false);setHidden('#title',false);setHidden('#action',false);action.textContent='▶ 간식 작전 시작';}
  if(state==='select'){setHidden('#picker',false);setHidden('#action',false);setHidden('#home',false);action.textContent=`▶ ${game.cat.name} 선택`;home.textContent='처음으로';refreshSelection();}
  if(state==='tutorial'){
-  if(usesCuePatterns(game.cat)){
-   $('#tutorial ol').innerHTML='<li><b>01</b><span>귀가 쫑긋하면 <em>톡톡</em><small>기지개엔 꾹. 고양이가 뒤척이거나 실눈을 뜨면 손을 떼요.</small></span></li><li><b>02</b><span>고개를 홱 돌리면?</span></li><li><b>↔</b><span>시선 반대쪽으로 봉지 숨기기<small>7봉지마다 피버! 날아오는 츄르를 잘라요.</small></span></li>';
-   $('#hint').textContent=game.cat.name+'의 잠버릇을 보고 손을 바꿔요.';
-  }else $('#tutorial ol').innerHTML=originalLesson;
-  setHidden('#tutorial',false);setHidden('#cat-tag',false);setHidden('#action',false);setHidden('#home',false);action.textContent='▶ 작전 개시!';}
- if(state==='reviving'){setHidden('#hud',false);setHidden('#revive-countdown',false);$('#revive-number').textContent=String(Math.ceil(game.countdownLeft));updateHUD();}
- if(state==='ad'){setHidden('#notice',false);$('#notice').textContent='광고 시청 중…';}
- if(state==='play'){if(game.cues)$('#hint').textContent='';setHidden('#hud',false);setHidden('#cat-tag',false);}
- if(state==='fever'||state==='settling'){
-  setHidden('#hud',false);setHidden('#notice',false);
-  $('#hint').textContent=state==='fever'?'날아오는 츄르를 쓱! · 키보드는 SPACE':'다시 살금살금…';
-  $('#notice').textContent=state==='fever'?'츄르다! 빠르게 쓱쓱!':game.combo?'맛있다냥… 이제 한숨 잘래.':'다시 스르르…';
-  $('#notice').dataset.tone='success';
+  $('#hint').textContent='틀려도 점수는 그대로! 라이프만 조심해요.';
+  setHidden('#tutorial',false);
+  setHidden('#cat-tag',false);
+  setHidden('#action',false);
+  setHidden('#home',false);
+  action.textContent='▶ 작전 개시!';
+ }
+ if(['play','fever','settling'].includes(state)){
+  setHidden('#hud',false);
+  setHidden('#combo-meter',false);
+  updateHUD();
  }
  if(state==='demo'){setHidden('#home',false);home.textContent='처음으로';}
  if(state==='lessonPassed'){
@@ -77,18 +113,21 @@ function syncUI(){
   action.textContent='■ 미리보기 닫기';
  }
  if(state==='result'){
-  setHidden('#result-card',false);setHidden('#action',false);setHidden('#home',false);action.textContent=game.lastReason==='caught'?'↻ 바로 다시하기':'↻ 다시 도전';
-  $('#result-kicker').textContent=game.lastReason==='caught'?'CAUGHT! · 간식 압수':'TIME UP · 작전 종료';$('#result-title').textContent=game.lastReason==='caught'?`${game.cat.name}에게 들켰다냥!`:'한밤의 간식 작전 완료!';$('#result-score').textContent=String(game.points).padStart(2,'0');$('#result-desc').textContent=game.points>=5?'바스락의 달인! 다음엔 더 조용히.':game.points?'잘 뜯었다냥! 잠깐씩 쉬는 게 비결.':'귀가 쫑긋하면 멈춰라냥. 다시 도전!';
- }
- if(state==='result'){
-  if(game.cues?.mistake)$('#result-desc').textContent=game.cues.mistake;
-  $('#result-desc').textContent+=' · 츄르 '+game.churu+'개'+(game.reviveUsed?' · 부활 사용':'');
-  $('#result-level').textContent=game.cat.name+' · '+game.temperament.name+' · 내 최고 '+roundBest+'봉지';
-  prepareRecord(game,feverCats,packageSprite(packageForStage(game.level+1)).img,$('#result-kicker').textContent,roundBest);
+  const caught=game.lastReason==='caught';
+  setHidden('#result-card',false);
+  setHidden('#action',false);
+  setHidden('#home',false);
+  action.textContent=caught?'↻ 바로 다시하기':'↻ 다시 도전';
+  const outcome=caught?'CAUGHT! · 간식 압수':'TIME UP · 작전 종료';
+  $('#result-kicker').textContent=outcome;
+  $('#result-title').textContent=caught?game.cat.name+'에게 들켰다냥!':'한밤의 간식 작전 완료!';
+  $('#result-score').textContent=String(game.score);
+  $('#result-level').textContent=game.cat.name+' · '+game.temperament.name+' · 내 최고 '+roundBest+'점';
+  $('#result-desc').textContent='뜯은 봉지 '+game.points+'개 · 최고 콤보 '+game.bestCombo+' · 츄르 '+game.churu+'개';
+  prepareRecord(game,feverCats,packageSprite(packageForStage(game.level+1)).img,outcome,roundBest);
  }
  if(state==='home'){$('#title .eyebrow').textContent='MIDNIGHT SNACK CLUB';$('#title h1').innerHTML='한밤에<br><em>몰래 뜯냥</em>';$('#title .edition').textContent='잠든 고양이 몰래 과자 봉지 뜯기';}
- $('#cat-tag').textContent=`${game.cat.name} · ${game.temperament.name}`;$('#cat-label').textContent='';
- refreshRevive();
+ $('#cat-tag').textContent=`${game.cat.name} · ${game.temperament.name}`;
  canvas.setAttribute('aria-label',`${game.cat.name}, ${state==='fever'?'날아오는 츄르를 드래그로 자르기':state==='play'?(game.cues?'고양이의 동작에 맞춰 톡톡, 꾹, 멈추기 또는 옆으로 밀기':'봉지 어디든 길게 눌러 뜯기'):'고양이와 과자 봉지'}`);
 }
 $('#action').onclick=()=>{
@@ -96,21 +135,6 @@ $('#action').onclick=()=>{
 };
 $('#home').onclick=()=>{game.release(false);game.change(['select','demo','lessonPassed'].includes(game.state)?'home':'select');};
 $('#demo').onclick=()=>game.practice();
-function refreshRevive(){
- const offer=$('#revive-offer'),button=$('#revive');
- const ads=reviveFlow?.ads;
- offer.hidden=!game.canRevive||!ads||ads.mode==='unavailable'||ads.available===false;
- button.disabled=offer.hidden||reviveFlow.busy||reviveFlow.isPreparing;
- button.textContent=reviveFlow&&!reviveFlow.ads.ready&&!reviveFlow.isPreparing?'광고 다시 준비':
-  (reviveFlow?.ads.mode==='local-test'?'테스트 광고 보고 이어하기':'광고 보고 이어하기');
- $('#revive-terms').textContent='한 판에 1회 · 점수·단계 유지 · '+(game.lastReason==='timeout'?'20초 추가':'남은 시간 '+Math.ceil(game.left)+'초 유지');
- $('#revive-status').textContent=reviveFlow?.message||(!reviveFlow||reviveFlow.isPreparing?'광고 준비 중…':'');
-}
-$('#revive').onclick=()=>{if(!reviveFlow)return;if(!reviveFlow.ads.ready){reviveFlow.prepare();return;}reviveFlow.request();};
-async function setupAds(){
- const ads=await createRewardedAds();reviveFlow=new ReviveFlow(game,ads,{onChange:refreshRevive});
- refreshRevive();await reviveFlow.prepare();
-}
 $('#share').onclick=shareRecord;
 $('#pause').onclick=()=>game.pause();$('#preview').onclick=()=>game.preview();
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.remove('boop');void b.offsetWidth;b.classList.add('boop');});
@@ -118,7 +142,7 @@ function refreshSelection(){
  document.querySelectorAll('.cat-card').forEach(button=>{
   button.setAttribute('aria-pressed',button.dataset.cat===game.cat.id);
  });
- $('#group-hint').textContent=game.temperament.hint;
+ $('#group-hint').textContent=temperamentHints[game.cat.temperament];
  canvas.setAttribute('aria-label',`${game.cat.name}, 고양이와 과자 봉지`);
  $('#selected-number').textContent=String(game.selected+1).padStart(2,'0');$('#selected-name').textContent=game.cat.name;$('#selected-desc').textContent=game.cat.desc;
  if(game.state==='select')$('#action').textContent=`▶ ${game.cat.name} 선택`;
@@ -158,7 +182,7 @@ function pos(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.x)*
 const coach=$('#coach');
 const seenCoach=new Set();
 const coachLines={
- ear:'귀가 쫑긋하면 봉지를 연속으로 톡톡!',
+ sleep:'눈을 감고 가만히 있으면 봉지를 톡톡!',
  paw:'앞발을 쭉 뻗으면 봉지를 길게 꾹!',
  eye:'실눈을 뜨면 봉지에서 손을 떼요.',
  turn:'고개를 돌리면 시선 반대쪽으로 봉지를 밀어요.'
@@ -176,10 +200,6 @@ function startInput(){
  if(game.state==='demo'&&game.cues.guided&&!seenCoach.has(game.cues.kind)&&game.cues.kind!=='eye'){
   showCoach(game.cues.kind);
   return false;
- }
- if(game.state==='play'&&game.complete){
-  nextBagHeld=true;
-  return true;
  }
  return game.hold();
 }
@@ -208,8 +228,8 @@ function releaseInput(deliberate){
 }
 function releasePointer(e){
  if(pointerId!==e.pointerId)return;
- pointerId=null;swipeOrigin=null;nextBagHeld=false;
  releaseInput(e.type==='pointerup');
+ pointerId=null;swipeOrigin=null;
 }
 function pointerMove(e){
  if(pointerId!==e.pointerId)return;
@@ -244,10 +264,10 @@ window.addEventListener('keydown',e=>{
  }
  if(spaceHeld&&game.cues?.kind==='turn'&&['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();game.cues.drag(game,e.code==='ArrowLeft'?-HIDE_DISTANCE:HIDE_DISTANCE,0);}
  if(e.code==='Space'&&(['play','demo','fever'].includes(game.state)||!e.target.closest('button'))){e.preventDefault();if(!e.repeat&&pointerId===null){if(game.state==='fever')game.keyboardSlice();else if(startInput())spaceHeld=true;}}if(e.code==='Escape'){if(game.state==='paused')game.resume();else game.pause();}});
-window.addEventListener('keyup',e=>{if(e.code==='Space'&&spaceHeld){spaceHeld=false;nextBagHeld=false;releaseInput(true);}});
+window.addEventListener('keyup',e=>{if(e.code==='Space'&&spaceHeld){spaceHeld=false;releaseInput(true);}});
 function suspend(){
  // The tutorial has no paused state, so cancel its physical input explicitly too.
- releaseInput(false);pointerId=null;spaceHeld=false;nextBagHeld=false;swipeOrigin=null;
+ releaseInput(false);pointerId=null;spaceHeld=false;swipeOrigin=null;
  game.pause();
 }document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});window.addEventListener('blur',suspend);window.addEventListener('pagehide',suspend);
 
@@ -586,35 +606,83 @@ function ending(t,result=false){
  }
  ctx.restore();
 }
-const sleepTalk = {
- cheese:'꿈에서도 오독오독…', black:'아무도 날 못 봤다냥…', tuxedo:'한 조각만 부탁하네…',
- calico:'내 봉지 모자… 어디 갔냥…', white:'부스러기? 내 거 아닌데…', boss:'간식은 이쪽에 두게…',
- siamese:'한 번만 더 바스락…', fluffy:'목털이 간질간질하다냥…', spots:'이따만한 과자… 내 거…', grandpa:'딱 한 조각만… 쿨쿨…'
-};
+const timeGauge=$('#time-gauge'), meter=$('#combo-meter'), lives=$('#lives');
+const comboNumber=$('#combo-number'), comboPips=$('#combo-pips'), comboTrack=$('#combo-track');
+const setText=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
+const setLabel=(el,value)=>{if(el.getAttribute('aria-label')!==value)el.setAttribute('aria-label',value);};
 function updateHUD(){
- const g=game;if(!['play','reviving'].includes(g.state))return;
- $('#timer').textContent=String(Math.ceil(g.left)).padStart(2,'0');$('#timer').style.color=g.left<=5?'#ff9f8b':'';$('#score').textContent=String(g.points).padStart(2,'0');$('#cat-label').textContent=`STAGE ${String(g.level+1).padStart(2,'0')}`;
- if(g.state==='reviving')return;
- $('#game').classList.toggle('urgent',g.left<=5);
- $('#game').classList.toggle('critical',g.left<=2);
- let message='',tone='';
- if(g.complete){message='간식 +1!';tone='success';}
- else if(g.clock<bonusUntil){message='아슬아슬! +1초';tone='success';}
- const tag=$('#cat-tag');
- tag.hidden=Boolean(message);
- if(!message){
-  let line=sleepTalk[g.cat.id];
-  if(g.warning==='ear')line=g.cat.warnings[0];
-  if(g.warning==='peek')line=g.cat.warnings[1+g.level%2];
-  if(tag.textContent!==line)tag.textContent=line;
+ const g=game;
+ const fever=g.state==='fever'||g.state==='settling';
+ if(g.state!=='play'&&!fever)return;
+ const liveTime=Math.ceil(g.left);
+ const band=fever?'paused':g.left<10?'red':g.left<30?'orange':g.left<60?'yellow':'green';
+ if(timeGauge.dataset.band!==band){
+  timeGauge.dataset.band=band;
+  if(band==='yellow'||band==='orange')animate('#time-gauge','threshold');
  }
- const notice=$('#notice');notice.hidden=!message;notice.dataset.tone=tone;
- if(message!==noticeText){noticeText=message;notice.textContent=message;notice.classList.remove('pop');void notice.offsetWidth;notice.classList.add('pop');}
+ timeGauge.style.setProperty('--fill',clamp(g.left/ROUND_SECONDS)*100+'%');
+ timeGauge.setAttribute('aria-valuenow',String(Math.min(ROUND_SECONDS,liveTime)));
+ timeGauge.setAttribute('aria-valuetext',liveTime+'초'+(fever?' · 정지':''));
+ setText($('#score'),String(g.score).padStart(4,'0'));
+ setLabel(lives,'라이프 '+g.lives+'개 남음');
+ for(let i=0;i<lives.children.length;i++){
+  const heart=lives.children[i];
+  heart.classList.toggle('off',i>=g.lives);
+  if(i<g.lives)heart.classList.remove('lost');
+ }
+ const recovering=g.recoveryLeft>0;
+ $('#game').classList.toggle('urgent',band==='red');
+ $('#miss-flash').hidden=!recovering;
+ meter.dataset.mode=fever?'fever':recovering?'miss':g.bagCombo>0?'active':'ready';
+ meter.classList.toggle('timer-paused',!recovering&&!g.complete&&g.comboPaused);
+ setText($('#combo-label'),fever?'FEVER':'COMBO');
+ setText(comboNumber,fever?g.feverLeft.toFixed(1):String(g.bagCombo));
+ comboPips.hidden=fever||g.bagCombo>0;
+ for(let i=0;i<comboPips.children.length;i++)comboPips.children[i].classList.toggle('filled',i<g.streak);
+ comboTrack.style.setProperty('--fill',100*(fever?g.feverLeft/FEVER_SECONDS:g.comboLeft/COMBO_SECONDS)+'%');
+ setLabel(meter,fever?'피버 '+g.feverLeft.toFixed(1)+'초':g.bagCombo>0?'콤보 '+g.bagCombo+(g.comboPaused?' · 타이머 정지':''):'콤보 준비 '+Math.min(3,g.streak)+'/3');
+ if(fever){
+  const playing=g.state==='fever';
+  showNotice(playing?'츄르 '+g.combo+'개! 남은 시간 +'+g.feverBonus+'초':'획득 시간 +'+g.feverBonus+'초','fever');
+  setText($('#hint'),playing?'피버 중엔 시간도 콤보도 멈춰요 · 츄르 2개당 +1초':'다시 살금살금…');
+  return;
+ }
+ const c=g.cues;
+ const turning=c.kind==='turn'&&!g.complete;
+ const first=turning&&c.firstTurn&&!recovering&&c.glideTime===null;
+ const arrow=$('#hide-arrow');
+ arrow.hidden=!first;
+ arrow.dataset.direction=c.direction<0?'right':'left';
+ let hint=cueAction(c);
+ if(recovering){
+  showNotice(feedback?.tone==='miss'?feedback.text:'들켰다냥!','miss');
+  hint='고양이가 다시 잠들면 이어서 뜯어요';
+ }else if(turning&&c.glideTime===null){
+  showNotice(first?'고개 돌렸다! '+cueAction(c):'고개 돌렸다! 반대쪽으로 쓱','danger');
+ }else if(c.waiting&&!g.complete){
+  showNotice(c.kind==='ear'?'귀가 쫑긋! 손 떼라냥!':'실눈 떴다! 손 떼라냥!','danger');
+  hint='손을 떼고 기다리는 동안 콤보는 안전해요';
+ }else if(feedback&&g.clock<feedback.until&&feedback.tone!=='miss'){
+  showNotice(feedback.text,'success');
+ }else{
+  showNotice('','');
+ }
+ if(band==='red'&&!recovering&&!c.waiting&&!turning)hint='시간이 얼마 안 남았어요! · '+hint;
+ setText($('#hint'),hint);
+}
+function showNotice(message,tone){
+ const notice=$('#notice');
+ notice.hidden=!message;
+ notice.dataset.tone=tone;
+ if(message!==noticeText){
+  noticeText=message;
+  notice.textContent=message;
+  if(message)animate('#notice','pop');
+ }
 }
 const feverCats=new Image();
 const treat=new Image();
 const reactionCats=new Image();
-const cheers=['오독오독! 한 입 더!','슬쩍… 이건 내 거냥.','두 앞발 모아, 잘 먹겠습니다.','잡았다! 한 바퀴 더!','입가에 뭐가 묻었다냥?','이쪽으로 좀 더 당겨 보게.','톡톡! 한 번 더 바스락!','내 갈기에 츄르가 쏙!','잡았… 어어, 넘어간다냥!','딱 한 입만… 고맙구먼.'];
 function drawPacket(p){
  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);
  const split=p.split, half=treat.naturalHeight>>1;
@@ -691,17 +759,7 @@ function renderFever(){
  }
  ctx.restore();
  if(sleep){ctx.save();ctx.globalAlpha=sleep;idleCat();ctx.restore();}
- const reward=settling?'획득 시간 +'+game.feverBonus+'초':'츄르 × '+game.combo+'   시간 +'+game.feverBonus+'초';
- ctx.save();ctx.font="700 13px 'Galmuri11',monospace";
- const width=Math.ceil(ctx.measureText(reward).width)+20;
- ctx.fillStyle='#102035';ctx.fillRect(Math.floor(180-width/2),526,width,25);
- text(reward,180,543,13,'#ffe4a3');ctx.restore();
- $('#timer').textContent=String(Math.ceil(game.left));
- $('#score').textContent=String(game.points).padStart(2,'0');
- $('#cat-label').textContent=settling?'쿨쿨…':'피버 '+game.feverLeft.toFixed(1)+'초';
- $('#risk-track').setAttribute('aria-valuenow',String(Math.round(game.feverLeft*20)));
- $('#risk').style.width=(game.feverLeft*20)+'%';$('#risk').style.background='#ff986a';
- if(!settling && game.combo)$('#notice').textContent=cheers[game.selected];
+
 }
 const cueSheets={};
 // Assemble the deformed pose on a pixel-aligned surface before rotating it.
@@ -710,11 +768,12 @@ cheeseFrame.width=384;
 cheeseFrame.height=288;
 const cheeseBrush=cheeseFrame.getContext('2d');
 cheeseBrush.imageSmoothingEnabled=false;
-const cueNames={ear:'귀 쫑긋',paw:'앞발 기지개',eye:'실눈',turn:'고개 돌리기'};
+const cueNames={sleep:'잠든 고양이',ear:'귀 쫑긋',paw:'앞발 기지개',eye:'실눈',turn:'고개 돌리기'};
 function cueAction(c){
- return {ear:'귀가 쫑긋한 동안 계속 톡톡',paw:'길게 꾹 · 쉬었다 다시 꾹',eye:'손을 떼고 쉿',turn:c.direction<0?'봉지를 오른쪽으로 쓱 →':'← 봉지를 왼쪽으로 쓱'}[c.kind];
+ return {sleep:'눈 감고 가만히 → 톡톡!',ear:'손을 떼고 쉿',paw:'기지개 → 길게 꾹!',eye:'손을 떼고 쉿',turn:c.firstTurn?(c.direction<0?'오른쪽으로 쓱 →':'← 왼쪽으로 쓱'):'시선 반대쪽으로 봉지를 쓱'}[c.kind];
 }
 function drawCatCue(c){
+ if(c.kind==='sleep'){idleCat();return;}
  const pose=['ear','paw','eye','turn'].indexOf(c.kind);
  const t=ramp(c.age,0,c.readTime);
  const pulse=Math.sin(c.age*14)*Math.exp(-c.age*2.8);
@@ -756,7 +815,7 @@ function renderDemo(){
  if(passed)return;
  if(c.guided){
   const phase=(game.clock%1.4)/1.4;
-  const contact=c.kind==='ear'?Math.abs(Math.sin(phase*Math.PI*2)):c.kind==='eye'&&!c.eyeSettled?ramp(phase,.12,.7):1-ramp(phase,0,.3);
+  const contact=c.kind==='sleep'?Math.abs(Math.sin(phase*Math.PI*2)):c.kind==='eye'&&!c.eyeSettled?ramp(phase,.12,.7):1-ramp(phase,0,.3);
   const slide=c.kind==='turn'?-c.direction*62*ramp(phase,.22,.82):0;
   ctx.save();ctx.translate(180+slide,397-24*contact);
   if(contact<.25){ctx.strokeStyle='#ffdc78';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,9+phase*5,0,Math.PI*2);ctx.stroke();}
@@ -812,15 +871,18 @@ function render(dt){
   idleCat(180,497,.40);
   text(g.cat.tag,180,525,10,'#ffe1a3');
  }else{
-  if(g.state==='play'&&g.cues&&!g.complete&&!g.warning&&!g.cues.sleepLeft)drawCatCue(g.cues);else idleCat();
-  const isPlay=g.state==='play'||g.state==='reviving';const p=isPlay?g.visualTear:0;
+  if(g.recoveryLeft>0&&g.state==='play'){
+   if(g.selected===0)catSprite(0,'cat-startled',2,185,256,.54);
+   else drawPose(ctx,g.selected,2,185,256,174);
+  }else if(g.state==='play'&&g.cues&&!g.complete)drawCatCue(g.cues);
+  else idleCat();
+  const isPlay=g.state==='play';const p=isPlay?g.visualTear:0;
   let bagY=playBag.y,alpha=1,scale=1;
   if(g.complete){const done=1.05-g.complete,exit=ramp(done,.48,.96);bagY-=exit*32;alpha=1-exit;scale=1+Math.sin(ramp(done,0,.3)*Math.PI)*.035;}
   bag(playBag.x+(g.cues?.slide||0),bagY,{progress:p,tension:isPlay?g.tension:0,time:g.clock,open:g.complete>0,alpha,scale,hands:isPlay&&g.state==='play'});
-  if(g.state==='play'&&!g.holding&&g.complete===0&&!g.warning){const pulse=(Math.sin(g.clock*3)+1)/2;ctx.globalAlpha=.4+pulse*.4;ctx.setLineDash([3,3]);line([[108,347],[252,347]],'#fff0b9',1);ctx.setLineDash([]);ctx.globalAlpha=1;}
+  if(g.state==='play'&&!g.holding&&g.complete===0&&!g.cues.waiting&&!g.recoveryLeft){const pulse=(Math.sin(g.clock*3)+1)/2;ctx.globalAlpha=.4+pulse*.4;ctx.setLineDash([3,3]);line([[108,347],[252,347]],'#fff0b9',1);ctx.setLineDash([]);ctx.globalAlpha=1;}
  }
  renderParticles(dt);if(flash>0){ctx.fillStyle=`rgba(255,219,155,${flash*.3})`;ctx.fillRect(0,0,360,640);flash=Math.max(0,flash-dt);}
- if(g.state==='reviving')$('#revive-number').textContent=String(Math.max(1,Math.ceil(g.countdownLeft)));
  updateHUD();
 }
 function drawThumbs(){
@@ -832,7 +894,6 @@ function drawThumbs(){
 }
 function tick(now){const raw=last?(now-last)/1000:0;last=now;const dt=Math.min(raw,.1);let remaining=dt;while(remaining>0&&coach.hidden){const slice=Math.min(remaining,1/120);game.update(slice);
  if(game.state==='demo'&&game.cues.guided&&game.cues.kind==='eye'&&game.holding&&!seenCoach.has('eye'))showCoach('eye');
- if(nextBagHeld&&!game.complete&&game.state==='play'){nextBagHeld=false;game.hold();}
  remaining-=slice;}if(coach.hidden)viewTime+=dt;soundFrame(game,!coach.hidden);render(coach.hidden?dt:0);requestAnimationFrame(tick);}
 async function boot(){
  try{
@@ -858,4 +919,3 @@ async function boot(){
  }catch(error){$('#loading').textContent='간식 준비 실패… 새로고침해 주세요.';console.error(error);}
 }
 boot();
-setupAds().catch(()=>{refreshRevive();});

@@ -131,9 +131,10 @@ export function drawRecordCard(card,data,atlas,bagAtlas,art){
  c.textAlign='left';
 
  const score=String(data.points).padStart(2,'0');
+ const unit=data.unit??'봉지';
  const numberSize=216,unitSize=117,scoreGap=24;
  font(numberSize);const scoreWidth=c.measureText(score).width;
- font(unitSize);const unitWidth=c.measureText('봉지').width;
+ font(unitSize);const unitWidth=c.measureText(unit).width;
  const width=scoreWidth+scoreGap+unitWidth,scale=Math.min(1,620/width);
  c.save();c.translate(center-width*scale/2,0);c.scale(scale,1);
  function gold(value,x,size){
@@ -144,13 +145,13 @@ export function drawRecordCard(card,data,atlas,bagAtlas,art){
   gradient.addColorStop(0,'#fff0a0');gradient.addColorStop(.35,'#ffdc66');gradient.addColorStop(.36,'#ffce44');gradient.addColorStop(1,'#f5ad25');
   c.fillStyle=gradient;c.fillText(value,x,1115);
  }
- gold(score,0,numberSize);gold('봉지',scoreWidth+scoreGap,unitSize);
+ gold(score,0,numberSize);gold(unit,scoreWidth+scoreGap,unitSize);
  c.restore();
 
  const footer=[
-  {text:'도달 '+data.stage+'단계',color:'#fff0b0'},
+  {text:data.bags==null?'도달 '+data.stage+'단계':'봉지 '+data.bags+'개 · 최고 콤보 '+data.bestCombo,color:'#fff0b0'},
   {text:'  |  ',color:'#ffcf58'},
-  {text:'내 최고 '+data.best+'봉지 · 츄르 '+data.churu+'개'+(data.revived?' · 부활 사용':''),color:'#9fe9d5'},
+  {text:'내 최고 '+data.best+unit+' · 츄르 '+data.churu+'개'+(data.revived?' · 부활 사용':''),color:'#9fe9d5'},
  ];
  font(39);
  const total=footer.reduce((width,part)=>width+c.measureText(part.text).width,0);

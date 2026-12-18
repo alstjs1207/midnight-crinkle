@@ -159,7 +159,7 @@ export class CheeseCues {
    this.glideTime+=dt;
    const t=Math.min(1,this.glideTime/glideDuration);
    this.slide=this.glideStart+(-this.direction*78-this.glideStart)*(1-(1-t)**3);
-   if(t===1){
+   if(t>=1-1e-8){
     game.holding=false;
     if(this.guided)game.change('lessonPassed');
     else this.next(this.stage);
@@ -192,6 +192,167 @@ export class CheeseCues {
   }
   if(this.guided||this.age<this.readTime+this.window)return;
   if(!this.practice&&this.kind==='turn'){this.fail(game,'고개를 돌리면 봉지를 옆으로 숨겨요.');return;}
+  this.next(this.stage);
+ }
+}
+
+const scoreLesson = ['sleep', 'paw', 'eye', 'turn'];
+const HOLD_POINT_SECONDS = .2;
+const TAP_PROGRESS = .15;
+const HOLD_PROGRESS_PER_SECOND = .88;
+
+export class ScoreCues extends CheeseCues {
+ constructor(random, practice = false, temperament = {alert: 1, settle: 1}) {
+  super(random, practice);
+  this.temperament = temperament;
+  this.begin('sleep', 1);
+ }
+
+ begin(kind, stage) {
+  super.begin(kind, stage);
+  this.pressKind = null;
+  this.holdCredited = 0;
+  this.warningShown = false;
+  this.firstTurn = kind === 'turn' && stage === firstTurnStage && !this.hasShownTurn;
+  if (kind === 'turn') this.hasShownTurn = true;
+  if (kind === 'sleep') this.window = 1.4 - Math.min(.54, (stage - 1) * .016) + this.random() * .35;
+  if (kind === 'ear') this.window = .36;
+  if (kind === 'turn') this.window = this.firstTurn ? 1.45 : 1.05;
+  if (this.temperament) {
+   this.readTime /= Math.sqrt(this.temperament.alert);
+   if (this.waiting) this.window /= this.temperament.settle;
+  }
+ }
+
+ get waiting() {
+  return (this.kind === 'ear' || this.kind === 'eye') && !this.eyeSettled;
+ }
+
+ next(stage) {
+  if (this.practice) {
+   this.mistake = '';
+   this.step++;
+   this.guided = this.step < scoreLesson.length;
+   this.begin(scoreLesson[this.step] ?? 'sleep', stage);
+   return;
+  }
+  if (this.kind === 'ear') {
+   this.begin('eye', stage);
+   return;
+  }
+  if (this.kind === 'eye' || this.kind === 'turn') {
+   this.begin('sleep', stage);
+   return;
+  }
+  const options = [this.kind === 'sleep' ? 'paw' : 'sleep', 'ear'];
+  if (stage >= firstTurnStage) options.push('turn');
+  this.begin(options[Math.floor(this.random() * options.length)], stage);
+ }
+
+ newBag(stage) {
+  this.begin(stage === firstTurnStage ? 'turn' : this.random() < .5 ? 'sleep' : 'paw', stage);
+ }
+
+ fail(game, message) {
+  if (this.practice) return super.fail(game, message);
+  game.loseLife(message);
+ }
+
+ press(game) {
+  this.dragOffset = this.slide;
+  this.armed = true;
+  this.pressKind = this.kind;
+  this.downTime = 0;
+  this.holdCredited = 0;
+  if (!this.guided && this.waiting && this.age >= this.readTime) {
+   this.fail(game, '고양이가 깨려 하면 손을 떼요.');
+  }
+ }
+
+ release(game, deliberate) {
+  const pressKind = this.pressKind;
+  this.pressKind = null;
+  this.armed = false;
+  if (!deliberate) {
+   this.lastPawTapAt = null;
+   return;
+  }
+  if (this.guided && this.kind === 'eye' && !this.eyeSettled) {
+   this.waitingForGesture = false;
+   this.eyeSettled = true;
+   this.mistake = '';
+   return;
+  }
+  // An input started on the previous pose can be released safely.
+  if (pressKind !== this.kind) return;
+  const canJudge = this.age >= this.readTime;
+  if (this.waiting) {
+   if (canJudge) this.fail(game, '고양이가 깨려 하면 손을 떼요.');
+   return;
+  }
+  if (this.kind === 'paw') {
+   if (!canJudge || this.downTime >= HOLD_POINT_SECONDS - 1e-8) {
+    this.lastPawTapAt = null;
+    return;
+   }
+   // As in v2, one brief tap is a chance to switch to a hold.
+   if (this.lastPawTapAt !== null && game.clock - this.lastPawTapAt <= rapidTapInterval) {
+    this.fail(game, '기지개 중에는 연타하면 들켜요. 쉬었다가 다시 꾹!');
+    return;
+   }
+   this.lastPawTapAt = game.clock;
+   return;
+  }
+  if (this.kind !== 'sleep') return;
+  if (this.downTime > shortTapDuration) {
+   if (canJudge) this.fail(game, '잠들어 있을 때는 짧게 톡톡!');
+   return;
+  }
+  game.tear = Math.min(1, game.tear + TAP_PROGRESS);
+  game.addTearScore();
+  this.waitingForGesture = false;
+  this.mistake = '';
+  if (this.guided && game.tear >= 1) game.change('lessonPassed');
+ }
+
+ update(game, dt) {
+  if (this.glideTime !== null) {
+   super.update(game, dt);
+   if (this.glideTime === null && !this.guided) game.onEvent({type: 'hide'});
+   return;
+  }
+
+  if (!this.practice && this.waiting && !this.warningShown) {
+   this.warningShown = true;
+   game.onEvent({type: 'warning', stage: this.kind === 'ear' ? 1 : 2});
+  }
+  if (this.kind !== 'turn' || !game.holding) this.slide *= Math.exp(-dt * 8);
+  this.age = this.waitingForGesture ? Math.min(this.readTime, this.age + dt) : this.age + dt;
+  if (game.holding) this.downTime += dt;
+
+  if (game.holding && this.age >= this.readTime) {
+   if (!this.guided && this.waiting) return this.fail(game, '고양이가 깨려 하면 손을 떼요.');
+   if (this.kind === 'sleep' && this.downTime > shortTapDuration) {
+    return this.fail(game, '잠들어 있을 때는 짧게 톡톡!');
+   }
+  }
+
+  const canHold = (this.kind === 'paw' || this.eyeSettled) && game.holding && this.pressKind === this.kind;
+  if (canHold && this.downTime >= HOLD_POINT_SECONDS - 1e-8) {
+   const used = Math.min(this.downTime - this.holdCredited, (1 - game.tear) / HOLD_PROGRESS_PER_SECOND);
+   const ticksBefore = Math.floor((this.holdCredited + 1e-8) / HOLD_POINT_SECONDS);
+   this.holdCredited += used;
+   const ticksAfter = Math.floor((this.holdCredited + 1e-8) / HOLD_POINT_SECONDS);
+   game.tear = Math.min(1, game.tear + used * HOLD_PROGRESS_PER_SECOND);
+   for (let tick = ticksBefore; tick < ticksAfter; tick++) game.addTearScore();
+   this.waitingForGesture = false;
+   this.mistake = '';
+   if (this.guided && this.kind === 'paw' && game.tear >= .55) return this.next(this.stage);
+   if (this.guided && game.tear >= 1) return game.change('lessonPassed');
+  }
+
+  if (this.guided || game.tear >= 1 || this.age < this.readTime + this.window) return;
+  if (this.kind === 'turn') return this.fail(game, '고양이의 시선 반대쪽으로 봉지를 밀어요.');
   this.next(this.stage);
  }
 }

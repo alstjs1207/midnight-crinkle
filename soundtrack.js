@@ -132,10 +132,12 @@ export function soundEvent(event,game){
   stopWrapper();play('grip');wrapper=play('foil',.36,1+game.difficulty.tier*.07,true);
  }
  else if(event.type==='release'){stopWrapper();if(!game.complete)play('release',.35);}
+ else if(event.type==='combo')play('success',.67,1.14);
+ else if(event.type==='hide')play('slide',.44);
  else if(event.type==='snack'){play('rip');play('success',.52);}
  else if(event.type==='newbag')play('slide',.4);
  else if(event.type==='warning')play(event.stage===1?'chirp':'warning',.55);
- else if(event.type==='caught')play('meow',.78,1+(game.selected-4)*.035);
+ else if(event.type==='caught'||event.type==='miss')play('meow',.78,1+(game.selected-4)*.035);
  else if(event.type==='timeout')play('timeout');
 }
 export function soundFrame(game,suspended=false){

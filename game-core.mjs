@@ -1,4 +1,4 @@
-import {CheeseCues} from './cheese-cues.mjs?v=8';
+import {CheeseCues, ScoreCues} from './cheese-cues.mjs?v=3';
 import {ChuruFlight} from './churu.mjs';
 export const TEMPERAMENTS = {
  gentle:{name:'순진한 고양이',hint:'귀가 느긋하게 움직이고 금세 다시 잠들어요.',alert:.78,settle:1.3},
@@ -22,6 +22,11 @@ export const CATS = [
 ];
 export const ROUND_SECONDS=155;
 export const FEVER_INTERVAL=7;
+export const FEVER_SECONDS=5;
+export const STARTING_LIVES=3;
+export const COMBO_SECONDS=5;
+const COMBO_BAGS=3;
+const MISTAKE_RECOVERY_SECONDS=.7;
 export const REVIVE_SECONDS=20;
 export const REVIVE_COUNTDOWN=3;
 // New prints use the yellow wrapper's seam, pivot and two-frame atlas layout.
@@ -37,7 +42,7 @@ export function packageForStage(stage){
 }
 export const ENDING_DURATION=8;
 export class Game {
- constructor({random=Math.random,onEvent=()=>{}}={}){this.random=random;this.onEvent=onEvent;this.selected=0;this.state='loading';this.clock=0;this.stateTime=0;this.resetRound();}
+ constructor({random=Math.random,onEvent=()=>{},version=2}={}){this.random=random;this.onEvent=onEvent;this.version=version;this.selected=0;this.state='loading';this.clock=0;this.stateTime=0;this.resetRound();}
  get cat(){return CATS[this.selected]}
  get temperament(){return TEMPERAMENTS[this.cat.temperament]}
  get difficulty(){
@@ -46,11 +51,67 @@ export class Game {
    danger:index<5?2.65-.06*index:Math.max(1.2,2.15-.028*(index-5))};
  }
  get feverBonus(){return Math.min(5,Math.floor(this.combo/2));}
- resetRound(){this.reviveUsed=false;this.reviveToken=null;this.countdownLeft=0;this.cues=null;this.rewarded=false;this.sensitivity=.88+this.random()*.24;this.feverLeft=0;this.combo=0;this.churu=0;this.lastSwipe=-Infinity;this.resumeState="play";this.left=ROUND_SECONDS;this.points=0;this.level=0;this.tear=0;this.visualTear=0;this.danger=0;this.holding=false;this.tension=0;this.tensionVelocity=0;this.complete=0;this.warning=null;this.warnTime=0;this.warnStage=0;this.lastReason='';}
+ get scoreMode(){return this.version===3;}
+ get comboPaused(){
+  return ['fever','settling','paused'].includes(this.state) || Boolean(this.complete ||
+   this.cues?.waiting || this.cues?.kind==='turn');
+ }
+ resetScoring(){
+  this.score=0;
+  this.lives=STARTING_LIVES;
+  this.streak=0;
+  this.bagCombo=0;
+  this.bestCombo=0;
+  this.comboLeft=0;
+  this.recoveryLeft=0;
+  this.mistake='';
+ }
+ resetStreak(){
+  this.streak=0;
+  this.bagCombo=0;
+  this.comboLeft=0;
+ }
+ addTearScore(){
+  if(!this.scoreMode || this.state!=='play')return;
+  const amount=this.bagCombo>0?2:1;
+  this.score+=amount;
+  this.comboLeft=COMBO_SECONDS;
+  this.onEvent({type:'score',amount});
+ }
+ loseLife(message){
+  if(this.state!=='play' || this.recoveryLeft>0)return;
+  this.release(false);
+  this.mistake=message;
+  this.resetStreak();
+  this.lives--;
+  if(this.lives===0){
+   this.end('caught');
+   return;
+  }
+  this.recoveryLeft=MISTAKE_RECOVERY_SECONDS;
+  this.onEvent({type:'miss',message});
+ }
+ tickScoring(dt){
+  if(this.recoveryLeft>0){
+   this.recoveryLeft=Math.max(0,this.recoveryLeft-dt);
+   if(!this.recoveryLeft)this.cues.begin('sleep',this.level+1);
+   return false;
+  }
+  const validHold=this.holding && this.cues.kind==='paw' && this.cues.pressKind==='paw';
+  if(!this.comboPaused && !validHold && this.comboLeft>0){
+   this.comboLeft=Math.max(0,this.comboLeft-dt);
+   if(this.comboLeft<1e-8)this.resetStreak();
+  }
+  return true;
+ }
+ newCues(practice=false){
+  return this.scoreMode ? new ScoreCues(this.random,practice,this.temperament) : new CheeseCues(this.random,practice);
+ }
+ resetRound(){this.resetScoring();this.reviveUsed=false;this.reviveToken=null;this.countdownLeft=0;this.cues=null;this.rewarded=false;this.sensitivity=.88+this.random()*.24;this.feverLeft=0;this.combo=0;this.churu=0;this.lastSwipe=-Infinity;this.resumeState="play";this.left=ROUND_SECONDS;this.points=0;this.level=0;this.tear=0;this.visualTear=0;this.danger=0;this.holding=false;this.tension=0;this.tensionVelocity=0;this.complete=0;this.warning=null;this.warnTime=0;this.warnStage=0;this.lastReason='';}
  change(state){if(state!=='ad')this.reviveToken=null;this.holding=false;this.state=state;this.stateTime=0;this.onEvent({type:'state',state});}
  select(index){if(!Number.isInteger(index)||!CATS[index])return;this.selected=index;this.onEvent({type:'select',index});}
- start(){this.resetRound();if(usesCuePatterns(this.cat))this.cues=new CheeseCues(this.random);this.change('play');}
- practice(){this.select(0);this.resetRound();this.cues=new CheeseCues(this.random,true);this.change('demo');}
+ start(){this.resetRound();if(usesCuePatterns(this.cat))this.cues=this.newCues();this.change('play');}
+ practice(){this.select(0);this.resetRound();this.cues=this.newCues(true);this.change('demo');}
  nextLesson(){
   if(this.state!=='lessonPassed')return;
   this.tear=this.visualTear=this.tension=this.tensionVelocity=0;
@@ -60,7 +121,7 @@ export class Game {
   else {this.resetRound();this.change('home');}
  }
  hold(){
-  if(!['demo','play'].includes(this.state)||this.complete||this.holding||this.cues?.glideTime!=null)return false;
+  if(!['demo','play'].includes(this.state)||this.complete||this.recoveryLeft>0||this.holding||this.cues?.glideTime!=null)return false;
   this.holding=true;this.cues?.press(this);
   if(!this.holding)return false;
   this.onEvent({type:'grip'});return true;
@@ -68,7 +129,7 @@ export class Game {
  release(score=true){
   if(!this.holding)return;
   this.holding=false;this.cues?.release(this,score);
-  if(score&&this.warnStage===2&&!this.rewarded){
+  if(!this.scoreMode&&score&&this.warnStage===2&&!this.rewarded){
    this.rewarded=true;this.left++;this.onEvent({type:'perfect'});
   }
   this.onEvent({type:'release'});
@@ -91,7 +152,7 @@ export class Game {
   return target?this.swipe({x:target.x-28,y:target.y},{x:target.x+28,y:target.y}):false;
  }
  resume(){if(this.state==='paused'){this.change(this.resumeState);this.stateTime=this.pausedTime;}}
- get canRevive(){return this.state==='result'&&!this.reviveUsed&&['caught','timeout'].includes(this.lastReason);}
+ get canRevive(){return !this.scoreMode&&this.state==='result'&&!this.reviveUsed&&['caught','timeout'].includes(this.lastReason);}
  beginRevive(){
   if(!this.canRevive)return null;
   const token={};this.reviveToken=token;this.change('ad');return token;
@@ -153,11 +214,17 @@ export class Game {
   }
   if(this.state!=='play')return;
   this.left=Math.max(0,this.left-dt);
-  if(!this.left){this.end('timeout');return;}
+  if(this.left<1e-8){this.left=0;this.end('timeout');return;}
+  if(this.scoreMode&&!this.tickScoring(dt)){this.updateMaterial(dt);return;}
   if(this.warning)this.warnTime+=dt;
   if(this.complete>0){this.danger=Math.max(0,this.danger-dt*.67);this.complete=Math.max(0,this.complete-dt);if(this.complete===0){this.rewarded=false;this.danger=0;this.calm();this.tear=this.visualTear=0;this.level=this.points;this.cues?.newBag(this.level+1);
+   if(this.scoreMode){
+    this.bagCombo=Math.max(0,this.streak-COMBO_BAGS+1);
+    this.bestCombo=Math.max(this.bestCombo,this.bagCombo);
+    if(this.bagCombo===1)this.onEvent({type:'combo'});
+   }
    if(this.points%FEVER_INTERVAL===0){
-    this.flight=new ChuruFlight(this.random);this.feverLeft=5;this.combo=0;this.lastSwipe=-Infinity;
+    this.flight=new ChuruFlight(this.random);this.feverLeft=FEVER_SECONDS;this.combo=0;this.lastSwipe=-Infinity;
     this.change('fever');
    }else this.onEvent({type:'newbag'});}}
   else if(this.cues){this.cues.update(this,dt);if(this.state!=='play')return;}
@@ -176,7 +243,7 @@ export class Game {
    }
   }
    if(!this.complete&&this.tear>=1){
-    this.complete=1.05;this.points++;this.release(false);
+    this.complete=1.05;this.points++;if(this.scoreMode)this.streak++;this.release(false);
     this.onEvent({type:'snack',points:this.points});
    }
   this.updateMaterial(dt);
@@ -187,5 +254,5 @@ export class Game {
   this.tension+=this.tensionVelocity*dt;
   this.visualTear+=(this.tear-this.visualTear)*(1-Math.exp(-dt*14));
  }
- snapshot(){return {reviveUsed:this.reviveUsed,canRevive:this.canRevive,countdownLeft:this.countdownLeft,cue:this.cues?{...this.cues,random:undefined}:null,targets:this.state==='fever'?this.flight.packets.filter(p=>!p.cut).map(({x,y})=>({x,y})):[],feverLeft:this.feverLeft,churu:this.churu,combo:this.combo,state:this.state,selected:this.selected,cat:this.cat.id,temperament:this.cat.temperament,left:this.left,points:this.points,level:this.level,tear:this.tear,visualTear:this.visualTear,danger:this.danger,holding:this.holding,tension:this.tension,complete:this.complete,warning:this.warning,warnStage:this.warnStage,stateTime:this.stateTime,lastReason:this.lastReason};}
+ snapshot(){return {version:this.version,score:this.score,lives:this.lives,streak:this.streak,bagCombo:this.bagCombo,bestCombo:this.bestCombo,comboLeft:this.comboLeft,comboPaused:this.comboPaused,recoveryLeft:this.recoveryLeft,reviveUsed:this.reviveUsed,canRevive:this.canRevive,countdownLeft:this.countdownLeft,cue:this.cues?{...this.cues,random:undefined}:null,targets:this.state==='fever'?this.flight.packets.filter(p=>!p.cut).map(({x,y})=>({x,y})):[],feverLeft:this.feverLeft,churu:this.churu,combo:this.combo,state:this.state,selected:this.selected,cat:this.cat.id,temperament:this.cat.temperament,left:this.left,points:this.points,level:this.level,tear:this.tear,visualTear:this.visualTear,danger:this.danger,holding:this.holding,tension:this.tension,complete:this.complete,warning:this.warning,warnStage:this.warnStage,stateTime:this.stateTime,lastReason:this.lastReason};}
 }
