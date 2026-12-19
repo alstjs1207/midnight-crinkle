@@ -73,7 +73,12 @@ export class Game {
  }
  addTearScore(){
   if(!this.scoreMode || this.state!=='play')return;
-  const amount=this.bagCombo>0?2:1;
+  const combo=this.bagCombo;
+  let amount=1;
+  if(combo>=60)amount=5;
+  else if(combo>=30)amount=4;
+  else if(combo>=10)amount=3;
+  else if(combo>=1)amount=2;
   this.score+=amount;
   this.comboLeft=COMBO_SECONDS;
   this.onEvent({type:'score',amount});

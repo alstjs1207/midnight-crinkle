@@ -41,7 +41,6 @@ function event(e){
  if(e.type==='snack'){
   emit(180,348,'crumb',14);
   flash=.12;
-  if(game.bagCombo>0)animate('#combo-number','hit');
  }
  if(e.type==='combo'){
   const text=game.points===3?'4봉지째부터 콤보 시작냥!':'콤보 시작냥!';
@@ -61,11 +60,18 @@ function animate(selector,className){
 }
 function showScorePop(amount){
  const pop=document.createElement('span');
- const contact=pointerId!==null?lastContact:null;
- pop.className=amount===2?'double':'';
+ const bagCenter=playBag.x+(game.cues?.slide??0);
+ const side=Math.random()<.5?-1:1;
+ const offset=94+Math.random()*7;
+ const preferredX=bagCenter+side*offset;
+ // Use the other corner when the bag has been pushed close to a screen edge.
+ const x=preferredX<30||preferredX>330?bagCenter-side*offset:preferredX;
+ const y=playBag.y-167+Math.random()*9;
+ if(amount>1)pop.classList.add('bonus');
  pop.textContent='+'+amount;
- pop.style.left=clamp(contact?contact.x/3.6:50,12,85)+'%';
- pop.style.top=clamp(contact?(contact.y-18)/6.4:53,45,73)+'%';
+ pop.style.left=x/3.6+'%';
+ pop.style.top=y/6.4+'%';
+ pop.style.setProperty('--score-drift',x<bagCenter?'-2.8cqw':'2.8cqw');
  if(scorePops.childElementCount>=6)scorePops.firstElementChild.remove();
  scorePops.append(pop);
  pop.addEventListener('animationend',()=>pop.remove(),{once:true});
@@ -538,18 +544,20 @@ function endingFoil(cat,pose,wrapper){
  foilPrints.set(key,foil);
  return foil;
 }
+const cushionSeat = {x: 185, y: 261};
 function ending(t,result=false){
  const i=game.selected,cat=game.cat;
  const audible=!result||game.stateTime<ENDING_DURATION;
  ctx.save();
- ctx.translate(180,result?299:480);
+ if(result)ctx.translate(cushionSeat.x,cushionSeat.y);
+ else ctx.translate(180,480);
  const zoom=result?.74:1;
  ctx.scale(zoom,zoom);
  if (i === 0) {
   if(audible)endingSound('cheese',Math.floor(t/.85),3);
   const steal = ramp(t, .6, 2.7);
   const frame=clipFrame('cat-crunch',t,true);
-  const bagX=mix(-91,-52,steal);
+  const bagX=mix(result?-65:-91,-52,steal);
   // Keep the front label visible below the raised paw.
   ctx.fillStyle='rgba(53,28,26,.22)';
   ctx.beginPath();ctx.ellipse(bagX,10,36,4,0,0,Math.PI*2);ctx.fill();
@@ -595,7 +603,8 @@ function ending(t,result=false){
   const foil=endingFoil(cat.id,beat[1],wrapper);
   if(!foil&&cat.id==='grandpa'){
    // The sleeping pose leaves Grandpa's open packet on the floor.
-   const propX=result&&t>=ENDING_DURATION?65:mix(4,65,ramp(sinceBeat,0,.45));
+   const restingPacketX=result?52:65;
+   const propX=result&&t>=ENDING_DURATION?restingPacketX:mix(4,restingPacketX,ramp(sinceBeat,0,.45));
    ctx.drawImage(endingPacket(wrapper),propX,-68,70,70);
   }
   ctx.translate(x,y);
@@ -608,6 +617,13 @@ function ending(t,result=false){
 }
 const timeGauge=$('#time-gauge'), meter=$('#combo-meter'), lives=$('#lives');
 const comboNumber=$('#combo-number'), comboPips=$('#combo-pips'), comboTrack=$('#combo-track');
+let displayedBagCombo=0;
+function celebrateCombo(count){
+ if(count===displayedBagCombo)return;
+ displayedBagCombo=count;
+ meter.classList.remove('combo-hit','combo-start');
+ if(count>0)animate('#combo-meter',count===1?'combo-start':'combo-hit');
+}
 const setText=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
 const setLabel=(el,value)=>{if(el.getAttribute('aria-label')!==value)el.setAttribute('aria-label',value);};
 function updateHUD(){
@@ -637,6 +653,8 @@ function updateHUD(){
  meter.classList.toggle('timer-paused',!recovering&&!g.complete&&g.comboPaused);
  setText($('#combo-label'),fever?'FEVER':'COMBO');
  setText(comboNumber,fever?g.feverLeft.toFixed(1):String(g.bagCombo));
+ if(fever)meter.classList.remove('combo-hit','combo-start');
+ else celebrateCombo(g.bagCombo);
  comboPips.hidden=fever||g.bagCombo>0;
  for(let i=0;i<comboPips.children.length;i++)comboPips.children[i].classList.toggle('filled',i<g.streak);
  comboTrack.style.setProperty('--fill',100*(fever?g.feverLeft/FEVER_SECONDS:g.comboLeft/COMBO_SECONDS)+'%');
@@ -680,6 +698,21 @@ function showNotice(message,tone){
   if(message)animate('#notice','pop');
  }
 }
+const feverTileSize = 150;
+const feverPoseScale = 1.16;
+// Contact rows within the wave and reaction tiles. Standalone motion marks are excluded.
+const feverContactRows = {
+ cheese: [136, 136],
+ black: [136, 131],
+ tuxedo: [137, 135],
+ calico: [137, 118],
+ white: [137, 136],
+ boss: [140, 132],
+ siamese: [139, 139],
+ fluffy: [140, 139],
+ spots: [139, 137],
+ grandpa: [140, 139],
+};
 const feverCats=new Image();
 const treat=new Image();
 const reactionCats=new Image();
@@ -698,8 +731,10 @@ function drawPacket(p){
  ctx.restore();
 }
 // Compose the moving paws at native resolution before the sprite is tilted or scaled.
+const happyFrameTop=16;
 const happyFrame=document.createElement('canvas');
-happyFrame.width=150;happyFrame.height=182;
+happyFrame.width=feverTileSize;
+happyFrame.height=feverTileSize+2*happyFrameTop;
 const happyBrush=happyFrame.getContext('2d');
 happyBrush.imageSmoothingEnabled=false;
 // Deform the upper body, treat paw and waving paw around planted feet.
@@ -720,18 +755,23 @@ function happyCat(index,t){
  }
  const reacting=game.clock-firstTreatTime>.16;
  const atlas=reacting?reactionCats:feverCats;
- const sx=(index%5)*150,sy=Math.floor(index/5)*150;
+ const sx=(index%5)*feverTileSize,sy=Math.floor(index/5)*feverTileSize;
+ const footRow=feverContactRows[CATS[index].id][reacting?1:0];
  const easeOut=1-ramp(t,1.1,1.88);
  x*=easeOut;y*=easeOut;tilt*=easeOut;head*=easeOut;paw*=easeOut;squash*=easeOut;
  const breath=.008*Math.sin(game.clock*(2.6+index*.11));
- ctx.save();ctx.translate(180+x,260+y);ctx.rotate(tilt);ctx.scale(1+squash-breath,1-squash+breath);
- happyBrush.clearRect(0,0,150,182);
- for(let col=0;col<150;col++){
-  const u=col/150;
-  const lift=Math.round((head*Math.exp(-((u-.52)**2)/.04)+paw*Math.exp(-((u-.84)**2)/.012))/1.16);
-  happyBrush.drawImage(atlas,sx+col,sy,1,150,col,16+lift,1,150-lift);
+ ctx.save();
+ ctx.translate(cushionSeat.x+x,cushionSeat.y+y);
+ ctx.rotate(tilt);
+ ctx.scale((1+squash-breath)*feverPoseScale,(1-squash+breath)*feverPoseScale);
+ happyBrush.clearRect(0,0,happyFrame.width,happyFrame.height);
+ for(let col=0;col<feverTileSize;col++){
+  const u=col/feverTileSize;
+  const lift=Math.round((head*Math.exp(-((u-.52)**2)/.04)+paw*Math.exp(-((u-.84)**2)/.012))/feverPoseScale);
+  const height=feverTileSize*(1-lift/footRow);
+  happyBrush.drawImage(atlas,sx+col,sy,1,feverTileSize,col,happyFrameTop+lift,1,height);
  }
- ctx.drawImage(happyFrame,-87,-166*1.16,174,182*1.16);
+ ctx.drawImage(happyFrame,-happyFrame.width/2,-happyFrameTop-footRow);
  ctx.restore();
 }
 function renderFever(){
@@ -740,9 +780,8 @@ function renderFever(){
 
  ctx.save();ctx.globalAlpha=1-sleep;
  if(!game.combo){
-  const lift=2*Math.sin(game.clock*4);
-  if(game.selected===0)catSprite(0,'cat-startled',2,180,254+lift,.54);
-  else drawPose(ctx,game.selected,2,180,254+lift,174);
+  if(game.selected===0)catSprite(0,'cat-startled',2,cushionSeat.x,cushionSeat.y,.54);
+  else drawPose(ctx,game.selected,2,cushionSeat.x,cushionSeat.y,174);
  }else{
   const age=game.clock-game.lastSwipe;
   happyCat(game.selected,Math.min(age,1.88));

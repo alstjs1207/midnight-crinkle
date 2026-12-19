@@ -75,6 +75,20 @@ test('the fourth bag earns double, expiry clears progress toward the next combo'
  assert.equal(game.score, 24);
 });
 
+test('tap and hold awards step up at combo 10, 30 and 60 and cap at five', () => {
+ for (const [count, points] of [[0,1], [1,2], [9,2], [10,3], [29,3], [30,4], [59,4], [60,5], [95,5]]) {
+  const {game, events} = round();
+  game.bagCombo = count;
+  tap(game);
+  game.cues.begin('paw', 1);
+  assert.equal(game.hold(), true);
+  advance(game, .21);
+  game.release();
+  assert.equal(game.score, points * 2, 'combo ' + count);
+  assert.deepEqual(events.filter(event => event.type === 'score').map(event => event.amount), [points, points]);
+ }
+});
+
 test('waiting, manual pause and hiding preserve combo time and progress', () => {
  const {game, events} = round();
  tap(game);
